@@ -2,7 +2,7 @@
 // Run: npm run demo:script
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { DEMO_STEPS, DEMO_FAMILY, DEMO_MEMBER, DEMO_BHET } from '../src/demo/steps.js';
+import { DEMO_STEPS, DEMO_FAMILY, DEMO_MEMBER, DEMO_BHET, DEMO_STAFF } from '../src/demo/steps.js';
 
 const out = fileURLToPath(new URL('../DEMO_SCRIPT.md', import.meta.url));
 
@@ -23,6 +23,7 @@ const L = {
     bhet: 'Bhet',
     logins: 'Logins',
     admin: 'Trust (admin)',
+    staff: 'Staff (sevak)',
     say: 'Say', do: 'Do', buttons: 'Panel buttons', step: 'Step',
     child: 'child, no phone',
   },
@@ -42,6 +43,7 @@ const L = {
     bhet: 'ભેટ',
     logins: 'લૉગિન',
     admin: 'ટ્રસ્ટ (એડમિન)',
+    staff: 'સેવક',
     say: 'બોલો', do: 'કરો', buttons: 'પેનલ બટન', step: 'પગલું',
     child: 'બાળક, ફોન નહીં',
   },
@@ -56,7 +58,7 @@ function section(lang) {
   t.prepList.forEach((x) => lines.push(`- [ ] ${x}`));
   lines.push('');
   lines.push(`### ${t.data}`, '');
-  lines.push(`- **${t.logins}:** ${t.admin} \`admin\` / \`admin123\``);
+  lines.push(`- **${t.logins}:** ${t.admin} \`admin\` / \`admin123\` · ${t.staff} ${DEMO_STAFF.name} \`${DEMO_STAFF.phone}\` / PIN \`${DEMO_STAFF.pin}\``);
   lines.push(`- **${t.family}:** ${DEMO_FAMILY.name}, ${DEMO_FAMILY.city} – Gold, 3 ${lang === 'en' ? 'persons' : 'વ્યક્તિ'}, PIN \`${DEMO_FAMILY.pin}\``);
   DEMO_FAMILY.persons.forEach((p) => lines.push(`  - ${p.name}, ${p.age} – ${p.phone ? `\`${p.phone}\`` : t.child}`));
   lines.push(`- **${t.member}:** \`${DEMO_MEMBER.phone}\` / PIN \`${DEMO_MEMBER.pin}\``);

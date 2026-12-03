@@ -2,6 +2,7 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import {
   LayoutDashboard, Tent, Users, Map, ScanLine, ClipboardList, HandHeart, Settings, LogOut, Menu, House, QrCode, Presentation,
+  MessageSquareWarning,
 } from 'lucide-react';
 import { startDemo } from '../demo/DemoPanel';
 import { useLang } from '../i18n/LangContext';
@@ -20,6 +21,8 @@ const adminNav = [
   { to: '/meals/report', icon: ClipboardList, key: 'mealReport' },
   { section: 'collection' },
   { to: '/bhet', icon: HandHeart, key: 'bhet' },
+  { section: 'support' },
+  { to: '/complaints', icon: MessageSquareWarning, key: 'complaints' },
   { to: '/settings', icon: Settings, key: 'settings' },
 ];
 
@@ -27,7 +30,12 @@ const memberNav = [
   { to: '/', icon: House, key: 'home' },
   { to: '/my-tent', icon: Tent, key: 'myTent' },
   { to: '/meal-pass', icon: QrCode, key: 'mealPass' },
-  { to: '/bhet', icon: HandHeart, key: 'bhet' },
+  { to: '/complaints', icon: MessageSquareWarning, key: 'complaints' },
+];
+
+const staffNav = [
+  { to: '/complaints', icon: MessageSquareWarning, key: 'complaints' },
+  { to: '/meals/scan', icon: ScanLine, key: 'mealScanner' },
 ];
 
 export function BrandMark({ className = '' }) {
@@ -36,20 +44,20 @@ export function BrandMark({ className = '' }) {
 
 export default function Layout() {
   const { t, tx } = useLang();
-  const { isAdmin, me, mePersonNo, logout, db } = useStore();
+  const { isAdmin, isStaff, staffMe, me, mePersonNo, logout, db } = useStore();
   const myName = me ? me.persons[mePersonNo - 1]?.name || me.name : '';
   const [open, setOpen] = useState(false);
   const loc = useLocation();
-  const nav = isAdmin ? adminNav : memberNav;
+  const nav = isAdmin ? adminNav : isStaff ? staffNav : memberNav;
   const fullWidth = loc.pathname === '/placement';
   const current = nav.find((n) => n.to && (n.to === '/' ? loc.pathname === '/' : loc.pathname.startsWith(n.to)));
 
   useEffect(() => setOpen(false), [loc.pathname]);
 
-  const initials = (isAdmin ? 'Admin' : myName || '?').split(' ').map((w) => w[0]).slice(0, 2).join('');
+  const initials = (isAdmin ? 'Admin' : isStaff ? staffMe.name : myName || '?').split(' ').map((w) => w[0]).slice(0, 2).join('');
 
   return (
-    <div className={`shell ${isAdmin ? 'is-admin' : 'is-member'} ${fullWidth ? 'collapsed' : ''}`}>
+    <div className={`shell ${isAdmin ? 'is-admin' : isStaff ? 'is-member is-staff' : 'is-member'} ${fullWidth ? 'collapsed' : ''}`}>
       <aside className={`sidebar ${open ? 'open' : ''}`}>
         <div className="brand">
           <BrandMark />
@@ -73,8 +81,8 @@ export default function Layout() {
         <div className="sidebar-foot">
           <div className="avatar">{initials}</div>
           <div className="grow">
-            <div className="user-name">{isAdmin ? 'Admin' : myName}</div>
-            <div className="user-sub">{isAdmin ? tx(db.settings.trustName, db.settings.trustNameGu) : `${me?.id} · ${me?.persons[mePersonNo - 1]?.phone || me?.phone}`}</div>
+            <div className="user-name">{isAdmin ? 'Admin' : isStaff ? staffMe.name : myName}</div>
+            <div className="user-sub">{isAdmin ? tx(db.settings.trustName, db.settings.trustNameGu) : isStaff ? `${t('staff')} · ${t('area_' + staffMe.area)}` : `${me?.id} · ${me?.persons[mePersonNo - 1]?.phone || me?.phone}`}</div>
           </div>
           <button className="btn btn-ghost btn-icon btn-sm" onClick={logout} title={t('logout')} aria-label={t('logout')}>
             <LogOut />
@@ -101,7 +109,7 @@ export default function Layout() {
 
       {!isAdmin && (
         <nav className="bottom-nav">
-          {memberNav.map((n) => (
+          {nav.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.to === '/'} className="bn-item">
               <n.icon />
               <span>{t(n.key)}</span>

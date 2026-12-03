@@ -6,7 +6,7 @@ import { useStore } from '../store/StoreContext';
 import { makeMealCode } from '../utils/meal';
 import { dayKey } from '../utils/format';
 import { sendDemo, useDemoAction } from './bus';
-import { DEMO_STEPS, DEMO_FAMILY, DEMO_MEMBER, FALLBACK_MEMBER, DEMO_BHET } from './steps';
+import { DEMO_STEPS, DEMO_FAMILY, DEMO_MEMBER, FALLBACK_MEMBER, DEMO_BHET, DEMO_STAFF, DEMO_COMPLAINT, DEMO_NOTES } from './steps';
 
 const KEY = 'mh_demo';
 const load = () => {
@@ -34,6 +34,7 @@ export default function DemoPanel() {
     setNote('');
     if (s.role === 'none') store.logout();
     if (s.role === 'admin') store.loginAs({ role: 'admin' });
+    if (s.role === 'staff') store.loginAs({ role: 'staff', staffId: DEMO_STAFF.id });
     if (s.role === 'member') {
       store.loginAs(family
         ? { role: 'member', bookingId: family.id, personNo: DEMO_MEMBER.personNo }
@@ -75,6 +76,15 @@ export default function DemoPanel() {
       case 'fillBooking': sendDemo({ type: 'fillBooking', data: DEMO_FAMILY }); break;
       case 'fillLogin': sendDemo({ type: 'fillLogin', phone: DEMO_MEMBER.phone, pin: DEMO_MEMBER.pin }); break;
       case 'fillBhet': sendDemo({ type: 'fillBhet', data: DEMO_BHET }); break;
+      case 'fillComplaint': sendDemo({ type: 'fillComplaint', data: DEMO_COMPLAINT }); break;
+      case 'openComplaint': {
+        const fid = family?.id || FALLBACK_MEMBER.bookingId;
+        const c = [...db.complaints].filter((x) => x.bookingId === fid).sort((x, y) => y.createdAt - x.createdAt)[0];
+        if (!c) { setNote(lang === 'gu' ? 'પહેલાં ફરિયાદ કરો (પાછલું પગલું).' : 'Raise the complaint first (previous step).'); break; }
+        sendDemo({ type: 'openComplaint', id: c.id });
+        break;
+      }
+      case 'fillNote': sendDemo({ type: 'fillNote', note: DEMO_NOTES[a.note], staffId: a.staffId }); break;
       case 'openFamily': {
         const id = family?.id || FALLBACK_MEMBER.bookingId;
         nav('/bookings', { state: { open: id } });
@@ -86,10 +96,10 @@ export default function DemoPanel() {
         if (!today || !fam) { setNote(lang === 'gu' ? 'આજનો પડાવ નથી.' : 'No camp today.'); break; }
         const has = today.tents.find((t) => t.bookingId === fam.id);
         const free = [...today.tents].sort((x, y) => x.no - y.no).find((t) => !t.bookingId);
-        if (has) { setNote((lang === 'gu' ? 'પહેલેથી તંબુ ' : 'Already in tent ') + has.no); break; }
-        if (!free) { setNote(lang === 'gu' ? 'ખાલી તંબુ નથી.' : 'No free tent.'); break; }
+        if (has) { setNote((lang === 'gu' ? 'પહેલેથી પાલ ' : 'Already in paal ') + has.no); break; }
+        if (!free) { setNote(lang === 'gu' ? 'ખાલી પાલ નથી.' : 'No free paal.'); break; }
         store.assignTent(today.id, free.id, fam.id);
-        setNote(`${fam.name} → ${lang === 'gu' ? 'તંબુ' : 'Tent'} ${free.no}`);
+        setNote(`${fam.name} → ${lang === 'gu' ? 'પાલ' : 'Paal'} ${free.no}`);
         break;
       }
       case 'scan': {

@@ -25,6 +25,7 @@ export default function Settings() {
 
   const set = (k, v) => { setS((o) => ({ ...o, [k]: v })); setSaved(false); };
   const setPkg = (i, k, v) => set('packages', s.packages.map((p, j) => (j === i ? { ...p, [k]: v } : p)));
+  const setStaff = (i, k, v) => set('staff', (s.staff || []).map((x, j) => (j === i ? { ...x, [k]: v } : x)));
   const setMeal = (i, v) => set('meals', s.meals.map((m, j) => (j === i ? { ...m, start: v } : m)));
 
   const save = () => {
@@ -34,6 +35,7 @@ export default function Settings() {
         .filter((p) => p.name.trim())
         .map((p) => ({ ...p, price: Number(p.price) || 0, persons: Number(p.persons) || 1 })),
       tentsPerDay: Number(s.tentsPerDay) || 60,
+      staff: (s.staff || []).filter((x) => x.name.trim() && x.phone.length === 10 && x.pin.length === 4),
     });
     setSaved(true);
   };
@@ -125,6 +127,40 @@ export default function Settings() {
             <Field label={t('password')}>
               <input className="input" type="password" value={s.admin.password} onChange={(e) => set('admin', { ...s.admin, password: e.target.value })} />
             </Field>
+          </div>
+        </Section>
+
+        <Section title={t('staffMembers')} desc={t('staffHelp')}>
+          <div className="card table-wrap" style={{ boxShadow: 'none' }}>
+            <table className="table">
+              <thead>
+                <tr><th>{t('name')}</th><th>{t('mobile')}</th><th>{t('pin')}</th><th>{t('area')}</th><th /></tr>
+              </thead>
+              <tbody>
+                {(s.staff || []).map((x, i) => (
+                  <tr key={x.id}>
+                    <td><input className="input" value={x.name} onChange={(e) => setStaff(i, 'name', e.target.value)} /></td>
+                    <td><input className="input num" inputMode="numeric" value={x.phone} onChange={(e) => setStaff(i, 'phone', e.target.value.replace(/\D/g, '').slice(0, 10))} /></td>
+                    <td style={{ width: 100 }}><input className="input num" inputMode="numeric" value={x.pin} onChange={(e) => setStaff(i, 'pin', e.target.value.replace(/\D/g, '').slice(0, 4))} /></td>
+                    <td>
+                      <select className="select" value={x.area} onChange={(e) => setStaff(i, 'area', e.target.value)}>
+                        {['paal', 'prasaad', 'general'].map((a) => <option key={a} value={a}>{t('area_' + a)}</option>)}
+                      </select>
+                    </td>
+                    <td className="right">
+                      <button className="btn btn-ghost btn-icon btn-sm" title={t('delete')}
+                        disabled={db.complaints.some((c) => c.assignedTo === x.id && c.status !== 'closed')}
+                        onClick={() => set('staff', s.staff.filter((_, j) => j !== i))}><Trash /></button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <button className="btn btn-sm" onClick={() => set('staff', [...(s.staff || []), { id: uid('st'), name: '', phone: '', pin: '', area: 'general' }])}>
+              <Plus />{t('addStaff')}
+            </button>
           </div>
         </Section>
 

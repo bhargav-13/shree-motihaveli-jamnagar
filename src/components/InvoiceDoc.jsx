@@ -73,9 +73,9 @@ const InvoiceDoc = forwardRef(function InvoiceDoc({ type, data }, ref) {
             <tr>
               <td>1</td>
               <td>
-                <div className="strong">{data.packageName} Tent Package <span className="inv-gu">/ {data.packageNameGu} તંબુ પેકેજ</span></div>
+                <div className="strong">{data.packageName} Paal Package <span className="inv-gu">/ {data.packageNameGu} પાલ પેકેજ</span></div>
                 <div className="inv-desc-sub">
-                  {data.tentPersons}-person tent for the full yatra <span className="inv-gu">/ સમગ્ર યાત્રા માટે {data.tentPersons} વ્યક્તિનો તંબુ</span>
+                  {data.tentPersons}-person paal for the full yatra <span className="inv-gu">/ સમગ્ર યાત્રા માટે {data.tentPersons} વ્યક્તિની પાલ</span>
                 </div>
                 <div className="inv-desc-sub">
                   <Bi k="familyMembers" />: {data.persons.map((p) => p.name).join(', ')}

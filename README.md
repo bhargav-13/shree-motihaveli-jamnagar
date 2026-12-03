@@ -1,6 +1,6 @@
 # Shree Moti Haveli Jamnagar – Yatra Seva (frontend)
 
-React + Vite app for the trust's religious yatra: tent booking with invoices, drag-and-drop tent placement, meal QR passes and bhet (donation) receipts. Gujarati / English switch on every screen.
+React + Vite app for the trust's religious yatra: paal booking with invoices, drag-and-drop paal placement, prasaad QR passes, bhet (donation) receipts and yatri complaints. Gujarati / English switch on every screen.
 
 > Frontend only for now. All data is saved in the browser (localStorage). `src/store/StoreContext.jsx` is the only file that needs to change when a backend is added: each function there maps to one API call.
 
@@ -21,34 +21,41 @@ npm run demo:script   # rewrites DEMO_SCRIPT.md from src/demo/steps.js
 | Trust / Admin | `admin` / `admin123` |
 | Yatri (member) | mobile `9825011111`, PIN `1111` (head of family B1001) |
 | Another member of the same family | mobile `9726000001`, PIN `1111` |
+| Staff (sevak) | mobile `9879000001`, PIN `1234` (Rajubhai Parmar; more staff in Settings) |
 
-Every family member has their own mobile number and logs in with it plus the family PIN (default PIN = last 4 digits of the head's mobile). Each member then sees their own meal QR. Children under 12 may be booked without a number.
+Every family member has their own mobile number and logs in with it plus the family PIN (default PIN = last 4 digits of the head's mobile). Each member then sees their own prasaad QR. Children under 12 may be booked without a number.
 
 Settings → "Reset demo data" brings back the sample data.
 
 ## Guided demo
 
-`npm run demo` (or the **Demo** button in the top bar, or **Start guided demo** on the login page) opens a panel at the bottom right that walks through every flow in 14 steps: dashboard, booking with invoice, bookings list, tent placement, member login, member home, my tent, meal pass, meal scanning (every rule, with set times), meal report, bhet receipt, language switch and settings. Each step shows what to **say** and what to **do**, switches between trust and yatri login for you, and has buttons that fill the forms with a sample family.
+`npm run demo` (or the **Demo** button in the top bar, or **Start guided demo** on the login page) opens a panel at the bottom right that walks through every flow in 18 steps: dashboard, booking with invoice, bookings list, paal placement, member login, member home, my paal, prasaad pass, the complaint flow (yatri raises, office assigns, sevak resolves, yatri closes or reopens), prasaad scanning (every rule, with set times), prasaad report, bhet receipt, language switch and settings. Each step shows what to **say** and what to **do**, switches between trust, sevak and yatri login for you, and has buttons that fill the forms with a sample family.
 
 The printable presenter script is [DEMO_SCRIPT.md](DEMO_SCRIPT.md) (English and Gujarati). Both come from `src/demo/steps.js`; after editing the steps, run `npm run demo:script`.
 
 ## Features
 
-1. **Tent booking** – pick a package (₹1,50,000 → 2-person, ₹90,000 → 3, ₹70,000 → 4, ₹50,000 → 5; editable in Settings), enter the family, take payment (cash / UPI / cheque / bank), and a bilingual invoice opens right away with **Download PDF** and **Print**. The yatri gets a login (mobile + PIN).
-2. **Tent placement** – a one-screen workspace (pattern taken from seating-chart editors):
-   - left: families without a tent; **drag a family onto a tent** to give it (dropping on an occupied tent swaps the two families)
-   - centre: the ground, always fitted to the screen; tents are drawn as tents and coloured by package; every tent and marker (gate, kitchen, toilet, water, mandir, office) is dragged freely – no fixed shapes
-   - right: day details, occupancy, the selected tent's family, legend
+1. **Paal booking** – pick a package (₹1,50,000 → 2-person, ₹90,000 → 3, ₹70,000 → 4, ₹50,000 → 5; editable in Settings), enter the family, take payment (cash / UPI / cheque / bank), and a bilingual invoice opens right away with **Download PDF** and **Print**. The yatri gets a login (mobile + PIN).
+2. **Paal placement** – a one-screen workspace (pattern taken from seating-chart editors):
+   - left: families without a paal; **drag a family onto a paal** to give it (dropping on an occupied paal swaps the two families)
+   - centre: the ground, always fitted to the screen; paal are drawn as tent shapes and coloured by package; every paal and marker (gate, kitchen, toilet, water, mandir, office) is dragged freely – no fixed shapes
+   - right: day details, occupancy, the selected paal's family, legend
    - select many with Ctrl/Shift, "Select many", or a box drawn on empty ground; arrow keys nudge, Delete removes, Esc clears
-   - rotate, add/remove tents, lock a day, copy a layout from another day, auto-give free tents
-   - yatris see the same map read-only with **their tent highlighted**; on phones it zooms straight to their tent
-3. **Meal QR** – each person gets their own QR (changes every day). Scanner (camera or typed code) checks the rules:
+   - rotate, add/remove paal, lock a day, copy a layout from another day, auto-give free paal
+   - yatris see the same map read-only with **their paal highlighted**; on phones it zooms straight to their paal
+3. **Prasaad QR** – each person gets their own QR (changes every day). Scanner (camera or typed code) checks the rules:
    - only during breakfast / lunch / dinner (each open 2.5 h, times in Settings)
-   - once per meal
+   - once per prasaad
    - after a scan, next entry only after 2.5 h
    - max 3 per day
-   A "test time" box on the scanner lets you try the rules at any time of day. Meal Report shows who ate what.
-4. **Bhet** – anyone (admin at the counter or the yatri from their phone) records a donation with purpose and gets a receipt PDF. An optional PAN adds the 80G line to the receipt.
+   A "test time" box on the scanner lets you try the rules at any time of day. Prasaad Report shows who ate what.
+4. **Bhet** – trust office only: records a donation at the counter with purpose and gives a receipt PDF. An optional PAN adds the 80G line to the receipt.
+5. **Complaints** – three roles:
+   - yatri: raises a complaint from their phone (paal, prasaad, water, cleaning, light, bus, other) and follows it
+   - trust office: sees all complaints with the yatri's mobile and today's paal number, assigns / reassigns to a staff member, can close
+   - staff (sevak): logs in with their own mobile + PIN, sees only complaints given to them, starts work, marks resolved with a note (staff can also use the prasaad scanner)
+   - yatri: once resolved, closes it ("yes, solved") or reopens it with a reason, which sends it back to the same sevak
+   - every step is kept in the complaint's history. Staff are managed in Settings.
 
 ## UI
 
@@ -60,11 +67,12 @@ Neutral stone palette with one maroon accent, Inter + Noto Sans Gujarati, Lucide
 src/
   i18n/            translations.js (all English + Gujarati text), LangContext
   store/           StoreContext (data + actions), seed.js (demo data, ground size)
-  utils/           format (₹, dates, amount in words), meal (QR code + rules), pdf
+  utils/           format (₹, dates, amount in words), meal (prasaad QR code + rules), pdf
   components/      Layout, GroundMap (drag-drop ground), InvoiceDoc, DocModal, Modal
   pages/admin/     Dashboard, NewBooking, Bookings, Placement, MealScanner, MealReport, Settings
   pages/member/    MemberHome, MyTent, MealPass
-  pages/Bhet.jsx   shared by admin and yatris
+  pages/Bhet.jsx   trust office only
+  pages/Complaints.jsx  one page, three views (yatri / office / staff)
 ```
 
 ## Before going live (needs the backend)

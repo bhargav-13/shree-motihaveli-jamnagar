@@ -31,13 +31,22 @@ export const DEMO_BHET = {
   city: 'Jamnagar', pan: 'ABCPP1234K', payMode: 'upi', txnRef: 'UPI-406188',
 };
 
+// staff member who handles the demo complaint
+export const DEMO_STAFF = { id: 'st1', name: 'Rajubhai Parmar', phone: '9879000001', pin: '1234' };
+export const DEMO_COMPLAINT = { category: 'electricity', text: 'No light in our paal since evening. Our paal is near the gate.' };
+export const DEMO_NOTES = {
+  assign: 'Rajubhai, please check the light near the gate.',
+  resolve: 'New bulb fitted, light is working now.',
+  reopen: 'Light works now, but the fan in the paal is still not running.',
+};
+
 // scans shown on the scanner step: [time, label en, label gu, person no]
 export const DEMO_SCANS = [
   ['09:15', 'Breakfast at 9:15 – allowed', 'નાસ્તો 9:15 – મંજૂર', 2],
   ['09:20', 'Same QR again at 9:20 – already taken', 'એ જ QR ફરી 9:20 – લઈ લીધું', 2],
   ['11:35', 'Lunch at 11:35 – must wait 2.5 hours', 'બપોરે 11:35 – 2.5 કલાક રાહ', 2],
   ['12:30', 'Lunch at 12:30 – allowed', 'બપોરે 12:30 – મંજૂર', 2],
-  ['16:00', 'At 4:00 PM – no meal time', 'સાંજે 4:00 – ભોજન સમય નથી', 2],
+  ['16:00', 'At 4:00 PM – no prasaad time', 'સાંજે 4:00 – પ્રસાદ સમય નથી', 2],
   ['19:00', 'Bharatbhai dinner at 7:00 PM – allowed', 'ભરતભાઈ રાત્રે 7:00 – મંજૂર', 1],
 ];
 
@@ -48,8 +57,8 @@ export const DEMO_STEPS = [
     route: '/',
     title: { en: 'What this app does', gu: 'આ એપ શું કરે છે' },
     say: {
-      en: 'Shree Moti Haveli Yatra Seva runs the whole yatra from one place: tent booking with an instant invoice, tent layout for every camp, a meal QR for every family member, and bhet receipts. Everything works in Gujarati and English.',
-      gu: 'શ્રી મોતી હવેલી યાત્રા સેવા આખી યાત્રા એક જ જગ્યાએથી ચલાવે છે: તરત ઇન્વૉઇસ સાથે તંબુ બુકિંગ, દરેક પડાવ માટે તંબુ ગોઠવણી, પરિવારના દરેક સભ્ય માટે ભોજન QR અને ભેટની પાવતી. બધું ગુજરાતી અને અંગ્રેજીમાં ચાલે છે.',
+      en: 'Shree Moti Haveli Yatra Seva runs the whole yatra from one place: paal booking with an instant invoice, paal layout for every camp, a prasaad QR for every family member, and bhet receipts. Everything works in Gujarati and English.',
+      gu: 'શ્રી મોતી હવેલી યાત્રા સેવા આખી યાત્રા એક જ જગ્યાએથી ચલાવે છે: તરત ઇન્વૉઇસ સાથે પાલ બુકિંગ, દરેક પડાવ માટે પાલ ગોઠવણી, પરિવારના દરેક સભ્ય માટે પ્રસાદ QR અને ભેટની પાવતી. બધું ગુજરાતી અને અંગ્રેજીમાં ચાલે છે.',
     },
     do: {
       en: ['This is the login screen. Yatris and trust staff use the same app.', 'Click Next to log in as the trust.'],
@@ -62,22 +71,22 @@ export const DEMO_STEPS = [
     route: '/',
     title: { en: 'Trust dashboard', gu: 'ટ્રસ્ટ ડેશબોર્ડ' },
     say: {
-      en: 'After login the trust sees today at a glance: tent bookings, tent collection, bhet collection and meals served, with today\'s camp and package-wise bookings.',
-      gu: 'લૉગિન પછી ટ્રસ્ટને આજની સ્થિતિ એક નજરમાં દેખાય છે: તંબુ બુકિંગ, તંબુ આવક, ભેટ આવક અને પીરસાયેલ ભોજન, સાથે આજનો પડાવ અને પેકેજ મુજબ બુકિંગ.',
+      en: 'After login the trust sees today at a glance: paal bookings, paal collection, bhet collection and prasaad served, with today\'s camp and package-wise bookings.',
+      gu: 'લૉગિન પછી ટ્રસ્ટને આજની સ્થિતિ એક નજરમાં દેખાય છે: પાલ બુકિંગ, પાલ આવક, ભેટ આવક અને પીરસાયેલ પ્રસાદ, સાથે આજનો પડાવ અને પેકેજ મુજબ બુકિંગ.',
     },
     do: {
       en: ['Point at the four numbers on top.', 'Point at today\'s camp and its occupancy on the right.'],
-      gu: ['ઉપરના ચાર આંકડા બતાવો.', 'જમણી બાજુ આજનો પડાવ અને ભરાયેલ તંબુ બતાવો.'],
+      gu: ['ઉપરના ચાર આંકડા બતાવો.', 'જમણી બાજુ આજનો પડાવ અને ભરાયેલ પાલ બતાવો.'],
     },
   },
   {
     id: 'booking',
     role: 'admin',
     route: '/booking/new',
-    title: { en: 'Book a tent, give the invoice', gu: 'તંબુ બુક કરો, ઇન્વૉઇસ આપો' },
+    title: { en: 'Book a paal, give the invoice', gu: 'પાલ બુક કરો, ઇન્વૉઇસ આપો' },
     say: {
-      en: 'A family comes to the counter. We pick a package: ₹1,50,000 gives a 2-person tent, ₹90,000 a 3-person tent, and so on. We enter every member with their own mobile number, take the payment, and the invoice is ready on the spot.',
-      gu: 'એક પરિવાર કાઉન્ટર પર આવે છે. આપણે પેકેજ પસંદ કરીએ: ₹1,50,000માં 2 વ્યક્તિનો તંબુ, ₹90,000માં 3 વ્યક્તિનો તંબુ વગેરે. દરેક સભ્યનું નામ અને પોતાનો મોબાઇલ નંબર લખીએ, ચુકવણી લઈએ અને તરત ઇન્વૉઇસ તૈયાર.',
+      en: 'A family comes to the counter. We pick a package: ₹1,50,000 gives a 2-person paal, ₹90,000 a 3-person paal, and so on. We enter every member with their own mobile number, take the payment, and the invoice is ready on the spot.',
+      gu: 'એક પરિવાર કાઉન્ટર પર આવે છે. આપણે પેકેજ પસંદ કરીએ: ₹1,50,000માં 2 વ્યક્તિની પાલ, ₹90,000માં 3 વ્યક્તિની પાલ વગેરે. દરેક સભ્યનું નામ અને પોતાનો મોબાઇલ નંબર લખીએ, ચુકવણી લઈએ અને તરત ઇન્વૉઇસ તૈયાર.',
     },
     do: {
       en: [
@@ -101,8 +110,8 @@ export const DEMO_STEPS = [
     route: '/bookings',
     title: { en: 'All yatris in one list', gu: 'બધા યાત્રીઓ એક યાદીમાં' },
     say: {
-      en: 'Every booking is here, with search and a package filter. Opening a family shows each member with their mobile number, the family PIN, and their tent number for every day.',
-      gu: 'બધા બુકિંગ અહીં છે, શોધ અને પેકેજ ફિલ્ટર સાથે. પરિવાર ખોલતાં દરેક સભ્ય તેના મોબાઇલ નંબર સાથે, પરિવારનો પિન અને દરેક દિવસનો તંબુ નંબર દેખાય છે.',
+      en: 'Every booking is here, with search and a package filter. Opening a family shows each member with their mobile number, the family PIN, and their paal number for every day.',
+      gu: 'બધા બુકિંગ અહીં છે, શોધ અને પેકેજ ફિલ્ટર સાથે. પરિવાર ખોલતાં દરેક સભ્ય તેના મોબાઇલ નંબર સાથે, પરિવારનો પિન અને દરેક દિવસનો પાલ નંબર દેખાય છે.',
     },
     do: {
       en: ['Type "Pandya" in search.', 'Click the row to open the family panel; show the invoice button.'],
@@ -114,26 +123,26 @@ export const DEMO_STEPS = [
     id: 'placement',
     role: 'admin',
     route: '/placement',
-    title: { en: 'Tent placement for each day', gu: 'દરેક દિવસની તંબુ ગોઠવણી' },
+    title: { en: 'Paal placement for each day', gu: 'દરેક દિવસની પાલ ગોઠવણી' },
     say: {
-      en: 'Every yatra day has its own ground. The admin arranges the 60 tents in any shape just by dragging – rows, L shape, plus shape – nothing is fixed. Families still without a tent are on the left: drag a family onto a tent to give it to them.',
-      gu: 'દરેક યાત્રા દિવસનું પોતાનું મેદાન છે. એડમિન 60 તંબુને ફક્ત ખેંચીને કોઈ પણ આકારમાં ગોઠવે છે – લાઇન, L આકાર, + આકાર – કંઈ નક્કી નથી. જેમને તંબુ નથી મળ્યો તે પરિવારો ડાબી બાજુ છે: પરિવારને તંબુ પર ખેંચીને મૂકો એટલે તંબુ તેમનો.',
+      en: 'Every yatra day has its own ground. The admin arranges the 60 paal in any shape just by dragging – rows, L shape, plus shape – nothing is fixed. Families still without a paal are on the left: drag a family onto a paal to give it to them.',
+      gu: 'દરેક યાત્રા દિવસનું પોતાનું મેદાન છે. એડમિન 60 પાલને ફક્ત ખેંચીને કોઈ પણ આકારમાં ગોઠવે છે – લાઇન, L આકાર, + આકાર – કંઈ નક્કી નથી. જેમને પાલ નથી મળી તે પરિવારો ડાબી બાજુ છે: પરિવારને પાલ પર ખેંચીને મૂકો એટલે પાલ તેમની.',
     },
     do: {
       en: [
         'Switch Day 1 to Day 5 to show different shapes.',
-        'Drag "Bharatbhai Pandya" from the left list onto a free (dashed) tent.',
-        'Draw a box on empty ground to select many tents, then drag them together.',
-        'Click a tent to see its family on the right. Lock the day when done.',
+        'Drag "Bharatbhai Pandya" from the left list onto a free (dashed) paal.',
+        'Draw a box on empty ground to select many paal, then drag them together.',
+        'Click a paal to see its family on the right. Lock the day when done.',
       ],
       gu: [
         'દિવસ 1 થી 5 બદલીને જુદા આકાર બતાવો.',
-        'ડાબી યાદીમાંથી "Bharatbhai Pandya"ને ખાલી (તૂટક લાઇન) તંબુ પર ખેંચો.',
-        'ઘણા તંબુ પસંદ કરવા ખાલી જગ્યા પર ચોરસ ખેંચો, પછી સાથે ખસેડો.',
-        'તંબુ પર ક્લિક કરી જમણી બાજુ પરિવાર બતાવો. પૂરું થાય ત્યારે લૉક કરો.',
+        'ડાબી યાદીમાંથી "Bharatbhai Pandya"ને ખાલી (તૂટક લાઇન) પાલ પર ખેંચો.',
+        'ઘણા પાલ પસંદ કરવા ખાલી જગ્યા પર ચોરસ ખેંચો, પછી સાથે ખસેડો.',
+        'પાલ પર ક્લિક કરી જમણી બાજુ પરિવાર બતાવો. પૂરું થાય ત્યારે લૉક કરો.',
       ],
     },
-    actions: [{ id: 'placeFamily', label: { en: 'Give a tent for me', gu: 'મારા બદલે તંબુ આપો' } }],
+    actions: [{ id: 'placeFamily', label: { en: 'Give a paal for me', gu: 'મારા બદલે પાલ આપો' } }],
   },
   {
     id: 'memberLogin',
@@ -156,36 +165,36 @@ export const DEMO_STEPS = [
     route: '/',
     title: { en: 'Yatri home', gu: 'યાત્રી હોમ' },
     say: {
-      en: 'The yatri sees today\'s camp and their tent number, their meal pass, the family invoice, and can give bhet. Below is the tent number for every day of the yatra.',
-      gu: 'યાત્રીને આજનો પડાવ અને તંબુ નંબર, ભોજન પાસ, પરિવારનું ઇન્વૉઇસ દેખાય છે અને ભેટ આપી શકે છે. નીચે યાત્રાના દરેક દિવસનો તંબુ નંબર છે.',
+      en: 'The yatri sees today\'s camp and their paal number, their prasaad pass, the family invoice, and can raise a complaint. Below is the paal number for every day of the yatra.',
+      gu: 'યાત્રીને આજનો પડાવ અને પાલ નંબર, પ્રસાદ પાસ, પરિવારનું ઇન્વૉઇસ દેખાય છે અને ફરિયાદ કરી શકે છે. નીચે યાત્રાના દરેક દિવસનો પાલ નંબર છે.',
     },
     do: {
-      en: ['Point at the name: it is Jyotiben, not the head of family.', 'Point at the tent number for each day.'],
-      gu: ['નામ બતાવો: આ જ્યોતિબેન છે, મુખ્ય વ્યક્તિ નહીં.', 'દરેક દિવસનો તંબુ નંબર બતાવો.'],
+      en: ['Point at the name: it is Jyotiben, not the head of family.', 'Point at the paal number for each day.'],
+      gu: ['નામ બતાવો: આ જ્યોતિબેન છે, મુખ્ય વ્યક્તિ નહીં.', 'દરેક દિવસનો પાલ નંબર બતાવો.'],
     },
   },
   {
     id: 'myTent',
     role: 'member',
     route: '/my-tent',
-    title: { en: 'My tent on the ground map', gu: 'મેદાનના નકશામાં મારો તંબુ' },
+    title: { en: 'My paal on the ground map', gu: 'મેદાનના નકશામાં મારી પાલ' },
     say: {
-      en: 'The same ground map, read-only. Their own tent is highlighted, and on a phone the map zooms straight to it.',
-      gu: 'એ જ મેદાનનો નકશો, ફક્ત જોવા માટે. પોતાનો તંબુ અલગ રંગમાં દેખાય છે અને ફોનમાં નકશો સીધો તેના પર ઝૂમ થાય છે.',
+      en: 'The same ground map, read-only. Their own paal is highlighted, and on a phone the map zooms straight to it.',
+      gu: 'એ જ મેદાનનો નકશો, ફક્ત જોવા માટે. પોતાની પાલ અલગ રંગમાં દેખાય છે અને ફોનમાં નકશો સીધો તેના પર ઝૂમ થાય છે.',
     },
     do: {
-      en: ['Switch days to show the tent each day.', 'Tap the highlighted tent to see "This is my tent".'],
-      gu: ['દિવસ બદલીને દરેક દિવસનો તંબુ બતાવો.', 'હાઇલાઇટ તંબુ પર ટેપ કરી "આ મારો તંબુ છે" બતાવો.'],
+      en: ['Switch days to show the paal each day.', 'Tap the highlighted paal to see "This is my paal".'],
+      gu: ['દિવસ બદલીને દરેક દિવસનો પાલ બતાવો.', 'હાઇલાઇટ પાલ પર ટેપ કરી "આ મારી પાલ છે" બતાવો.'],
     },
   },
   {
     id: 'mealPass',
     role: 'member',
     route: '/meal-pass',
-    title: { en: 'Meal QR for every member', gu: 'દરેક સભ્ય માટે ભોજન QR' },
+    title: { en: 'Prasaad QR for every member', gu: 'દરેક સભ્ય માટે પ્રસાદ QR' },
     say: {
       en: 'Every member has their own QR, valid for today only. It works only in breakfast, lunch and dinner time, each open for 2.5 hours, at most 3 times a day.',
-      gu: 'દરેક સભ્યનો પોતાનો QR છે, ફક્ત આજ માટે માન્ય. તે ફક્ત નાસ્તો, બપોર અને રાત્રિ ભોજનના સમયે ચાલે છે, દરેક 2.5 કલાક, દિવસમાં વધુમાં વધુ 3 વખત.',
+      gu: 'દરેક સભ્યનો પોતાનો QR છે, ફક્ત આજ માટે માન્ય. તે ફક્ત નાસ્તો, બપોર અને રાત્રિ પ્રસાદના સમયે ચાલે છે, દરેક 2.5 કલાક, દિવસમાં વધુમાં વધુ 3 વખત.',
     },
     do: {
       en: ['Show Jyotiben\'s QR and the code under it.', 'Switch to Bharatbhai: a different QR.'],
@@ -193,13 +202,82 @@ export const DEMO_STEPS = [
     },
   },
   {
+    id: 'complaintRaise',
+    role: 'member',
+    route: '/complaints',
+    title: { en: 'Yatri raises a complaint', gu: 'યાત્રી ફરિયાદ કરે' },
+    say: {
+      en: 'If anything is wrong – no light in the paal, water, cleaning, prasaad – the yatri raises a complaint from their own phone. It gets a number, and they can follow it here until it is solved.',
+      gu: 'કંઈ પણ તકલીફ હોય – પાલમાં લાઇટ નથી, પાણી, સફાઈ, પ્રસાદ – યાત્રી પોતાના ફોનમાંથી ફરિયાદ કરે છે. ફરિયાદને નંબર મળે છે અને ઉકેલ આવે ત્યાં સુધી અહીં જોઈ શકાય છે.',
+    },
+    do: {
+      en: ['Press "Fill demo complaint" (or "Raise a complaint" and type it).', 'Show the categories, then press "Send complaint".', 'The complaint shows as "New".'],
+      gu: ['"ડેમો ફરિયાદ ભરો" દબાવો (અથવા "ફરિયાદ કરો" દબાવી જાતે લખો).', 'પ્રકાર બતાવો, પછી "ફરિયાદ મોકલો" દબાવો.', 'ફરિયાદ "નવી" તરીકે દેખાય છે.'],
+    },
+    actions: [{ id: 'fillComplaint', label: { en: 'Fill demo complaint', gu: 'ડેમો ફરિયાદ ભરો' } }],
+  },
+  {
+    id: 'complaintAssign',
+    role: 'admin',
+    route: '/complaints',
+    title: { en: 'Office assigns it to a sevak', gu: 'ઑફિસ સેવકને સોંપે' },
+    say: {
+      en: 'The trust office sees every complaint, with the yatri\'s mobile and today\'s paal number. They give it to a sevak – staff are added in Settings, each with their own login.',
+      gu: 'ટ્રસ્ટ ઑફિસ દરેક ફરિયાદ યાત્રીના મોબાઇલ અને આજના પાલ નંબર સાથે જુએ છે. તે ફરિયાદ કોઈ સેવકને સોંપે છે – સેવકો સેટિંગ્સમાં ઉમેરાય છે, દરેકનું પોતાનું લૉગિન.',
+    },
+    do: {
+      en: ['Point at the counts on top: New, In progress, Reopened, Resolved.', 'Press "Open demo complaint", choose Rajubhai Parmar, press Assign.', 'Show the history: raised, then assigned.'],
+      gu: ['ઉપરના આંકડા બતાવો: નવી, કામ ચાલુ, ફરી ખોલી, ઉકેલાઈ.', '"ડેમો ફરિયાદ ખોલો" દબાવો, રાજુભાઈ પરમાર પસંદ કરો, સોંપો દબાવો.', 'ઇતિહાસ બતાવો: ફરિયાદ કરી, પછી સોંપી.'],
+    },
+    actions: [
+      { id: 'openComplaint', label: { en: 'Open demo complaint', gu: 'ડેમો ફરિયાદ ખોલો' } },
+      { id: 'fillNote', note: 'assign', staffId: 'st1', label: { en: 'Choose Rajubhai + note', gu: 'રાજુભાઈ + નોંધ ભરો' } },
+    ],
+  },
+  {
+    id: 'complaintStaff',
+    role: 'staff',
+    route: '/complaints',
+    title: { en: 'Sevak fixes it', gu: 'સેવક ઉકેલ લાવે' },
+    say: {
+      en: 'Rajubhai logs in on his phone with his own mobile and PIN. He sees only the complaints given to him, can call the yatri, starts work, and marks it resolved with a short note.',
+      gu: 'રાજુભાઈ પોતાના ફોનમાં પોતાના મોબાઇલ અને પિન વડે લૉગિન કરે છે. તેમને ફક્ત પોતાને સોંપેલી ફરિયાદ દેખાય છે, યાત્રીને ફોન કરી શકે, કામ શરૂ કરે અને ટૂંકી નોંધ સાથે ઉકેલાઈ ગઈ તેમ નોંધે.',
+    },
+    do: {
+      en: ['Press "Open demo complaint", then "Start work".', 'Press "Fill resolve note", then "Mark resolved".'],
+      gu: ['"ડેમો ફરિયાદ ખોલો" દબાવો, પછી "કામ શરૂ કરો".', '"ઉકેલની નોંધ ભરો" દબાવો, પછી "ઉકેલાઈ ગઈ".'],
+    },
+    actions: [
+      { id: 'openComplaint', label: { en: 'Open demo complaint', gu: 'ડેમો ફરિયાદ ખોલો' } },
+      { id: 'fillNote', note: 'resolve', label: { en: 'Fill resolve note', gu: 'ઉકેલની નોંધ ભરો' } },
+    ],
+  },
+  {
+    id: 'complaintReopen',
+    role: 'member',
+    route: '/complaints',
+    title: { en: 'Yatri closes or reopens', gu: 'યાત્રી બંધ કરે કે ફરી ખોલે' },
+    say: {
+      en: 'Jyotiben sees it resolved. If she is happy she closes it. If not, she reopens it with the reason – it goes back to Rajubhai and shows as "Reopened" for the office.',
+      gu: 'જ્યોતિબેનને ફરિયાદ ઉકેલાઈ ગઈ તેમ દેખાય છે. સંતોષ હોય તો બંધ કરે. ન હોય તો કારણ લખી ફરી ખોલે – તે ફરી રાજુભાઈ પાસે જાય અને ઑફિસમાં "ફરી ખોલી" તરીકે દેખાય.',
+    },
+    do: {
+      en: ['Press "Open demo complaint" and show the full history.', 'Press "Fill reopen reason", then "Not solved – reopen" (or "Yes, solved – close").'],
+      gu: ['"ડેમો ફરિયાદ ખોલો" દબાવી આખો ઇતિહાસ બતાવો.', '"ફરી ખોલવાનું કારણ ભરો" દબાવો, પછી "નથી થયું – ફરી ખોલો" (અથવા "હા, થઈ ગયું – બંધ કરો").'],
+    },
+    actions: [
+      { id: 'openComplaint', label: { en: 'Open demo complaint', gu: 'ડેમો ફરિયાદ ખોલો' } },
+      { id: 'fillNote', note: 'reopen', label: { en: 'Fill reopen reason', gu: 'ફરી ખોલવાનું કારણ ભરો' } },
+    ],
+  },
+  {
     id: 'scanner',
     role: 'admin',
     route: '/meals/scan',
     title: { en: 'Scanning at the dining hall', gu: 'ભોજનશાળામાં સ્કેન' },
     say: {
-      en: 'The volunteer scans the QR with the phone camera, or types the code. Green means allowed; red means not allowed, with the reason. For the demo, each button scans Jyotiben\'s QR at a set time so every rule can be seen.',
-      gu: 'સ્વયંસેવક ફોનના કેમેરાથી QR સ્કેન કરે છે અથવા કોડ લખે છે. લીલું એટલે મંજૂર, લાલ એટલે નામંજૂર અને કારણ. ડેમો માટે દરેક બટન જ્યોતિબેનનો QR નક્કી સમયે સ્કેન કરે છે, જેથી દરેક નિયમ દેખાય.',
+      en: 'The sevak (staff login) or the office scans the QR with the phone camera, or types the code. Green means allowed; red means not allowed, with the reason. For the demo, each button scans Jyotiben\'s QR at a set time so every rule can be seen.',
+      gu: 'સેવક (સેવક લૉગિન) અથવા ઑફિસ ફોનના કેમેરાથી QR સ્કેન કરે છે અથવા કોડ લખે છે. લીલું એટલે મંજૂર, લાલ એટલે નામંજૂર અને કારણ. ડેમો માટે દરેક બટન જ્યોતિબેનનો QR નક્કી સમયે સ્કેન કરે છે, જેથી દરેક નિયમ દેખાય.',
     },
     do: {
       en: ['Press the scan buttons below one by one and read out the result.', 'Optional: click "Start camera" and scan the QR from a phone.'],
@@ -211,14 +289,14 @@ export const DEMO_STEPS = [
     id: 'mealReport',
     role: 'admin',
     route: '/meals/report',
-    title: { en: 'Meal report', gu: 'ભોજન રિપોર્ટ' },
+    title: { en: 'Prasaad report', gu: 'પ્રસાદ રિપોર્ટ' },
     say: {
-      en: 'The kitchen and the trust see how many people ate each meal, and exactly who, for any date.',
-      gu: 'રસોડું અને ટ્રસ્ટ કોઈ પણ તારીખે દરેક ભોજનમાં કેટલા લોકો જમ્યા અને કોણ જમ્યું તે જોઈ શકે છે.',
+      en: 'The kitchen and the trust see how many people took each prasaad, and exactly who, for any date.',
+      gu: 'રસોડું અને ટ્રસ્ટ કોઈ પણ તારીખે દરેક પ્રસાદમાં કેટલા લોકો જમ્યા અને કોણ જમ્યું તે જોઈ શકે છે.',
     },
     do: {
-      en: ['Point at the three meal counts.', 'Search "Pandya" to show Jyotiben\'s meals with times.'],
-      gu: ['ત્રણ ભોજનના આંકડા બતાવો.', '"Pandya" શોધી જ્યોતિબેનનું ભોજન સમય સાથે બતાવો.'],
+      en: ['Point at the three prasaad counts.', 'Search "Pandya" to show Jyotiben\'s prasaad with times.'],
+      gu: ['ત્રણ પ્રસાદના આંકડા બતાવો.', '"Pandya" શોધી જ્યોતિબેનનો પ્રસાદ સમય સાથે બતાવો.'],
     },
   },
   {
@@ -227,8 +305,8 @@ export const DEMO_STEPS = [
     route: '/bhet',
     title: { en: 'Bhet (donation) with receipt', gu: 'પાવતી સાથે ભેટ (દાન)' },
     say: {
-      en: 'Anyone can give bhet: at the counter, or from their own phone after login. Each gets a receipt with its own number; with a PAN the receipt also carries the 80G line.',
-      gu: 'કોઈ પણ ભેટ આપી શકે: કાઉન્ટર પર અથવા લૉગિન પછી પોતાના ફોનમાંથી. દરેકને પોતાના નંબર સાથે પાવતી મળે; PAN આપે તો પાવતીમાં 80G ની લાઇન પણ આવે.',
+      en: 'Bhet is entered only by the trust office, at the counter. Each bhet gets a receipt with its own number; with a PAN the receipt also carries the 80G line.',
+      gu: 'ભેટ ફક્ત ટ્રસ્ટ ઑફિસ કાઉન્ટર પર નોંધે છે. દરેક ભેટને પોતાના નંબર સાથે પાવતી મળે; PAN આપે તો પાવતીમાં 80G ની લાઇન પણ આવે.',
     },
     do: {
       en: ['Press "Fill demo bhet", then click Give Bhet.', 'Show the receipt, then Download PDF.'],
@@ -260,12 +338,12 @@ export const DEMO_STEPS = [
     route: '/settings',
     title: { en: 'Settings', gu: 'સેટિંગ્સ' },
     say: {
-      en: 'The trust controls package prices and tent sizes, meal timings, the trust name and address on invoices, and the admin password. That completes the demo.',
-      gu: 'ટ્રસ્ટ પેકેજની કિંમત અને તંબુનું કદ, ભોજનનો સમય, ઇન્વૉઇસ પરનું ટ્રસ્ટનું નામ-સરનામું અને એડમિન પાસવર્ડ બદલી શકે છે. ડેમો પૂરો.',
+      en: 'The trust controls package prices and paal sizes, prasaad timings, the trust name and address on invoices, and the admin password. That completes the demo.',
+      gu: 'ટ્રસ્ટ પેકેજની કિંમત અને પાલનું કદ, પ્રસાદનો સમય, ઇન્વૉઇસ પરનું ટ્રસ્ટનું નામ-સરનામું અને એડમિન પાસવર્ડ બદલી શકે છે. ડેમો પૂરો.',
     },
     do: {
-      en: ['Point at packages and meal timings.', 'Before the next demo, press "Reset demo data" below.'],
-      gu: ['પેકેજ અને ભોજનનો સમય બતાવો.', 'આગલા ડેમો પહેલાં નીચે "ડેમો ડેટા ફરી લાવો" દબાવો.'],
+      en: ['Point at packages and prasaad timings.', 'Before the next demo, press "Reset demo data" below.'],
+      gu: ['પેકેજ અને પ્રસાદનો સમય બતાવો.', 'આગલા ડેમો પહેલાં નીચે "ડેમો ડેટા ફરી લાવો" દબાવો.'],
     },
     actions: [{ id: 'reset', label: { en: 'Reset demo data', gu: 'ડેમો ડેટા ફરી લાવો' } }],
   },

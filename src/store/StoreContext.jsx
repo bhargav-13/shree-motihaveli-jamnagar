@@ -7,7 +7,7 @@ import { dayKey, uid } from '../utils/format';
  * Every function here maps 1:1 to a future backend API call, so swapping
  * to a real server later only means changing this file.
  */
-const KEY = 'mh_db_v4';
+const KEY = 'mh_db_v5';
 const SESSION_KEY = 'mh_session';
 const StoreContext = createContext(null);
 
@@ -63,6 +63,13 @@ export function StoreProvider({ children }) {
           }
         }
         return false;
+      },
+      // Staff (employees) log in with their mobile number + their own PIN
+      loginStaff(phone, pin) {
+        const p = phone.replace(/\D/g, '');
+        const s = (db.settings.staff || []).find((x) => x.phone === p && x.pin === pin.trim());
+        if (s) setSession({ role: 'staff', staffId: s.id });
+        return !!s;
       },
       loginAs: (s) => setSession(s), // used by the guided demo
       logout: () => setSession(null),
@@ -201,6 +208,39 @@ export function StoreProvider({ children }) {
         });
       },
 
+      // ---------- complaints ----------
+      // status: new -> assigned -> inProgress -> resolved -> closed
+      //         resolved -> reopened (member not satisfied) -> inProgress -> ...
+      addComplaint({ bookingId, personNo, category, text }) {
+        const b = db.bookings.find((x) => x.id === bookingId);
+        const person = b?.persons[personNo - 1] || {};
+        const max = db.complaints.reduce((m, c) => Math.max(m, Number(c.id.split('-').pop()) || 0), 0);
+        const at = Date.now();
+        const c = {
+          id: `CMP-${String(max + 1).padStart(4, '0')}`,
+          bookingId, personNo, name: person.name || b?.name, phone: person.phone || b?.phone,
+          category, text: text.trim(), status: 'new', assignedTo: null,
+          createdAt: at, updatedAt: at,
+          history: [{ at, by: 'member', action: 'created', status: 'new', note: '' }],
+        };
+        update((d) => { d.complaints.push(c); return d; });
+        return c;
+      },
+      /** by: 'member' | 'admin' | staffId ; action: assigned | started | resolved | reopened | closed */
+      complaintAction(id, { action, by, note = '', assignedTo }) {
+        const status = { assigned: 'assigned', started: 'inProgress', resolved: 'resolved', reopened: 'reopened', closed: 'closed' }[action];
+        update((d) => {
+          const c = d.complaints.find((x) => x.id === id);
+          if (!c) return d;
+          const at = Date.now();
+          if (assignedTo !== undefined) c.assignedTo = assignedTo;
+          c.status = status;
+          c.updatedAt = at;
+          c.history.push({ at, by, action, status, note: note.trim(), assignedTo: assignedTo ?? undefined });
+          return d;
+        });
+      },
+
       // ---------- settings ----------
       saveSettings(settings) {
         update((d) => { d.settings = settings; return d; });
@@ -213,9 +253,10 @@ export function StoreProvider({ children }) {
 
   const me = session?.role === 'member' ? db.bookings.find((b) => b.id === session.bookingId) : null;
   const mePersonNo = me ? Math.min(session.personNo || 1, me.persons.length) : null;
+  const staffMe = session?.role === 'staff' ? (db.settings.staff || []).find((s) => s.id === session.staffId) : null;
 
   return (
-    <StoreContext.Provider value={{ db, session, me, mePersonNo, isAdmin: session?.role === 'admin', ...api }}>
+    <StoreContext.Provider value={{ db, session, me, mePersonNo, staffMe, isAdmin: session?.role === 'admin', isStaff: !!staffMe, ...api }}>
       {children}
     </StoreContext.Provider>
   );

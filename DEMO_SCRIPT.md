@@ -16,7 +16,7 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### Demo data used
 
-- **Logins:** Trust (admin) `admin` / `admin123`
+- **Logins:** Trust (admin) `admin` / `admin123` · Staff (sevak) Rajubhai Parmar `9879000001` / PIN `1234`
 - **Family booked in step 3:** Bharatbhai Pandya, Jamnagar – Gold, 3 persons, PIN `2345`
   - Bharatbhai Pandya, 48 – `9000012345`
   - Jyotiben Pandya, 45 – `9000012346`
@@ -26,7 +26,7 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### Step 1. What this app does
 
-**Say:** Shree Moti Haveli Yatra Seva runs the whole yatra from one place: tent booking with an instant invoice, tent layout for every camp, a meal QR for every family member, and bhet receipts. Everything works in Gujarati and English.
+**Say:** Shree Moti Haveli Yatra Seva runs the whole yatra from one place: paal booking with an instant invoice, paal layout for every camp, a prasaad QR for every family member, and bhet receipts. Everything works in Gujarati and English.
 
 **Do:**
 
@@ -35,16 +35,16 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### Step 2. Trust dashboard
 
-**Say:** After login the trust sees today at a glance: tent bookings, tent collection, bhet collection and meals served, with today's camp and package-wise bookings.
+**Say:** After login the trust sees today at a glance: paal bookings, paal collection, bhet collection and prasaad served, with today's camp and package-wise bookings.
 
 **Do:**
 
 1. Point at the four numbers on top.
 2. Point at today's camp and its occupancy on the right.
 
-### Step 3. Book a tent, give the invoice
+### Step 3. Book a paal, give the invoice
 
-**Say:** A family comes to the counter. We pick a package: ₹1,50,000 gives a 2-person tent, ₹90,000 a 3-person tent, and so on. We enter every member with their own mobile number, take the payment, and the invoice is ready on the spot.
+**Say:** A family comes to the counter. We pick a package: ₹1,50,000 gives a 2-person paal, ₹90,000 a 3-person paal, and so on. We enter every member with their own mobile number, take the payment, and the invoice is ready on the spot.
 
 **Do:**
 
@@ -57,7 +57,7 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### Step 4. All yatris in one list
 
-**Say:** Every booking is here, with search and a package filter. Opening a family shows each member with their mobile number, the family PIN, and their tent number for every day.
+**Say:** Every booking is here, with search and a package filter. Opening a family shows each member with their mobile number, the family PIN, and their paal number for every day.
 
 **Do:**
 
@@ -66,18 +66,18 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 *Panel buttons:* `Open demo family`
 
-### Step 5. Tent placement for each day
+### Step 5. Paal placement for each day
 
-**Say:** Every yatra day has its own ground. The admin arranges the 60 tents in any shape just by dragging – rows, L shape, plus shape – nothing is fixed. Families still without a tent are on the left: drag a family onto a tent to give it to them.
+**Say:** Every yatra day has its own ground. The admin arranges the 60 paal in any shape just by dragging – rows, L shape, plus shape – nothing is fixed. Families still without a paal are on the left: drag a family onto a paal to give it to them.
 
 **Do:**
 
 1. Switch Day 1 to Day 5 to show different shapes.
-2. Drag "Bharatbhai Pandya" from the left list onto a free (dashed) tent.
-3. Draw a box on empty ground to select many tents, then drag them together.
-4. Click a tent to see its family on the right. Lock the day when done.
+2. Drag "Bharatbhai Pandya" from the left list onto a free (dashed) paal.
+3. Draw a box on empty ground to select many paal, then drag them together.
+4. Click a paal to see its family on the right. Lock the day when done.
 
-*Panel buttons:* `Give a tent for me`
+*Panel buttons:* `Give a paal for me`
 
 ### Step 6. Each family member logs in
 
@@ -92,23 +92,23 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### Step 7. Yatri home
 
-**Say:** The yatri sees today's camp and their tent number, their meal pass, the family invoice, and can give bhet. Below is the tent number for every day of the yatra.
+**Say:** The yatri sees today's camp and their paal number, their prasaad pass, the family invoice, and can raise a complaint. Below is the paal number for every day of the yatra.
 
 **Do:**
 
 1. Point at the name: it is Jyotiben, not the head of family.
-2. Point at the tent number for each day.
+2. Point at the paal number for each day.
 
-### Step 8. My tent on the ground map
+### Step 8. My paal on the ground map
 
-**Say:** The same ground map, read-only. Their own tent is highlighted, and on a phone the map zooms straight to it.
+**Say:** The same ground map, read-only. Their own paal is highlighted, and on a phone the map zooms straight to it.
 
 **Do:**
 
-1. Switch days to show the tent each day.
-2. Tap the highlighted tent to see "This is my tent".
+1. Switch days to show the paal each day.
+2. Tap the highlighted paal to see "This is my paal".
 
-### Step 9. Meal QR for every member
+### Step 9. Prasaad QR for every member
 
 **Say:** Every member has their own QR, valid for today only. It works only in breakfast, lunch and dinner time, each open for 2.5 hours, at most 3 times a day.
 
@@ -117,29 +117,75 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 1. Show Jyotiben's QR and the code under it.
 2. Switch to Bharatbhai: a different QR.
 
-### Step 10. Scanning at the dining hall
+### Step 10. Yatri raises a complaint
 
-**Say:** The volunteer scans the QR with the phone camera, or types the code. Green means allowed; red means not allowed, with the reason. For the demo, each button scans Jyotiben's QR at a set time so every rule can be seen.
+**Say:** If anything is wrong – no light in the paal, water, cleaning, prasaad – the yatri raises a complaint from their own phone. It gets a number, and they can follow it here until it is solved.
+
+**Do:**
+
+1. Press "Fill demo complaint" (or "Raise a complaint" and type it).
+2. Show the categories, then press "Send complaint".
+3. The complaint shows as "New".
+
+*Panel buttons:* `Fill demo complaint`
+
+### Step 11. Office assigns it to a sevak
+
+**Say:** The trust office sees every complaint, with the yatri's mobile and today's paal number. They give it to a sevak – staff are added in Settings, each with their own login.
+
+**Do:**
+
+1. Point at the counts on top: New, In progress, Reopened, Resolved.
+2. Press "Open demo complaint", choose Rajubhai Parmar, press Assign.
+3. Show the history: raised, then assigned.
+
+*Panel buttons:* `Open demo complaint`, `Choose Rajubhai + note`
+
+### Step 12. Sevak fixes it
+
+**Say:** Rajubhai logs in on his phone with his own mobile and PIN. He sees only the complaints given to him, can call the yatri, starts work, and marks it resolved with a short note.
+
+**Do:**
+
+1. Press "Open demo complaint", then "Start work".
+2. Press "Fill resolve note", then "Mark resolved".
+
+*Panel buttons:* `Open demo complaint`, `Fill resolve note`
+
+### Step 13. Yatri closes or reopens
+
+**Say:** Jyotiben sees it resolved. If she is happy she closes it. If not, she reopens it with the reason – it goes back to Rajubhai and shows as "Reopened" for the office.
+
+**Do:**
+
+1. Press "Open demo complaint" and show the full history.
+2. Press "Fill reopen reason", then "Not solved – reopen" (or "Yes, solved – close").
+
+*Panel buttons:* `Open demo complaint`, `Fill reopen reason`
+
+### Step 14. Scanning at the dining hall
+
+**Say:** The sevak (staff login) or the office scans the QR with the phone camera, or types the code. Green means allowed; red means not allowed, with the reason. For the demo, each button scans Jyotiben's QR at a set time so every rule can be seen.
 
 **Do:**
 
 1. Press the scan buttons below one by one and read out the result.
 2. Optional: click "Start camera" and scan the QR from a phone.
 
-*Panel buttons:* `09:15 Breakfast at 9:15 – allowed`, `09:20 Same QR again at 9:20 – already taken`, `11:35 Lunch at 11:35 – must wait 2.5 hours`, `12:30 Lunch at 12:30 – allowed`, `16:00 At 4:00 PM – no meal time`, `19:00 Bharatbhai dinner at 7:00 PM – allowed`
+*Panel buttons:* `09:15 Breakfast at 9:15 – allowed`, `09:20 Same QR again at 9:20 – already taken`, `11:35 Lunch at 11:35 – must wait 2.5 hours`, `12:30 Lunch at 12:30 – allowed`, `16:00 At 4:00 PM – no prasaad time`, `19:00 Bharatbhai dinner at 7:00 PM – allowed`
 
-### Step 11. Meal report
+### Step 15. Prasaad report
 
-**Say:** The kitchen and the trust see how many people ate each meal, and exactly who, for any date.
+**Say:** The kitchen and the trust see how many people took each prasaad, and exactly who, for any date.
 
 **Do:**
 
-1. Point at the three meal counts.
-2. Search "Pandya" to show Jyotiben's meals with times.
+1. Point at the three prasaad counts.
+2. Search "Pandya" to show Jyotiben's prasaad with times.
 
-### Step 12. Bhet (donation) with receipt
+### Step 16. Bhet (donation) with receipt
 
-**Say:** Anyone can give bhet: at the counter, or from their own phone after login. Each gets a receipt with its own number; with a PAN the receipt also carries the 80G line.
+**Say:** Bhet is entered only by the trust office, at the counter. Each bhet gets a receipt with its own number; with a PAN the receipt also carries the 80G line.
 
 **Do:**
 
@@ -148,7 +194,7 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 *Panel buttons:* `Fill demo bhet`
 
-### Step 13. Gujarati and English
+### Step 17. Gujarati and English
 
 **Say:** Every screen switches between Gujarati and English with one tap, at the top right. Invoices and receipts are always printed in both languages.
 
@@ -158,13 +204,13 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 *Panel buttons:* `Show in Gujarati`, `Show in English`
 
-### Step 14. Settings
+### Step 18. Settings
 
-**Say:** The trust controls package prices and tent sizes, meal timings, the trust name and address on invoices, and the admin password. That completes the demo.
+**Say:** The trust controls package prices and paal sizes, prasaad timings, the trust name and address on invoices, and the admin password. That completes the demo.
 
 **Do:**
 
-1. Point at packages and meal timings.
+1. Point at packages and prasaad timings.
 2. Before the next demo, press "Reset demo data" below.
 
 *Panel buttons:* `Reset demo data`
@@ -184,7 +230,7 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### ડેમો ડેટા
 
-- **લૉગિન:** ટ્રસ્ટ (એડમિન) `admin` / `admin123`
+- **લૉગિન:** ટ્રસ્ટ (એડમિન) `admin` / `admin123` · સેવક Rajubhai Parmar `9879000001` / PIN `1234`
 - **પગલું 3 માં બુક થતો પરિવાર:** Bharatbhai Pandya, Jamnagar – Gold, 3 વ્યક્તિ, PIN `2345`
   - Bharatbhai Pandya, 48 – `9000012345`
   - Jyotiben Pandya, 45 – `9000012346`
@@ -194,7 +240,7 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### પગલું 1. આ એપ શું કરે છે
 
-**બોલો:** શ્રી મોતી હવેલી યાત્રા સેવા આખી યાત્રા એક જ જગ્યાએથી ચલાવે છે: તરત ઇન્વૉઇસ સાથે તંબુ બુકિંગ, દરેક પડાવ માટે તંબુ ગોઠવણી, પરિવારના દરેક સભ્ય માટે ભોજન QR અને ભેટની પાવતી. બધું ગુજરાતી અને અંગ્રેજીમાં ચાલે છે.
+**બોલો:** શ્રી મોતી હવેલી યાત્રા સેવા આખી યાત્રા એક જ જગ્યાએથી ચલાવે છે: તરત ઇન્વૉઇસ સાથે પાલ બુકિંગ, દરેક પડાવ માટે પાલ ગોઠવણી, પરિવારના દરેક સભ્ય માટે પ્રસાદ QR અને ભેટની પાવતી. બધું ગુજરાતી અને અંગ્રેજીમાં ચાલે છે.
 
 **કરો:**
 
@@ -203,16 +249,16 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### પગલું 2. ટ્રસ્ટ ડેશબોર્ડ
 
-**બોલો:** લૉગિન પછી ટ્રસ્ટને આજની સ્થિતિ એક નજરમાં દેખાય છે: તંબુ બુકિંગ, તંબુ આવક, ભેટ આવક અને પીરસાયેલ ભોજન, સાથે આજનો પડાવ અને પેકેજ મુજબ બુકિંગ.
+**બોલો:** લૉગિન પછી ટ્રસ્ટને આજની સ્થિતિ એક નજરમાં દેખાય છે: પાલ બુકિંગ, પાલ આવક, ભેટ આવક અને પીરસાયેલ પ્રસાદ, સાથે આજનો પડાવ અને પેકેજ મુજબ બુકિંગ.
 
 **કરો:**
 
 1. ઉપરના ચાર આંકડા બતાવો.
-2. જમણી બાજુ આજનો પડાવ અને ભરાયેલ તંબુ બતાવો.
+2. જમણી બાજુ આજનો પડાવ અને ભરાયેલ પાલ બતાવો.
 
-### પગલું 3. તંબુ બુક કરો, ઇન્વૉઇસ આપો
+### પગલું 3. પાલ બુક કરો, ઇન્વૉઇસ આપો
 
-**બોલો:** એક પરિવાર કાઉન્ટર પર આવે છે. આપણે પેકેજ પસંદ કરીએ: ₹1,50,000માં 2 વ્યક્તિનો તંબુ, ₹90,000માં 3 વ્યક્તિનો તંબુ વગેરે. દરેક સભ્યનું નામ અને પોતાનો મોબાઇલ નંબર લખીએ, ચુકવણી લઈએ અને તરત ઇન્વૉઇસ તૈયાર.
+**બોલો:** એક પરિવાર કાઉન્ટર પર આવે છે. આપણે પેકેજ પસંદ કરીએ: ₹1,50,000માં 2 વ્યક્તિની પાલ, ₹90,000માં 3 વ્યક્તિની પાલ વગેરે. દરેક સભ્યનું નામ અને પોતાનો મોબાઇલ નંબર લખીએ, ચુકવણી લઈએ અને તરત ઇન્વૉઇસ તૈયાર.
 
 **કરો:**
 
@@ -225,7 +271,7 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### પગલું 4. બધા યાત્રીઓ એક યાદીમાં
 
-**બોલો:** બધા બુકિંગ અહીં છે, શોધ અને પેકેજ ફિલ્ટર સાથે. પરિવાર ખોલતાં દરેક સભ્ય તેના મોબાઇલ નંબર સાથે, પરિવારનો પિન અને દરેક દિવસનો તંબુ નંબર દેખાય છે.
+**બોલો:** બધા બુકિંગ અહીં છે, શોધ અને પેકેજ ફિલ્ટર સાથે. પરિવાર ખોલતાં દરેક સભ્ય તેના મોબાઇલ નંબર સાથે, પરિવારનો પિન અને દરેક દિવસનો પાલ નંબર દેખાય છે.
 
 **કરો:**
 
@@ -234,18 +280,18 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 *પેનલ બટન:* `ડેમો પરિવાર ખોલો`
 
-### પગલું 5. દરેક દિવસની તંબુ ગોઠવણી
+### પગલું 5. દરેક દિવસની પાલ ગોઠવણી
 
-**બોલો:** દરેક યાત્રા દિવસનું પોતાનું મેદાન છે. એડમિન 60 તંબુને ફક્ત ખેંચીને કોઈ પણ આકારમાં ગોઠવે છે – લાઇન, L આકાર, + આકાર – કંઈ નક્કી નથી. જેમને તંબુ નથી મળ્યો તે પરિવારો ડાબી બાજુ છે: પરિવારને તંબુ પર ખેંચીને મૂકો એટલે તંબુ તેમનો.
+**બોલો:** દરેક યાત્રા દિવસનું પોતાનું મેદાન છે. એડમિન 60 પાલને ફક્ત ખેંચીને કોઈ પણ આકારમાં ગોઠવે છે – લાઇન, L આકાર, + આકાર – કંઈ નક્કી નથી. જેમને પાલ નથી મળી તે પરિવારો ડાબી બાજુ છે: પરિવારને પાલ પર ખેંચીને મૂકો એટલે પાલ તેમની.
 
 **કરો:**
 
 1. દિવસ 1 થી 5 બદલીને જુદા આકાર બતાવો.
-2. ડાબી યાદીમાંથી "Bharatbhai Pandya"ને ખાલી (તૂટક લાઇન) તંબુ પર ખેંચો.
-3. ઘણા તંબુ પસંદ કરવા ખાલી જગ્યા પર ચોરસ ખેંચો, પછી સાથે ખસેડો.
-4. તંબુ પર ક્લિક કરી જમણી બાજુ પરિવાર બતાવો. પૂરું થાય ત્યારે લૉક કરો.
+2. ડાબી યાદીમાંથી "Bharatbhai Pandya"ને ખાલી (તૂટક લાઇન) પાલ પર ખેંચો.
+3. ઘણા પાલ પસંદ કરવા ખાલી જગ્યા પર ચોરસ ખેંચો, પછી સાથે ખસેડો.
+4. પાલ પર ક્લિક કરી જમણી બાજુ પરિવાર બતાવો. પૂરું થાય ત્યારે લૉક કરો.
 
-*પેનલ બટન:* `મારા બદલે તંબુ આપો`
+*પેનલ બટન:* `મારા બદલે પાલ આપો`
 
 ### પગલું 6. પરિવારનો દરેક સભ્ય લૉગિન કરે
 
@@ -260,54 +306,100 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### પગલું 7. યાત્રી હોમ
 
-**બોલો:** યાત્રીને આજનો પડાવ અને તંબુ નંબર, ભોજન પાસ, પરિવારનું ઇન્વૉઇસ દેખાય છે અને ભેટ આપી શકે છે. નીચે યાત્રાના દરેક દિવસનો તંબુ નંબર છે.
+**બોલો:** યાત્રીને આજનો પડાવ અને પાલ નંબર, પ્રસાદ પાસ, પરિવારનું ઇન્વૉઇસ દેખાય છે અને ફરિયાદ કરી શકે છે. નીચે યાત્રાના દરેક દિવસનો પાલ નંબર છે.
 
 **કરો:**
 
 1. નામ બતાવો: આ જ્યોતિબેન છે, મુખ્ય વ્યક્તિ નહીં.
-2. દરેક દિવસનો તંબુ નંબર બતાવો.
+2. દરેક દિવસનો પાલ નંબર બતાવો.
 
-### પગલું 8. મેદાનના નકશામાં મારો તંબુ
+### પગલું 8. મેદાનના નકશામાં મારી પાલ
 
-**બોલો:** એ જ મેદાનનો નકશો, ફક્ત જોવા માટે. પોતાનો તંબુ અલગ રંગમાં દેખાય છે અને ફોનમાં નકશો સીધો તેના પર ઝૂમ થાય છે.
+**બોલો:** એ જ મેદાનનો નકશો, ફક્ત જોવા માટે. પોતાની પાલ અલગ રંગમાં દેખાય છે અને ફોનમાં નકશો સીધો તેના પર ઝૂમ થાય છે.
 
 **કરો:**
 
-1. દિવસ બદલીને દરેક દિવસનો તંબુ બતાવો.
-2. હાઇલાઇટ તંબુ પર ટેપ કરી "આ મારો તંબુ છે" બતાવો.
+1. દિવસ બદલીને દરેક દિવસનો પાલ બતાવો.
+2. હાઇલાઇટ પાલ પર ટેપ કરી "આ મારી પાલ છે" બતાવો.
 
-### પગલું 9. દરેક સભ્ય માટે ભોજન QR
+### પગલું 9. દરેક સભ્ય માટે પ્રસાદ QR
 
-**બોલો:** દરેક સભ્યનો પોતાનો QR છે, ફક્ત આજ માટે માન્ય. તે ફક્ત નાસ્તો, બપોર અને રાત્રિ ભોજનના સમયે ચાલે છે, દરેક 2.5 કલાક, દિવસમાં વધુમાં વધુ 3 વખત.
+**બોલો:** દરેક સભ્યનો પોતાનો QR છે, ફક્ત આજ માટે માન્ય. તે ફક્ત નાસ્તો, બપોર અને રાત્રિ પ્રસાદના સમયે ચાલે છે, દરેક 2.5 કલાક, દિવસમાં વધુમાં વધુ 3 વખત.
 
 **કરો:**
 
 1. જ્યોતિબેનનો QR અને નીચેનો કોડ બતાવો.
 2. ભરતભાઈ પસંદ કરો: અલગ QR.
 
-### પગલું 10. ભોજનશાળામાં સ્કેન
+### પગલું 10. યાત્રી ફરિયાદ કરે
 
-**બોલો:** સ્વયંસેવક ફોનના કેમેરાથી QR સ્કેન કરે છે અથવા કોડ લખે છે. લીલું એટલે મંજૂર, લાલ એટલે નામંજૂર અને કારણ. ડેમો માટે દરેક બટન જ્યોતિબેનનો QR નક્કી સમયે સ્કેન કરે છે, જેથી દરેક નિયમ દેખાય.
+**બોલો:** કંઈ પણ તકલીફ હોય – પાલમાં લાઇટ નથી, પાણી, સફાઈ, પ્રસાદ – યાત્રી પોતાના ફોનમાંથી ફરિયાદ કરે છે. ફરિયાદને નંબર મળે છે અને ઉકેલ આવે ત્યાં સુધી અહીં જોઈ શકાય છે.
+
+**કરો:**
+
+1. "ડેમો ફરિયાદ ભરો" દબાવો (અથવા "ફરિયાદ કરો" દબાવી જાતે લખો).
+2. પ્રકાર બતાવો, પછી "ફરિયાદ મોકલો" દબાવો.
+3. ફરિયાદ "નવી" તરીકે દેખાય છે.
+
+*પેનલ બટન:* `ડેમો ફરિયાદ ભરો`
+
+### પગલું 11. ઑફિસ સેવકને સોંપે
+
+**બોલો:** ટ્રસ્ટ ઑફિસ દરેક ફરિયાદ યાત્રીના મોબાઇલ અને આજના પાલ નંબર સાથે જુએ છે. તે ફરિયાદ કોઈ સેવકને સોંપે છે – સેવકો સેટિંગ્સમાં ઉમેરાય છે, દરેકનું પોતાનું લૉગિન.
+
+**કરો:**
+
+1. ઉપરના આંકડા બતાવો: નવી, કામ ચાલુ, ફરી ખોલી, ઉકેલાઈ.
+2. "ડેમો ફરિયાદ ખોલો" દબાવો, રાજુભાઈ પરમાર પસંદ કરો, સોંપો દબાવો.
+3. ઇતિહાસ બતાવો: ફરિયાદ કરી, પછી સોંપી.
+
+*પેનલ બટન:* `ડેમો ફરિયાદ ખોલો`, `રાજુભાઈ + નોંધ ભરો`
+
+### પગલું 12. સેવક ઉકેલ લાવે
+
+**બોલો:** રાજુભાઈ પોતાના ફોનમાં પોતાના મોબાઇલ અને પિન વડે લૉગિન કરે છે. તેમને ફક્ત પોતાને સોંપેલી ફરિયાદ દેખાય છે, યાત્રીને ફોન કરી શકે, કામ શરૂ કરે અને ટૂંકી નોંધ સાથે ઉકેલાઈ ગઈ તેમ નોંધે.
+
+**કરો:**
+
+1. "ડેમો ફરિયાદ ખોલો" દબાવો, પછી "કામ શરૂ કરો".
+2. "ઉકેલની નોંધ ભરો" દબાવો, પછી "ઉકેલાઈ ગઈ".
+
+*પેનલ બટન:* `ડેમો ફરિયાદ ખોલો`, `ઉકેલની નોંધ ભરો`
+
+### પગલું 13. યાત્રી બંધ કરે કે ફરી ખોલે
+
+**બોલો:** જ્યોતિબેનને ફરિયાદ ઉકેલાઈ ગઈ તેમ દેખાય છે. સંતોષ હોય તો બંધ કરે. ન હોય તો કારણ લખી ફરી ખોલે – તે ફરી રાજુભાઈ પાસે જાય અને ઑફિસમાં "ફરી ખોલી" તરીકે દેખાય.
+
+**કરો:**
+
+1. "ડેમો ફરિયાદ ખોલો" દબાવી આખો ઇતિહાસ બતાવો.
+2. "ફરી ખોલવાનું કારણ ભરો" દબાવો, પછી "નથી થયું – ફરી ખોલો" (અથવા "હા, થઈ ગયું – બંધ કરો").
+
+*પેનલ બટન:* `ડેમો ફરિયાદ ખોલો`, `ફરી ખોલવાનું કારણ ભરો`
+
+### પગલું 14. ભોજનશાળામાં સ્કેન
+
+**બોલો:** સેવક (સેવક લૉગિન) અથવા ઑફિસ ફોનના કેમેરાથી QR સ્કેન કરે છે અથવા કોડ લખે છે. લીલું એટલે મંજૂર, લાલ એટલે નામંજૂર અને કારણ. ડેમો માટે દરેક બટન જ્યોતિબેનનો QR નક્કી સમયે સ્કેન કરે છે, જેથી દરેક નિયમ દેખાય.
 
 **કરો:**
 
 1. નીચેના સ્કેન બટન એક પછી એક દબાવો અને પરિણામ વાંચો.
 2. વૈકલ્પિક: "કેમેરા ચાલુ કરો" દબાવી ફોનમાંથી QR સ્કેન કરો.
 
-*પેનલ બટન:* `09:15 નાસ્તો 9:15 – મંજૂર`, `09:20 એ જ QR ફરી 9:20 – લઈ લીધું`, `11:35 બપોરે 11:35 – 2.5 કલાક રાહ`, `12:30 બપોરે 12:30 – મંજૂર`, `16:00 સાંજે 4:00 – ભોજન સમય નથી`, `19:00 ભરતભાઈ રાત્રે 7:00 – મંજૂર`
+*પેનલ બટન:* `09:15 નાસ્તો 9:15 – મંજૂર`, `09:20 એ જ QR ફરી 9:20 – લઈ લીધું`, `11:35 બપોરે 11:35 – 2.5 કલાક રાહ`, `12:30 બપોરે 12:30 – મંજૂર`, `16:00 સાંજે 4:00 – પ્રસાદ સમય નથી`, `19:00 ભરતભાઈ રાત્રે 7:00 – મંજૂર`
 
-### પગલું 11. ભોજન રિપોર્ટ
+### પગલું 15. પ્રસાદ રિપોર્ટ
 
-**બોલો:** રસોડું અને ટ્રસ્ટ કોઈ પણ તારીખે દરેક ભોજનમાં કેટલા લોકો જમ્યા અને કોણ જમ્યું તે જોઈ શકે છે.
+**બોલો:** રસોડું અને ટ્રસ્ટ કોઈ પણ તારીખે દરેક પ્રસાદમાં કેટલા લોકો જમ્યા અને કોણ જમ્યું તે જોઈ શકે છે.
 
 **કરો:**
 
-1. ત્રણ ભોજનના આંકડા બતાવો.
-2. "Pandya" શોધી જ્યોતિબેનનું ભોજન સમય સાથે બતાવો.
+1. ત્રણ પ્રસાદના આંકડા બતાવો.
+2. "Pandya" શોધી જ્યોતિબેનનો પ્રસાદ સમય સાથે બતાવો.
 
-### પગલું 12. પાવતી સાથે ભેટ (દાન)
+### પગલું 16. પાવતી સાથે ભેટ (દાન)
 
-**બોલો:** કોઈ પણ ભેટ આપી શકે: કાઉન્ટર પર અથવા લૉગિન પછી પોતાના ફોનમાંથી. દરેકને પોતાના નંબર સાથે પાવતી મળે; PAN આપે તો પાવતીમાં 80G ની લાઇન પણ આવે.
+**બોલો:** ભેટ ફક્ત ટ્રસ્ટ ઑફિસ કાઉન્ટર પર નોંધે છે. દરેક ભેટને પોતાના નંબર સાથે પાવતી મળે; PAN આપે તો પાવતીમાં 80G ની લાઇન પણ આવે.
 
 **કરો:**
 
@@ -316,7 +408,7 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 *પેનલ બટન:* `ડેમો ભેટ ભરો`
 
-### પગલું 13. ગુજરાતી અને અંગ્રેજી
+### પગલું 17. ગુજરાતી અને અંગ્રેજી
 
 **બોલો:** ઉપર જમણી બાજુ એક ટેપથી દરેક સ્ક્રીન ગુજરાતી અને અંગ્રેજી વચ્ચે બદલાય છે. ઇન્વૉઇસ અને પાવતી હંમેશા બંને ભાષામાં છપાય છે.
 
@@ -326,13 +418,13 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 *પેનલ બટન:* `ગુજરાતીમાં બતાવો`, `અંગ્રેજીમાં બતાવો`
 
-### પગલું 14. સેટિંગ્સ
+### પગલું 18. સેટિંગ્સ
 
-**બોલો:** ટ્રસ્ટ પેકેજની કિંમત અને તંબુનું કદ, ભોજનનો સમય, ઇન્વૉઇસ પરનું ટ્રસ્ટનું નામ-સરનામું અને એડમિન પાસવર્ડ બદલી શકે છે. ડેમો પૂરો.
+**બોલો:** ટ્રસ્ટ પેકેજની કિંમત અને પાલનું કદ, પ્રસાદનો સમય, ઇન્વૉઇસ પરનું ટ્રસ્ટનું નામ-સરનામું અને એડમિન પાસવર્ડ બદલી શકે છે. ડેમો પૂરો.
 
 **કરો:**
 
-1. પેકેજ અને ભોજનનો સમય બતાવો.
+1. પેકેજ અને પ્રસાદનો સમય બતાવો.
 2. આગલા ડેમો પહેલાં નીચે "ડેમો ડેટા ફરી લાવો" દબાવો.
 
 *પેનલ બટન:* `ડેમો ડેટા ફરી લાવો`

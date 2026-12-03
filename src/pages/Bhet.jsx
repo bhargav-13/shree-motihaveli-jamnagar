@@ -13,10 +13,10 @@ const QUICK = [501, 1100, 2100, 5100, 11000, 21000];
 
 export default function Bhet() {
   const { t, lang } = useLang();
-  const { db, addBhet, isAdmin, me } = useStore();
+  const { db, addBhet } = useStore(); // bhet is entered by the trust only
   const blank = () => ({
-    name: me?.name || '', phone: me?.phone || '', city: me?.city || '', pan: '',
-    amount: '', purpose: 'generalBhet', payMode: isAdmin ? 'cash' : 'upi', txnRef: '',
+    name: '', phone: '', city: '', pan: '',
+    amount: '', purpose: 'generalBhet', payMode: 'cash', txnRef: '',
   });
   const [f, setF] = useState(blank);
   const [err, setErr] = useState('');
@@ -38,7 +38,7 @@ export default function Bhet() {
     setF(blank());
   };
 
-  const mine = db.bhet.filter((b) => isAdmin || b.phone === me?.phone);
+  const mine = db.bhet;
   const list = [...mine]
     .filter((b) => !q || [b.name, b.phone, b.city, b.receiptNo].some((v) => String(v).toLowerCase().includes(q.toLowerCase())))
     .reverse();
@@ -116,13 +116,11 @@ export default function Bhet() {
 
         <Card bodyClass="">
           <div className="toolbar">
-            <div className="card-title grow">{isAdmin ? t('allBhet') : t('myBhet')}</div>
-            {isAdmin && (
-              <div className="input-icon">
-                <Search />
-                <input className="input" placeholder={t('search')} value={q} onChange={(e) => setQ(e.target.value)} />
-              </div>
-            )}
+            <div className="card-title grow">{t('allBhet')}</div>
+            <div className="input-icon">
+              <Search />
+              <input className="input" placeholder={t('search')} value={q} onChange={(e) => setQ(e.target.value)} />
+            </div>
           </div>
           <div className="table-wrap">
             <table className="table">

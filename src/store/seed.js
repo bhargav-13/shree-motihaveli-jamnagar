@@ -14,6 +14,12 @@ export const defaultSettings = {
   address: 'Moti Haveli, Darbargadh, Jamnagar, Gujarat 361001',
   phone: '+91 98250 00000',
   admin: { username: 'admin', password: 'admin123' },
+  // staff (employees / sevaks) log in with mobile + PIN and handle complaints and prasaad scanning
+  staff: [
+    { id: 'st1', name: 'Rajubhai Parmar', phone: '9879000001', pin: '1234', area: 'paal' },
+    { id: 'st2', name: 'Meenaben Joshi', phone: '9879000002', pin: '1234', area: 'prasaad' },
+    { id: 'st3', name: 'Kishorbhai Vyas', phone: '9879000003', pin: '1234', area: 'general' },
+  ],
   packages: [
     { id: 'p1', name: 'Premium', nameGu: 'પ્રીમિયમ', price: 150000, persons: 2 },
     { id: 'p2', name: 'Gold', nameGu: 'ગોલ્ડ', price: 90000, persons: 3 },
@@ -162,5 +168,48 @@ export function createSeed() {
     createdAt: now - (4 - i) * 3600000 * 7,
   }));
 
-  return { version: 1, settings, bookings, days, bhet, mealScans: [] };
+  // sample complaints in different states
+  const H = 3600000;
+  const ev = (at, by, action, status, note = '') => ({ at, by, action, status, note });
+  const complaints = [
+    {
+      b: bookings[2], p: 1, category: 'water', text: 'No water in the bathroom near our paal since morning.',
+      status: 'new', assignedTo: null,
+      history: [ev(now - 1 * H, 'member', 'created', 'new')],
+    },
+    {
+      b: bookings[4], p: 2, category: 'prasaad', text: 'Lunch prasaad was cold when we reached at 12:30.',
+      status: 'inProgress', assignedTo: 'st2',
+      history: [
+        ev(now - 5 * H, 'member', 'created', 'new'),
+        ev(now - 4.5 * H, 'admin', 'assigned', 'assigned', 'Meenaben, please check with the kitchen.'),
+        ev(now - 4 * H, 'st2', 'started', 'inProgress', 'Talked to the kitchen team.'),
+      ],
+    },
+    {
+      b: bookings[1], p: 1, category: 'paal', text: 'The paal zip is broken, it does not close at night.',
+      status: 'closed', assignedTo: 'st1',
+      history: [
+        ev(now - 30 * H, 'member', 'created', 'new'),
+        ev(now - 29 * H, 'admin', 'assigned', 'assigned'),
+        ev(now - 27 * H, 'st1', 'resolved', 'resolved', 'Zip replaced.'),
+        ev(now - 26 * H, 'member', 'closed', 'closed', 'Thank you.'),
+      ],
+    },
+  ].map((c, i) => ({
+    id: `CMP-${String(i + 1).padStart(4, '0')}`,
+    bookingId: c.b.id,
+    personNo: c.p,
+    name: c.b.persons[c.p - 1].name,
+    phone: c.b.persons[c.p - 1].phone,
+    category: c.category,
+    text: c.text,
+    status: c.status,
+    assignedTo: c.assignedTo,
+    createdAt: c.history[0].at,
+    updatedAt: c.history[c.history.length - 1].at,
+    history: c.history,
+  }));
+
+  return { version: 1, settings, bookings, days, bhet, mealScans: [], complaints };
 }

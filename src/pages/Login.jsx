@@ -9,7 +9,7 @@ import { Field, LangSwitch } from '../components/ui';
 
 export default function Login() {
   const { t, tx, lang } = useLang();
-  const { loginAdmin, loginMember, db } = useStore();
+  const { loginAdmin, loginMember, loginStaff, db } = useStore();
   const [mode, setMode] = useState('member');
   const [a, setA] = useState('');
   const [b, setB] = useState('');
@@ -17,10 +17,10 @@ export default function Login() {
 
   const submit = (e) => {
     e.preventDefault();
-    const ok = mode === 'admin' ? loginAdmin(a, b) : loginMember(a.replace(/\s/g, ''), b);
+    const ok = mode === 'admin' ? loginAdmin(a, b) : mode === 'staff' ? loginStaff(a.replace(/\s/g, ''), b) : loginMember(a.replace(/\s/g, ''), b);
     setErr(ok ? '' : t('wrongLogin'));
   };
-  useDemoAction('fillLogin', (x) => { setMode('member'); setA(x.phone); setB(x.pin); setErr(''); });
+  useDemoAction('fillLogin', (x) => { setMode(x.mode || 'member'); setA(x.phone); setB(x.pin); setErr(''); });
   const switchMode = (m) => { setMode(m); setA(''); setB(''); setErr(''); };
   const demo = db.bookings[0];
 
@@ -47,11 +47,12 @@ export default function Login() {
           <form className="login-form" onSubmit={submit}>
             <div>
               <h1>{t('login')}</h1>
-              <p className="muted mt" style={{ marginTop: 6 }}>{mode === 'member' ? t('loginHint') : t('adminLogin')}</p>
+              <p className="muted mt" style={{ marginTop: 6 }}>{mode === 'member' ? t('loginHint') : mode === 'staff' ? t('staffHelp') : t('adminLogin')}</p>
             </div>
 
             <div className="segmented lg" style={{ display: 'flex' }}>
               <button type="button" className={`grow ${mode === 'member' ? 'on' : ''}`} onClick={() => switchMode('member')}>{t('memberLogin')}</button>
+              <button type="button" className={`grow ${mode === 'staff' ? 'on' : ''}`} onClick={() => switchMode('staff')}>{t('staffLogin')}</button>
               <button type="button" className={`grow ${mode === 'admin' ? 'on' : ''}`} onClick={() => switchMode('admin')}>{t('adminLogin')}</button>
             </div>
 
@@ -86,6 +87,7 @@ export default function Login() {
               <b>{t('demoLogins')}</b>
               <div>{t('adminLogin')}: admin / admin123</div>
               {demo && <div>{t('memberLogin')}: {demo.phone} / {demo.pin}</div>}
+              {db.settings.staff?.[0] && <div>{t('staffLogin')}: {db.settings.staff[0].phone} / {db.settings.staff[0].pin}</div>}
               <button type="button" className="btn btn-sm mt" style={{ marginTop: 10 }} onClick={startDemo}>
                 <Presentation />{t('startDemo')}
               </button>

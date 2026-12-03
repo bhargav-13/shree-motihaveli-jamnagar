@@ -14,11 +14,12 @@ import MemberHome from './pages/member/MemberHome';
 import MyTent from './pages/member/MyTent';
 import MealPass from './pages/member/MealPass';
 import DemoPanel from './demo/DemoPanel';
+import Complaints from './pages/Complaints';
 
 export default function App() {
-  const { session, isAdmin, me } = useStore();
+  const { session, isAdmin, isStaff, me } = useStore();
 
-  const loggedOut = !session || (session.role === 'member' && !me);
+  const loggedOut = !session || (session.role === 'member' && !me) || (session.role === 'staff' && !isStaff);
 
   // DemoPanel keeps the same place in the tree so it survives login / logout
   return (
@@ -35,6 +36,12 @@ export default function App() {
             <Route path="meals/scan" element={<MealScanner />} />
             <Route path="meals/report" element={<MealReport />} />
             <Route path="settings" element={<Settings />} />
+            <Route path="bhet" element={<Bhet />} />
+          </>
+        ) : isStaff ? (
+          <>
+            <Route index element={<Navigate to="/complaints" replace />} />
+            <Route path="meals/scan" element={<MealScanner />} />
           </>
         ) : (
           <>
@@ -43,7 +50,7 @@ export default function App() {
             <Route path="meal-pass" element={<MealPass />} />
           </>
         )}
-        <Route path="bhet" element={<Bhet />} />
+        <Route path="complaints" element={<Complaints key={session?.role} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

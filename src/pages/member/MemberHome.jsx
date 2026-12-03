@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Tent, QrCode, Receipt, HandHeart } from 'lucide-react';
+import { Tent, QrCode, Receipt, MessageSquareWarning } from 'lucide-react';
 import { useLang } from '../../i18n/LangContext';
 import { useStore } from '../../store/StoreContext';
 import { Card } from '../../components/ui';
@@ -28,6 +28,7 @@ export default function MemberHome() {
   const todayKey = dayKey(now);
   const today = db.days.find((d) => d.date === todayKey);
   const tent = today?.tents.find((x) => x.bookingId === me.id);
+  const openComplaints = db.complaints.filter((c) => c.bookingId === me.id && c.status !== 'closed').length;
 
   return (
     <div className="stack">
@@ -52,7 +53,7 @@ export default function MemberHome() {
         <Tile to="/my-tent" icon={Tent} label={t('myTent')} value={today ? (tent ? `${t('tentNo')} ${tent.no}` : t('notPlaced')) : '—'} />
         <Tile to="/meal-pass" icon={QrCode} label={t('mealPass')} value={`${me.persons.length} ${t('persons')}`} />
         <Tile as="button" type="button" onClick={() => setInv(true)} icon={Receipt} label={t('myInvoice')} value={inr(me.amount)} />
-        <Tile to="/bhet" icon={HandHeart} label={t('bhet')} value={t('giveBhet')} />
+        <Tile to="/complaints" icon={MessageSquareWarning} label={t('complaints')} value={openComplaints ? `${t('openCount')}: ${openComplaints}` : t('raiseComplaint')} />
       </div>
 
       <Card title={t('tentsByDay')} bodyClass="">
