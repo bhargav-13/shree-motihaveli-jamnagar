@@ -1,0 +1,247 @@
+import { Fragment, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Check, Users, ArrowLeft, ArrowRight, CircleAlert, Banknote, Smartphone, FileText, Landmark, Info } from 'lucide-react';
+import { useLang } from '../../i18n/LangContext';
+import { useStore } from '../../store/StoreContext';
+import { Card, Field, PageHead } from '../../components/ui';
+import DocModal from '../../components/DocModal';
+import { inr } from '../../utils/format';
+import { useDemoAction } from '../../demo/bus';
+
+export const PAY_MODES = [
+  ['cash', Banknote],
+  ['upi', Smartphone],
+  ['cheque', FileText],
+  ['bank', Landmark],
+];
+
+const blankForm = { name: '', phone: '', city: '', pin: '', payMode: 'cash', txnRef: '' };
+
+export default function NewBooking() {
+  const { t, tx } = useLang();
+  const { db, addBooking } = useStore();
+  const nav = useNavigate();
+  const [step, setStep] = useState(1);
+  const [pkgId, setPkgId] = useState(null);
+  const [form, setForm] = useState(blankForm);
+  const [persons, setPersons] = useState([]);
+  const [err, setErr] = useState('');
+  const [done, setDone] = useState(null);
+
+  const pkg = db.settings.packages.find((p) => p.id === pkgId);
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const setPerson = (i, k, v) => setPersons((ps) => ps.map((p, j) => (j === i ? { ...p, [k]: v } : p)));
+
+  const choose = (p) => {
+    setPkgId(p.id);
+    setPersons((old) => Array.from({ length: p.persons }, (_, i) => old[i] || { name: '', age: '', phone: '' }));
+  };
+
+  const next = () => {
+    setErr('');
+    if (step === 1) {
+      if (!pkg) return setErr(t('choosePackage'));
+      return setStep(2);
+    }
+    if (step === 2) {
+      const phone = form.phone.replace(/\D/g, '');
+      if (!form.name.trim() || phone.length !== 10 || !form.city.trim()) return setErr(t('required'));
+      const filled = persons.map((p, i) => ({
+        ...p,
+        name: p.name.trim() || (i === 0 ? form.name.trim() : ''),
+        phone: i === 0 ? phone : (p.phone || '').replace(/\D/g, ''),
+      }));
+      if (filled.some((p) => !p.name)) return setErr(t('required'));
+      // every member needs their own number (children under 12 may use a parent's login)
+      const bad = filled.find((p) => (p.phone ? p.phone.length !== 10 : !(Number(p.age) > 0 && Number(p.age) < 12)));
+      if (bad) return setErr(`${t('memberPhoneNeeded')}: ${bad.name}`);
+      const used = new Set(db.bookings.flatMap((b) => [b.phone, ...b.persons.map((x) => x.phone)]).filter(Boolean));
+      const mine = filled.map((p) => p.phone).filter(Boolean);
+      const dup = mine.find((x, i) => used.has(x) || mine.indexOf(x) !== i);
+      if (dup) return setErr(`${t('duplicateMobile')}: ${dup}`);
+      setPersons(filled);
+      setForm((f) => ({ ...f, phone, pin: f.pin || phone.slice(-4) }));
+      return setStep(3);
+    }
+    if (!/^\d{4}$/.test(form.pin)) return setErr(`${t('required')} (${t('pin')}: 4)`);
+    if (form.payMode !== 'cash' && !form.txnRef.trim()) return setErr(t('required'));
+    setDone(addBooking({ ...form, packageId: pkgId, persons }));
+  };
+
+  // guided demo: fill a sample family and jump to the members step
+  useDemoAction('fillBooking', ({ data }) => {
+    setDone(null); setErr('');
+    setPkgId(data.packageId);
+    setPersons(data.persons.map((p) => ({ ...p })));
+    setForm({ name: data.name, phone: data.phone, city: data.city, pin: data.pin, payMode: data.payMode, txnRef: data.txnRef });
+    setStep(2);
+  });
+
+  const back = () => { setErr(''); setStep((s) => s - 1); };
+  const reset = () => { setDone(null); setStep(1); setPkgId(null); setPersons([]); setForm(blankForm); };
+  const steps = [t('step1'), t('step2'), t('step3')];
+
+  return (
+    <>
+      <PageHead title={t('newBooking')} sub={t('choosePackage')} />
+
+      <div className="stepper">
+        {steps.map((s, i) => (
+          <Fragment key={s}>
+            {i > 0 && <div className="stepper-line" />}
+            <div className={`stepper-item ${step === i + 1 ? 'on' : ''} ${step > i + 1 ? 'done' : ''}`}>
+              <span className="stepper-num">{step > i + 1 ? <Check /> : i + 1}</span>
+              <span className="txt">{s}</span>
+            </div>
+          </Fragment>
+        ))}
+      </div>
+
+      <div className="grid grid-main-side">
+        <Card
+          title={steps[step - 1]}
+          footer={
+            <>
+              {step > 1 && <button className="btn" onClick={back}><ArrowLeft />{t('back')}</button>}
+              <div className="grow" />
+              <button className="btn btn-primary" onClick={next}>
+                {step === 3 ? <><Check />{t('confirmPay')}</> : <>{t('next')}<ArrowRight /></>}
+              </button>
+            </>
+          }
+        >
+          <div className="stack">
+            {step === 1 && (
+              <div className="pkg-list">
+                {db.settings.packages.map((p) => (
+                  <button key={p.id} type="button" className={`pkg ${pkgId === p.id ? 'on' : ''}`} onClick={() => choose(p)}>
+                    <div className="pkg-top">
+                      <span className="pkg-name">{tx(p.name, p.nameGu)}</span>
+                      <span className="pkg-radio" />
+                    </div>
+                    <div className="pkg-price">{inr(p.price)}</div>
+                    <div className="pkg-meta"><Users />{p.persons} {t('personTent')}</div>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {step === 2 && (
+              <>
+                <div className="form-grid">
+                  <Field label={t('headName')} className="col-2">
+                    <input className="input" value={form.name} onChange={set('name')} autoFocus />
+                  </Field>
+                  <Field label={t('mobile')}>
+                    <input className="input" value={form.phone} onChange={set('phone')} inputMode="numeric" maxLength={11} placeholder="10 digits" />
+                  </Field>
+                  <Field label={t('city')}>
+                    <input className="input" value={form.city} onChange={set('city')} />
+                  </Field>
+                </div>
+                <div>
+                  <div className="label">{t('familyMembers')} ({pkg.persons})</div>
+                  <div className="hint" style={{ margin: '2px 0 10px' }}>{t('memberPhoneHint')}</div>
+                  <div className="member-head">
+                    <span />
+                    <span>{t('memberName')}</span>
+                    <span>{t('mobile')}</span>
+                    <span>{t('age')}</span>
+                  </div>
+                  <div className="stack-sm">
+                    {persons.map((p, i) => (
+                      <div key={i} className="member-row">
+                        <span className="member-idx">{i + 1}</span>
+                        <input
+                          className="input"
+                          placeholder={i === 0 ? form.name || t('memberName') : t('memberName')}
+                          value={p.name}
+                          onChange={(e) => setPerson(i, 'name', e.target.value)}
+                        />
+                        <input
+                          className="input num"
+                          inputMode="numeric"
+                          maxLength={10}
+                          placeholder={i === 0 ? form.phone || '10 digits' : '10 digits'}
+                          value={i === 0 ? form.phone.replace(/\D/g, '') : p.phone}
+                          disabled={i === 0}
+                          title={i === 0 ? t('headPhoneNote') : undefined}
+                          onChange={(e) => setPerson(i, 'phone', e.target.value.replace(/\D/g, '').slice(0, 10))}
+                        />
+                        <input
+                          className="input"
+                          placeholder={t('age')}
+                          inputMode="numeric"
+                          value={p.age}
+                          onChange={(e) => setPerson(i, 'age', e.target.value.replace(/\D/g, '').slice(0, 3))}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+
+            {step === 3 && (
+              <>
+                <Field label={t('paymentMode')}>
+                  <div className="option-grid">
+                    {PAY_MODES.map(([m, Icon]) => (
+                      <button key={m} type="button" className={`option ${form.payMode === m ? 'on' : ''}`} onClick={() => setForm((f) => ({ ...f, payMode: m }))}>
+                        <Icon />{t(m)}
+                      </button>
+                    ))}
+                  </div>
+                </Field>
+                {form.payMode !== 'cash' && (
+                  <Field label={t('txnRef')}>
+                    <input className="input" value={form.txnRef} onChange={set('txnRef')} />
+                  </Field>
+                )}
+                <div className="form-grid">
+                  <Field label={t('mobile')}>
+                    <input className="input" value={form.phone} disabled />
+                  </Field>
+                  <Field label={t('pin')}>
+                    <input
+                      className="input mono"
+                      value={form.pin}
+                      inputMode="numeric"
+                      onChange={(e) => setForm((f) => ({ ...f, pin: e.target.value.replace(/\D/g, '').slice(0, 4) }))}
+                    />
+                  </Field>
+                </div>
+                <div className="alert alert-info"><Info />{t('loginPinNote')}</div>
+              </>
+            )}
+
+            {err && <div className="alert alert-danger"><CircleAlert />{err}</div>}
+          </div>
+        </Card>
+
+        <Card title={t('summary')}>
+          {pkg ? (
+            <>
+              <div className="summary-row"><span className="k">{t('package')}</span><span className="strong">{tx(pkg.name, pkg.nameGu)}</span></div>
+              <div className="summary-row"><span className="k">{t('capacity')}</span><span>{pkg.persons} {t('personTent')}</span></div>
+              {form.name && <div className="summary-row"><span className="k">{t('headName')}</span><span>{form.name}</span></div>}
+              {form.city && <div className="summary-row"><span className="k">{t('city')}</span><span>{form.city}</span></div>}
+              {step === 3 && <div className="summary-row"><span className="k">{t('paymentMode')}</span><span>{t(form.payMode)}</span></div>}
+              <div className="summary-total"><span className="muted">{t('total')}</span><span className="v">{inr(pkg.price)}</span></div>
+            </>
+          ) : (
+            <p className="muted small">{t('choosePackage')}</p>
+          )}
+        </Card>
+      </div>
+
+      <DocModal
+        open={!!done}
+        type="booking"
+        data={done}
+        successText={t('bookingDone')}
+        onClose={() => { reset(); nav('/bookings'); }}
+      />
+    </>
+  );
+}
