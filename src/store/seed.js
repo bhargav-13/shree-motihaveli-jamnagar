@@ -13,12 +13,12 @@ export const defaultSettings = {
   trustNameGu: 'શ્રી મોતી હવેલી ટ્રસ્ટ',
   address: 'Moti Haveli, Darbargadh, Jamnagar, Gujarat 361001',
   phone: '+91 98250 00000',
-  admin: { username: 'admin', password: 'admin123' },
-  // staff (employees / sevaks) log in with mobile + PIN and handle complaints and prasaad scanning
+  admin: { email: 'admin@motihaveli.test', password: 'admin123' },
+  // staff (employees / sevaks) log in with email + password and handle complaints and prasaad scanning
   staff: [
-    { id: 'st1', name: 'Rajubhai Parmar', phone: '9879000001', pin: '1234', area: 'paal' },
-    { id: 'st2', name: 'Meenaben Joshi', phone: '9879000002', pin: '1234', area: 'prasaad' },
-    { id: 'st3', name: 'Kishorbhai Vyas', phone: '9879000003', pin: '1234', area: 'general' },
+    { id: 'st1', name: 'Rajubhai Parmar', phone: '9879000001', email: 'raju@motihaveli.test', password: 'staff123', area: 'paal' },
+    { id: 'st2', name: 'Meenaben Joshi', phone: '9879000002', email: 'meena@motihaveli.test', password: 'staff123', area: 'prasaad' },
+    { id: 'st3', name: 'Kishorbhai Vyas', phone: '9879000003', email: 'kishor@motihaveli.test', password: 'staff123', area: 'general' },
   ],
   packages: [
     { id: 'p1', name: 'Premium', nameGu: 'પ્રીમિયમ', price: 150000, persons: 2 },
@@ -95,6 +95,11 @@ const demoPeople = [
   ['Nileshbhai Gandhi', 'Jamnagar', ['Nileshbhai Gandhi', 'Pritiben Gandhi']],
   ['Ashokbhai Dave', 'Rajkot', ['Ashokbhai Dave', 'Bhartiben Dave', 'Parth Dave']],
 ];
+// 'Rameshbhai Shah' -> ramesh.shah@example.com
+export const demoEmail = (name) => {
+  const [first, last] = name.toLowerCase().split(' ');
+  return `${first.replace(/(bhai|ben)$/, '')}.${last}@example.com`;
+};
 const pkgOrder = ['p1', 'p1', 'p2', 'p2', 'p3', 'p3', 'p4', 'p4', 'p1', 'p2'];
 
 export function createSeed() {
@@ -109,7 +114,7 @@ export function createSeed() {
       id: `B${1001 + i}`,
       invoiceNo: `INV-2026-${String(i + 1).padStart(4, '0')}`,
       name, city, phone,
-      pin: phone.slice(-4),
+      password: 'yatri123',
       packageId: pkg.id,
       packageName: pkg.name,
       packageNameGu: pkg.nameGu,
@@ -117,11 +122,12 @@ export function createSeed() {
       amount: pkg.price,
       payMode: ['cash', 'upi', 'cheque', 'bank'][i % 4],
       txnRef: i % 4 === 0 ? '' : `REF${8800 + i}`,
-      // every member has their own mobile number (used for their login + meal QR)
+      // every member has their own email (login) and mobile number (contact + meal QR)
       persons: persons.map((n, j) => ({
         name: n,
         age: String([56, 52, 24, 21, 78][j] ?? 30),
         phone: j === 0 ? phone : `9726${String(i * 10 + j).padStart(6, '0')}`,
+        email: demoEmail(n),
       })),
       createdAt: now - (10 - i) * 86400000,
     };

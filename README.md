@@ -18,12 +18,12 @@ npm run demo:script   # rewrites DEMO_SCRIPT.md from src/demo/steps.js
 
 | Who | Login |
 | --- | --- |
-| Trust / Admin | `admin` / `admin123` |
-| Yatri (member) | mobile `9825011111`, PIN `1111` (head of family B1001) |
-| Another member of the same family | mobile `9726000001`, PIN `1111` |
-| Staff (sevak) | mobile `9879000001`, PIN `1234` (Rajubhai Parmar; more staff in Settings) |
+| Trust / Admin | `admin@motihaveli.test` / `admin123` |
+| Yatri (member) | `ramesh.shah@example.com` / `yatri123` (head of family B1001) |
+| Another member of the same family | `kokila.shah@example.com` / `yatri123` |
+| Staff (sevak) | `raju@motihaveli.test` / `staff123` (Rajubhai Parmar; more staff in Settings) |
 
-Every family member has their own mobile number and logs in with it plus the family PIN (default PIN = last 4 digits of the head's mobile). Each member then sees their own prasaad QR. Children under 12 may be booked without a number.
+There is one login screen for everyone: email + password. The account decides what opens (trust, staff or yatri). Every family member logs in with their own email plus the family password (set at booking). Each member then sees their own prasaad QR. Children under 12 may be booked without a number or email.
 
 Settings → "Reset demo data" brings back the sample data.
 
@@ -35,7 +35,7 @@ The printable presenter script is [DEMO_SCRIPT.md](DEMO_SCRIPT.md) (English and 
 
 ## Features
 
-1. **Paal booking** – pick a package (₹1,50,000 → 2-person, ₹90,000 → 3, ₹70,000 → 4, ₹50,000 → 5; editable in Settings), enter the family, take payment (cash / UPI / cheque / bank), and a bilingual invoice opens right away with **Download PDF** and **Print**. The yatri gets a login (mobile + PIN).
+1. **Paal booking** – pick a package (₹1,50,000 → 2-person, ₹90,000 → 3, ₹70,000 → 4, ₹50,000 → 5; editable in Settings), enter the family, take payment (cash / UPI / cheque / bank), and a bilingual invoice opens right away with **Download PDF** and **Print**. The yatri gets a login (email + password).
 2. **Paal placement** – a one-screen workspace (pattern taken from seating-chart editors):
    - left: families without a paal; **drag a family onto a paal** to give it (dropping on an occupied paal swaps the two families)
    - centre: the ground, always fitted to the screen; paal are drawn as tent shapes and coloured by package; every paal and marker (gate, kitchen, toilet, water, mandir, office) is dragged freely – no fixed shapes
@@ -53,7 +53,7 @@ The printable presenter script is [DEMO_SCRIPT.md](DEMO_SCRIPT.md) (English and 
 5. **Complaints** – three roles:
    - yatri: raises a complaint from their phone (paal, prasaad, water, cleaning, light, bus, other) and follows it
    - trust office: sees all complaints with the yatri's mobile and today's paal number, assigns / reassigns to a staff member, can close
-   - staff (sevak): logs in with their own mobile + PIN, sees only complaints given to them, starts work, marks resolved with a note (staff can also use the prasaad scanner)
+   - staff (sevak): logs in with their own email + password, sees only complaints given to them, starts work, marks resolved with a note (staff can also use the prasaad scanner)
    - yatri: once resolved, closes it ("yes, solved") or reopens it with a reason, which sends it back to the same sevak
    - every step is kept in the complaint's history. Staff are managed in Settings.
 
@@ -78,5 +78,5 @@ src/
 ## Before going live (needs the backend)
 
 - QR signing happens in the browser now (demo only); real signing must be on the server.
-- Passwords / PINs are stored as plain text in localStorage; move them to the server with hashing.
+- Passwords are stored as plain text in localStorage; move them to the server with hashing.
 - Camera scanning needs HTTPS (or localhost) on phones.

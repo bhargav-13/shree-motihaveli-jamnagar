@@ -16,12 +16,12 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### Demo data used
 
-- **Logins:** Trust (admin) `admin` / `admin123` · Staff (sevak) Rajubhai Parmar `9879000001` / PIN `1234`
-- **Family booked in step 3:** Bharatbhai Pandya, Jamnagar – Gold, 3 persons, PIN `2345`
-  - Bharatbhai Pandya, 48 – `9000012345`
-  - Jyotiben Pandya, 45 – `9000012346`
+- **Logins:** Trust (admin) `admin@motihaveli.test` / `admin123` · Staff (sevak) Rajubhai Parmar `raju@motihaveli.test` / `staff123`
+- **Family booked in step 3:** Bharatbhai Pandya, Jamnagar – Gold, 3 persons, password `yatra2345`
+  - Bharatbhai Pandya, 48 – `9000012345` · `bharat.pandya@example.com`
+  - Jyotiben Pandya, 45 – `9000012346` · `jyoti.pandya@example.com`
   - Aarav Pandya, 10 – child, no phone
-- **Member who logs in:** `9000012346` / PIN `2345`
+- **Member who logs in:** `jyoti.pandya@example.com` / `yatra2345`
 - **Bhet:** ₹5100, PAN `ABCPP1234K`
 
 ### Step 1. What this app does
@@ -44,7 +44,7 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### Step 3. Book a paal, give the invoice
 
-**Say:** A family comes to the counter. We pick a package: ₹1,50,000 gives a 2-person paal, ₹90,000 a 3-person paal, and so on. We enter every member with their own mobile number, take the payment, and the invoice is ready on the spot.
+**Say:** A family comes to the counter. We pick a package: ₹1,50,000 gives a 2-person paal, ₹90,000 a 3-person paal, and so on. We enter every member with their own mobile number and email, take the payment, and the invoice is ready on the spot.
 
 **Do:**
 
@@ -57,7 +57,7 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### Step 4. All yatris in one list
 
-**Say:** Every booking is here, with search and a package filter. Opening a family shows each member with their mobile number, the family PIN, and their paal number for every day.
+**Say:** Every booking is here, with search and a package filter. Opening a family shows each member with their mobile number and email, the family password, and their paal number for every day.
 
 **Do:**
 
@@ -81,7 +81,7 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### Step 6. Each family member logs in
 
-**Say:** Now the yatri side. Every family member logs in on their own phone, with their own mobile number and the family PIN. Here Jyotiben logs in.
+**Say:** Now the yatri side. Every family member logs in on their own phone, with their own email and the family password. There is one login screen for everyone – the app opens the right side by itself. Here Jyotiben logs in.
 
 **Do:**
 
@@ -143,7 +143,7 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### Step 12. Sevak fixes it
 
-**Say:** Rajubhai logs in on his phone with his own mobile and PIN. He sees only the complaints given to him, can call the yatri, starts work, and marks it resolved with a short note.
+**Say:** Rajubhai logs in on his phone with his own email and password. He sees only the complaints given to him, can call the yatri, starts work, and marks it resolved with a short note.
 
 **Do:**
 
@@ -206,7 +206,7 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### Step 18. Settings
 
-**Say:** The trust controls package prices and paal sizes, prasaad timings, the trust name and address on invoices, and the admin password. That completes the demo.
+**Say:** The trust controls package prices and paal sizes, prasaad timings, the trust name and address on invoices, and the admin and staff logins. That completes the demo.
 
 **Do:**
 
@@ -230,12 +230,12 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### ડેમો ડેટા
 
-- **લૉગિન:** ટ્રસ્ટ (એડમિન) `admin` / `admin123` · સેવક Rajubhai Parmar `9879000001` / PIN `1234`
-- **પગલું 3 માં બુક થતો પરિવાર:** Bharatbhai Pandya, Jamnagar – Gold, 3 વ્યક્તિ, PIN `2345`
-  - Bharatbhai Pandya, 48 – `9000012345`
-  - Jyotiben Pandya, 45 – `9000012346`
+- **લૉગિન:** ટ્રસ્ટ (એડમિન) `admin@motihaveli.test` / `admin123` · સેવક Rajubhai Parmar `raju@motihaveli.test` / `staff123`
+- **પગલું 3 માં બુક થતો પરિવાર:** Bharatbhai Pandya, Jamnagar – Gold, 3 વ્યક્તિ, પાસવર્ડ `yatra2345`
+  - Bharatbhai Pandya, 48 – `9000012345` · `bharat.pandya@example.com`
+  - Jyotiben Pandya, 45 – `9000012346` · `jyoti.pandya@example.com`
   - Aarav Pandya, 10 – બાળક, ફોન નહીં
-- **લૉગિન કરનાર સભ્ય:** `9000012346` / PIN `2345`
+- **લૉગિન કરનાર સભ્ય:** `jyoti.pandya@example.com` / `yatra2345`
 - **ભેટ:** ₹5100, PAN `ABCPP1234K`
 
 ### પગલું 1. આ એપ શું કરે છે
@@ -258,7 +258,7 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### પગલું 3. પાલ બુક કરો, ઇન્વૉઇસ આપો
 
-**બોલો:** એક પરિવાર કાઉન્ટર પર આવે છે. આપણે પેકેજ પસંદ કરીએ: ₹1,50,000માં 2 વ્યક્તિની પાલ, ₹90,000માં 3 વ્યક્તિની પાલ વગેરે. દરેક સભ્યનું નામ અને પોતાનો મોબાઇલ નંબર લખીએ, ચુકવણી લઈએ અને તરત ઇન્વૉઇસ તૈયાર.
+**બોલો:** એક પરિવાર કાઉન્ટર પર આવે છે. આપણે પેકેજ પસંદ કરીએ: ₹1,50,000માં 2 વ્યક્તિની પાલ, ₹90,000માં 3 વ્યક્તિની પાલ વગેરે. દરેક સભ્યનું નામ, પોતાનો મોબાઇલ નંબર અને ઇમેઇલ લખીએ, ચુકવણી લઈએ અને તરત ઇન્વૉઇસ તૈયાર.
 
 **કરો:**
 
@@ -271,7 +271,7 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### પગલું 4. બધા યાત્રીઓ એક યાદીમાં
 
-**બોલો:** બધા બુકિંગ અહીં છે, શોધ અને પેકેજ ફિલ્ટર સાથે. પરિવાર ખોલતાં દરેક સભ્ય તેના મોબાઇલ નંબર સાથે, પરિવારનો પિન અને દરેક દિવસનો પાલ નંબર દેખાય છે.
+**બોલો:** બધા બુકિંગ અહીં છે, શોધ અને પેકેજ ફિલ્ટર સાથે. પરિવાર ખોલતાં દરેક સભ્ય તેના મોબાઇલ નંબર અને ઇમેઇલ સાથે, પરિવારનો પાસવર્ડ અને દરેક દિવસનો પાલ નંબર દેખાય છે.
 
 **કરો:**
 
@@ -295,7 +295,7 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### પગલું 6. પરિવારનો દરેક સભ્ય લૉગિન કરે
 
-**બોલો:** હવે યાત્રીની બાજુ. પરિવારનો દરેક સભ્ય પોતાના ફોનમાં પોતાના મોબાઇલ નંબર અને પરિવારના પિન વડે લૉગિન કરે છે. અહીં જ્યોતિબેન લૉગિન કરે છે.
+**બોલો:** હવે યાત્રીની બાજુ. પરિવારનો દરેક સભ્ય પોતાના ફોનમાં પોતાના ઇમેઇલ અને પરિવારના પાસવર્ડ વડે લૉગિન કરે છે. બધા માટે એક જ લૉગિન સ્ક્રીન છે – ઍપ પોતે સાચી બાજુ ખોલે છે. અહીં જ્યોતિબેન લૉગિન કરે છે.
 
 **કરો:**
 
@@ -357,7 +357,7 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### પગલું 12. સેવક ઉકેલ લાવે
 
-**બોલો:** રાજુભાઈ પોતાના ફોનમાં પોતાના મોબાઇલ અને પિન વડે લૉગિન કરે છે. તેમને ફક્ત પોતાને સોંપેલી ફરિયાદ દેખાય છે, યાત્રીને ફોન કરી શકે, કામ શરૂ કરે અને ટૂંકી નોંધ સાથે ઉકેલાઈ ગઈ તેમ નોંધે.
+**બોલો:** રાજુભાઈ પોતાના ફોનમાં પોતાના ઇમેઇલ અને પાસવર્ડ વડે લૉગિન કરે છે. તેમને ફક્ત પોતાને સોંપેલી ફરિયાદ દેખાય છે, યાત્રીને ફોન કરી શકે, કામ શરૂ કરે અને ટૂંકી નોંધ સાથે ઉકેલાઈ ગઈ તેમ નોંધે.
 
 **કરો:**
 
@@ -420,7 +420,7 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### પગલું 18. સેટિંગ્સ
 
-**બોલો:** ટ્રસ્ટ પેકેજની કિંમત અને પાલનું કદ, પ્રસાદનો સમય, ઇન્વૉઇસ પરનું ટ્રસ્ટનું નામ-સરનામું અને એડમિન પાસવર્ડ બદલી શકે છે. ડેમો પૂરો.
+**બોલો:** ટ્રસ્ટ પેકેજની કિંમત અને પાલનું કદ, પ્રસાદનો સમય, ઇન્વૉઇસ પરનું ટ્રસ્ટનું નામ-સરનામું અને એડમિન તથા સેવકના લૉગિન બદલી શકે છે. ડેમો પૂરો.
 
 **કરો:**
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, CircleAlert, Presentation } from 'lucide-react';
+import { ArrowRight, CircleAlert, Eye, EyeOff, Lock, Mail, Presentation } from 'lucide-react';
 import { useDemoAction } from '../demo/bus';
 import { startDemo } from '../demo/DemoPanel';
 import { useLang } from '../i18n/LangContext';
@@ -9,36 +9,43 @@ import { Field, LangSwitch } from '../components/ui';
 
 export default function Login() {
   const { t, tx, lang } = useLang();
-  const { loginAdmin, loginMember, loginStaff, db } = useStore();
-  const [mode, setMode] = useState('member');
-  const [a, setA] = useState('');
-  const [b, setB] = useState('');
+  const { login, db } = useStore();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [show, setShow] = useState(false);
   const [err, setErr] = useState('');
 
   const submit = (e) => {
     e.preventDefault();
-    const ok = mode === 'admin' ? loginAdmin(a, b) : mode === 'staff' ? loginStaff(a.replace(/\s/g, ''), b) : loginMember(a.replace(/\s/g, ''), b);
-    setErr(ok ? '' : t('wrongLogin'));
+    setErr(login(email, password) ? '' : t('wrongLogin'));
   };
-  useDemoAction('fillLogin', (x) => { setMode(x.mode || 'member'); setA(x.phone); setB(x.pin); setErr(''); });
-  const switchMode = (m) => { setMode(m); setA(''); setB(''); setErr(''); };
-  const demo = db.bookings[0];
+  const fill = (x) => { setEmail(x.email); setPassword(x.password); setErr(''); };
+  useDemoAction('fillLogin', fill);
+
+  // test accounts, read from the current data so they always work
+  const head = db.bookings[0];
+  const staff = db.settings.staff?.[0];
+  const tests = [
+    { label: t('adminLogin'), email: db.settings.admin.email, password: db.settings.admin.password },
+    head?.persons[0]?.email && { label: t('memberLogin'), email: head.persons[0].email, password: head.password },
+    staff?.email && { label: t('staffLogin'), email: staff.email, password: staff.password },
+  ].filter(Boolean);
 
   return (
     <div className="login">
       <aside className="login-aside">
-        <div className="hstack">
+        <div className="hstack login-brand">
           <BrandMark />
           <div>
             <div className="strong">{tx(db.settings.trustName, db.settings.trustNameGu)}</div>
-            <div className="small" style={{ opacity: 0.75 }}>{t('appSub')}</div>
+            <div className="small login-brand-sub">{t('appSub')}</div>
           </div>
         </div>
-        <div>
+        <div className="login-pitch">
           <div className={`login-quote ${lang === 'gu' ? 'login-quote-gu' : ''}`}>{t('loginTitle')}</div>
           <p>{t('loginSide')}</p>
         </div>
-        <div className="small" style={{ opacity: 0.6 }}>{db.settings.address}</div>
+        <div className="small login-addr">{db.settings.address}</div>
       </aside>
 
       <main className="login-main">
@@ -47,48 +54,67 @@ export default function Login() {
           <form className="login-form" onSubmit={submit}>
             <div>
               <h1>{t('login')}</h1>
-              <p className="muted mt" style={{ marginTop: 6 }}>{mode === 'member' ? t('loginHint') : mode === 'staff' ? t('staffHelp') : t('adminLogin')}</p>
+              <p className="muted" style={{ marginTop: 6 }}>{t('loginHint')}</p>
             </div>
 
-            <div className="segmented lg" style={{ display: 'flex' }}>
-              <button type="button" className={`grow ${mode === 'member' ? 'on' : ''}`} onClick={() => switchMode('member')}>{t('memberLogin')}</button>
-              <button type="button" className={`grow ${mode === 'staff' ? 'on' : ''}`} onClick={() => switchMode('staff')}>{t('staffLogin')}</button>
-              <button type="button" className={`grow ${mode === 'admin' ? 'on' : ''}`} onClick={() => switchMode('admin')}>{t('adminLogin')}</button>
-            </div>
-
-            <Field label={mode === 'admin' ? t('username') : t('mobile')}>
-              <input
-                className="input"
-                value={a}
-                onChange={(e) => setA(e.target.value)}
-                inputMode={mode === 'admin' ? 'text' : 'numeric'}
-                autoComplete="username"
-                autoFocus
-              />
+            <Field label={t('email')}>
+              <div className="input-icon">
+                <Mail />
+                <input
+                  className="input input-xl"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@example.com"
+                  autoComplete="username"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  autoFocus
+                  required
+                />
+              </div>
             </Field>
-            <Field label={mode === 'admin' ? t('password') : t('pin')}>
-              <input
-                className="input"
-                type="password"
-                value={b}
-                onChange={(e) => setB(e.target.value)}
-                inputMode={mode === 'admin' ? 'text' : 'numeric'}
-                autoComplete="current-password"
-              />
+            <Field label={t('password')}>
+              <div className="input-icon input-action">
+                <Lock />
+                <input
+                  className="input input-xl"
+                  type={show ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  className="input-action-btn"
+                  onClick={() => setShow((v) => !v)}
+                  aria-label={t(show ? 'hidePassword' : 'showPassword')}
+                  title={t(show ? 'hidePassword' : 'showPassword')}
+                >
+                  {show ? <EyeOff /> : <Eye />}
+                </button>
+              </div>
             </Field>
 
-            {err && <div className="alert alert-danger"><CircleAlert />{err}</div>}
+            {err && <div className="alert alert-danger" role="alert"><CircleAlert />{err}</div>}
 
-            <button className="btn btn-primary btn-lg btn-block">
+            <button className="btn btn-primary btn-xl btn-block">
               {t('login')} <ArrowRight />
             </button>
 
             <div className="demo-note">
-              <b>{t('demoLogins')}</b>
-              <div>{t('adminLogin')}: admin / admin123</div>
-              {demo && <div>{t('memberLogin')}: {demo.phone} / {demo.pin}</div>}
-              {db.settings.staff?.[0] && <div>{t('staffLogin')}: {db.settings.staff[0].phone} / {db.settings.staff[0].pin}</div>}
-              <button type="button" className="btn btn-sm mt" style={{ marginTop: 10 }} onClick={startDemo}>
+              <div className="demo-note-title">{t('demoLogins')}</div>
+              <div className="test-logins">
+                {tests.map((x) => (
+                  <button key={x.email} type="button" className="test-login" onClick={() => fill(x)}>
+                    <span className="test-login-role">{x.label}</span>
+                    <span className="test-login-cred mono">{x.email}</span>
+                    <span className="test-login-cred mono">{x.password}</span>
+                  </button>
+                ))}
+              </div>
+              <button type="button" className="btn btn-sm btn-block" onClick={startDemo}>
                 <Presentation />{t('startDemo')}
               </button>
             </div>

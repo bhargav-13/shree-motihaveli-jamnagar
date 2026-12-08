@@ -12,19 +12,20 @@ export const DEMO_FAMILY = {
   name: 'Bharatbhai Pandya',
   city: 'Jamnagar',
   phone: '9000012345',
-  pin: '2345',
+  email: 'bharat.pandya@example.com',
+  password: 'yatra2345',
   payMode: 'upi',
   txnRef: 'UPI-406112',
   persons: [
-    { name: 'Bharatbhai Pandya', age: '48', phone: '9000012345' },
-    { name: 'Jyotiben Pandya', age: '45', phone: '9000012346' },
-    { name: 'Aarav Pandya', age: '10', phone: '' },
+    { name: 'Bharatbhai Pandya', age: '48', phone: '9000012345', email: 'bharat.pandya@example.com' },
+    { name: 'Jyotiben Pandya', age: '45', phone: '9000012346', email: 'jyoti.pandya@example.com' },
+    { name: 'Aarav Pandya', age: '10', phone: '', email: '' },
   ],
 };
 // the member who logs in during the demo (Jyotiben, person 2)
-export const DEMO_MEMBER = { phone: '9000012346', pin: '2345', personNo: 2 };
+export const DEMO_MEMBER = { phone: '9000012346', email: 'jyoti.pandya@example.com', password: 'yatra2345', personNo: 2 };
 // fallback if the presenter skipped the booking step
-export const FALLBACK_MEMBER = { bookingId: 'B1001', phone: '9726000001', pin: '1111', personNo: 2 };
+export const FALLBACK_MEMBER = { bookingId: 'B1001', phone: '9726000001', email: 'kokila.shah@example.com', password: 'yatri123', personNo: 2 };
 
 export const DEMO_BHET = {
   amount: '5100', purpose: 'annadan', name: 'Jyotiben Pandya', phone: '9000012346',
@@ -32,7 +33,7 @@ export const DEMO_BHET = {
 };
 
 // staff member who handles the demo complaint
-export const DEMO_STAFF = { id: 'st1', name: 'Rajubhai Parmar', phone: '9879000001', pin: '1234' };
+export const DEMO_STAFF = { id: 'st1', name: 'Rajubhai Parmar', phone: '9879000001', email: 'raju@motihaveli.test', password: 'staff123' };
 export const DEMO_COMPLAINT = { category: 'electricity', text: 'No light in our paal since evening. Our paal is near the gate.' };
 export const DEMO_NOTES = {
   assign: 'Rajubhai, please check the light near the gate.',
@@ -85,8 +86,8 @@ export const DEMO_STEPS = [
     route: '/booking/new',
     title: { en: 'Book a paal, give the invoice', gu: 'પાલ બુક કરો, ઇન્વૉઇસ આપો' },
     say: {
-      en: 'A family comes to the counter. We pick a package: ₹1,50,000 gives a 2-person paal, ₹90,000 a 3-person paal, and so on. We enter every member with their own mobile number, take the payment, and the invoice is ready on the spot.',
-      gu: 'એક પરિવાર કાઉન્ટર પર આવે છે. આપણે પેકેજ પસંદ કરીએ: ₹1,50,000માં 2 વ્યક્તિની પાલ, ₹90,000માં 3 વ્યક્તિની પાલ વગેરે. દરેક સભ્યનું નામ અને પોતાનો મોબાઇલ નંબર લખીએ, ચુકવણી લઈએ અને તરત ઇન્વૉઇસ તૈયાર.',
+      en: 'A family comes to the counter. We pick a package: ₹1,50,000 gives a 2-person paal, ₹90,000 a 3-person paal, and so on. We enter every member with their own mobile number and email, take the payment, and the invoice is ready on the spot.',
+      gu: 'એક પરિવાર કાઉન્ટર પર આવે છે. આપણે પેકેજ પસંદ કરીએ: ₹1,50,000માં 2 વ્યક્તિની પાલ, ₹90,000માં 3 વ્યક્તિની પાલ વગેરે. દરેક સભ્યનું નામ, પોતાનો મોબાઇલ નંબર અને ઇમેઇલ લખીએ, ચુકવણી લઈએ અને તરત ઇન્વૉઇસ તૈયાર.',
     },
     do: {
       en: [
@@ -110,8 +111,8 @@ export const DEMO_STEPS = [
     route: '/bookings',
     title: { en: 'All yatris in one list', gu: 'બધા યાત્રીઓ એક યાદીમાં' },
     say: {
-      en: 'Every booking is here, with search and a package filter. Opening a family shows each member with their mobile number, the family PIN, and their paal number for every day.',
-      gu: 'બધા બુકિંગ અહીં છે, શોધ અને પેકેજ ફિલ્ટર સાથે. પરિવાર ખોલતાં દરેક સભ્ય તેના મોબાઇલ નંબર સાથે, પરિવારનો પિન અને દરેક દિવસનો પાલ નંબર દેખાય છે.',
+      en: 'Every booking is here, with search and a package filter. Opening a family shows each member with their mobile number and email, the family password, and their paal number for every day.',
+      gu: 'બધા બુકિંગ અહીં છે, શોધ અને પેકેજ ફિલ્ટર સાથે. પરિવાર ખોલતાં દરેક સભ્ય તેના મોબાઇલ નંબર અને ઇમેઇલ સાથે, પરિવારનો પાસવર્ડ અને દરેક દિવસનો પાલ નંબર દેખાય છે.',
     },
     do: {
       en: ['Type "Pandya" in search.', 'Click the row to open the family panel; show the invoice button.'],
@@ -150,8 +151,8 @@ export const DEMO_STEPS = [
     route: '/',
     title: { en: 'Each family member logs in', gu: 'પરિવારનો દરેક સભ્ય લૉગિન કરે' },
     say: {
-      en: 'Now the yatri side. Every family member logs in on their own phone, with their own mobile number and the family PIN. Here Jyotiben logs in.',
-      gu: 'હવે યાત્રીની બાજુ. પરિવારનો દરેક સભ્ય પોતાના ફોનમાં પોતાના મોબાઇલ નંબર અને પરિવારના પિન વડે લૉગિન કરે છે. અહીં જ્યોતિબેન લૉગિન કરે છે.',
+      en: 'Now the yatri side. Every family member logs in on their own phone, with their own email and the family password. There is one login screen for everyone – the app opens the right side by itself. Here Jyotiben logs in.',
+      gu: 'હવે યાત્રીની બાજુ. પરિવારનો દરેક સભ્ય પોતાના ફોનમાં પોતાના ઇમેઇલ અને પરિવારના પાસવર્ડ વડે લૉગિન કરે છે. બધા માટે એક જ લૉગિન સ્ક્રીન છે – ઍપ પોતે સાચી બાજુ ખોલે છે. અહીં જ્યોતિબેન લૉગિન કરે છે.',
     },
     do: {
       en: ['Press "Fill Jyotiben\'s login".', 'Click Login.'],
@@ -240,8 +241,8 @@ export const DEMO_STEPS = [
     route: '/complaints',
     title: { en: 'Sevak fixes it', gu: 'સેવક ઉકેલ લાવે' },
     say: {
-      en: 'Rajubhai logs in on his phone with his own mobile and PIN. He sees only the complaints given to him, can call the yatri, starts work, and marks it resolved with a short note.',
-      gu: 'રાજુભાઈ પોતાના ફોનમાં પોતાના મોબાઇલ અને પિન વડે લૉગિન કરે છે. તેમને ફક્ત પોતાને સોંપેલી ફરિયાદ દેખાય છે, યાત્રીને ફોન કરી શકે, કામ શરૂ કરે અને ટૂંકી નોંધ સાથે ઉકેલાઈ ગઈ તેમ નોંધે.',
+      en: 'Rajubhai logs in on his phone with his own email and password. He sees only the complaints given to him, can call the yatri, starts work, and marks it resolved with a short note.',
+      gu: 'રાજુભાઈ પોતાના ફોનમાં પોતાના ઇમેઇલ અને પાસવર્ડ વડે લૉગિન કરે છે. તેમને ફક્ત પોતાને સોંપેલી ફરિયાદ દેખાય છે, યાત્રીને ફોન કરી શકે, કામ શરૂ કરે અને ટૂંકી નોંધ સાથે ઉકેલાઈ ગઈ તેમ નોંધે.',
     },
     do: {
       en: ['Press "Open demo complaint", then "Start work".', 'Press "Fill resolve note", then "Mark resolved".'],
@@ -338,8 +339,8 @@ export const DEMO_STEPS = [
     route: '/settings',
     title: { en: 'Settings', gu: 'સેટિંગ્સ' },
     say: {
-      en: 'The trust controls package prices and paal sizes, prasaad timings, the trust name and address on invoices, and the admin password. That completes the demo.',
-      gu: 'ટ્રસ્ટ પેકેજની કિંમત અને પાલનું કદ, પ્રસાદનો સમય, ઇન્વૉઇસ પરનું ટ્રસ્ટનું નામ-સરનામું અને એડમિન પાસવર્ડ બદલી શકે છે. ડેમો પૂરો.',
+      en: 'The trust controls package prices and paal sizes, prasaad timings, the trust name and address on invoices, and the admin and staff logins. That completes the demo.',
+      gu: 'ટ્રસ્ટ પેકેજની કિંમત અને પાલનું કદ, પ્રસાદનો સમય, ઇન્વૉઇસ પરનું ટ્રસ્ટનું નામ-સરનામું અને એડમિન તથા સેવકના લૉગિન બદલી શકે છે. ડેમો પૂરો.',
     },
     do: {
       en: ['Point at packages and prasaad timings.', 'Before the next demo, press "Reset demo data" below.'],

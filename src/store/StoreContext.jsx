@@ -7,9 +7,12 @@ import { dayKey, uid } from '../utils/format';
  * Every function here maps 1:1 to a future backend API call, so swapping
  * to a real server later only means changing this file.
  */
-const KEY = 'mh_db_v5';
+const KEY = 'mh_db_v6';
 const SESSION_KEY = 'mh_session';
 const StoreContext = createContext(null);
+
+export const normEmail = (v) => String(v || '').trim().toLowerCase();
+export const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normEmail(v));
 
 const load = () => {
   try {
@@ -43,33 +46,31 @@ export function StoreProvider({ children }) {
 
     return {
       // ---------- auth ----------
-      loginAdmin(username, password) {
+      // One login for everyone: the email decides whether this is the trust
+      // (admin), a staff member or a yatri. Returns true when it worked.
+      login(email, password) {
+        const e = normEmail(email);
+        if (!e || !password) return false;
         const a = db.settings.admin;
-        if (username.trim() === a.username && password === a.password) {
+        if (e === normEmail(a.email) && password === a.password) {
           setSession({ role: 'admin' });
           return true;
         }
-        return false;
-      },
-      // Any family member logs in with their OWN mobile number + the family PIN.
-      loginMember(phone, pin) {
-        const p = phone.replace(/\D/g, '');
+        const s = (db.settings.staff || []).find((x) => normEmail(x.email) === e && x.password === password);
+        if (s) {
+          setSession({ role: 'staff', staffId: s.id });
+          return true;
+        }
+        // every family member logs in with their OWN email + the family password
         for (const b of db.bookings) {
-          if (b.pin !== pin.trim()) continue;
-          const idx = b.persons.findIndex((x) => x.phone === p);
-          if (idx >= 0 || b.phone === p) {
-            setSession({ role: 'member', bookingId: b.id, personNo: idx >= 0 ? idx + 1 : 1 });
+          if (b.password !== password) continue;
+          const idx = b.persons.findIndex((x) => normEmail(x.email) === e);
+          if (idx >= 0) {
+            setSession({ role: 'member', bookingId: b.id, personNo: idx + 1 });
             return true;
           }
         }
         return false;
-      },
-      // Staff (employees) log in with their mobile number + their own PIN
-      loginStaff(phone, pin) {
-        const p = phone.replace(/\D/g, '');
-        const s = (db.settings.staff || []).find((x) => x.phone === p && x.pin === pin.trim());
-        if (s) setSession({ role: 'staff', staffId: s.id });
-        return !!s;
       },
       loginAs: (s) => setSession(s), // used by the guided demo
       logout: () => setSession(null),
@@ -84,7 +85,7 @@ export function StoreProvider({ children }) {
           name: data.name.trim(),
           city: data.city.trim(),
           phone: data.phone.trim(),
-          pin: data.pin.trim(),
+          password: data.password,
           packageId: pkg.id,
           packageName: pkg.name,
           packageNameGu: pkg.nameGu,
@@ -92,7 +93,7 @@ export function StoreProvider({ children }) {
           amount: pkg.price,
           payMode: data.payMode,
           txnRef: data.txnRef.trim(),
-          persons: data.persons.map((p) => ({ name: p.name.trim(), age: p.age, phone: (p.phone || '').replace(/\D/g, '') })),
+          persons: data.persons.map((p) => ({ name: p.name.trim(), age: p.age, phone: (p.phone || '').replace(/\D/g, ''), email: normEmail(p.email) })),
           createdAt: Date.now(),
         };
         update((d) => { d.bookings.push(booking); return d; });

@@ -74,7 +74,7 @@ export default function DemoPanel() {
     setNote('');
     switch (a.id) {
       case 'fillBooking': sendDemo({ type: 'fillBooking', data: DEMO_FAMILY }); break;
-      case 'fillLogin': sendDemo({ type: 'fillLogin', phone: DEMO_MEMBER.phone, pin: DEMO_MEMBER.pin }); break;
+      case 'fillLogin': sendDemo({ type: 'fillLogin', ...(family ? DEMO_MEMBER : FALLBACK_MEMBER) }); break;
       case 'fillBhet': sendDemo({ type: 'fillBhet', data: DEMO_BHET }); break;
       case 'fillComplaint': sendDemo({ type: 'fillComplaint', data: DEMO_COMPLAINT }); break;
       case 'openComplaint': {

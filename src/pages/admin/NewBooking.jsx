@@ -2,7 +2,7 @@ import { Fragment, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Check, Users, ArrowLeft, ArrowRight, CircleAlert, Banknote, Smartphone, FileText, Landmark, Info } from 'lucide-react';
 import { useLang } from '../../i18n/LangContext';
-import { useStore } from '../../store/StoreContext';
+import { isEmail, normEmail, useStore } from '../../store/StoreContext';
 import { Card, Field, PageHead } from '../../components/ui';
 import DocModal from '../../components/DocModal';
 import { inr } from '../../utils/format';
@@ -15,7 +15,7 @@ export const PAY_MODES = [
   ['bank', Landmark],
 ];
 
-const blankForm = { name: '', phone: '', city: '', pin: '', payMode: 'cash', txnRef: '' };
+const blankForm = { name: '', phone: '', email: '', city: '', password: '', payMode: 'cash', txnRef: '' };
 
 export default function NewBooking() {
   const { t, tx } = useLang();
@@ -34,7 +34,7 @@ export default function NewBooking() {
 
   const choose = (p) => {
     setPkgId(p.id);
-    setPersons((old) => Array.from({ length: p.persons }, (_, i) => old[i] || { name: '', age: '', phone: '' }));
+    setPersons((old) => Array.from({ length: p.persons }, (_, i) => old[i] || { name: '', age: '', phone: '', email: '' }));
   };
 
   const next = () => {
@@ -45,11 +45,14 @@ export default function NewBooking() {
     }
     if (step === 2) {
       const phone = form.phone.replace(/\D/g, '');
+      const email = normEmail(form.email);
       if (!form.name.trim() || phone.length !== 10 || !form.city.trim()) return setErr(t('required'));
+      if (!isEmail(email)) return setErr(t('emailNeeded'));
       const filled = persons.map((p, i) => ({
         ...p,
         name: p.name.trim() || (i === 0 ? form.name.trim() : ''),
         phone: i === 0 ? phone : (p.phone || '').replace(/\D/g, ''),
+        email: i === 0 ? email : normEmail(p.email),
       }));
       if (filled.some((p) => !p.name)) return setErr(t('required'));
       // every member needs their own number (children under 12 may use a parent's login)
@@ -59,11 +62,18 @@ export default function NewBooking() {
       const mine = filled.map((p) => p.phone).filter(Boolean);
       const dup = mine.find((x, i) => used.has(x) || mine.indexOf(x) !== i);
       if (dup) return setErr(`${t('duplicateMobile')}: ${dup}`);
+      // an email is a login, so it must be valid and belong to one person only
+      const badMail = filled.find((p) => p.email && !isEmail(p.email));
+      if (badMail) return setErr(`${t('emailNeeded')}: ${badMail.name}`);
+      const usedMail = new Set([db.settings.admin.email, ...(db.settings.staff || []).map((x) => x.email), ...db.bookings.flatMap((b) => b.persons.map((x) => x.email))].filter(Boolean).map(normEmail));
+      const mails = filled.map((p) => p.email).filter(Boolean);
+      const dupMail = mails.find((x, i) => usedMail.has(x) || mails.indexOf(x) !== i);
+      if (dupMail) return setErr(`${t('duplicateEmail')}: ${dupMail}`);
       setPersons(filled);
-      setForm((f) => ({ ...f, phone, pin: f.pin || phone.slice(-4) }));
+      setForm((f) => ({ ...f, phone, email, password: f.password || `yatra${phone.slice(-4)}` }));
       return setStep(3);
     }
-    if (!/^\d{4}$/.test(form.pin)) return setErr(`${t('required')} (${t('pin')}: 4)`);
+    if (form.password.trim().length < 6) return setErr(t('passwordShort'));
     if (form.payMode !== 'cash' && !form.txnRef.trim()) return setErr(t('required'));
     setDone(addBooking({ ...form, packageId: pkgId, persons }));
   };
@@ -73,7 +83,7 @@ export default function NewBooking() {
     setDone(null); setErr('');
     setPkgId(data.packageId);
     setPersons(data.persons.map((p) => ({ ...p })));
-    setForm({ name: data.name, phone: data.phone, city: data.city, pin: data.pin, payMode: data.payMode, txnRef: data.txnRef });
+    setForm({ name: data.name, phone: data.phone, email: data.email, city: data.city, password: data.password, payMode: data.payMode, txnRef: data.txnRef });
     setStep(2);
   });
 
@@ -138,6 +148,9 @@ export default function NewBooking() {
                   <Field label={t('city')}>
                     <input className="input" value={form.city} onChange={set('city')} />
                   </Field>
+                  <Field label={t('email')} hint={t('loginEmailHint')} className="col-2">
+                    <input className="input" type="email" value={form.email} onChange={set('email')} placeholder="name@example.com" autoCapitalize="none" spellCheck={false} />
+                  </Field>
                 </div>
                 <div>
                   <div className="label">{t('familyMembers')} ({pkg.persons})</div>
@@ -146,6 +159,7 @@ export default function NewBooking() {
                     <span />
                     <span>{t('memberName')}</span>
                     <span>{t('mobile')}</span>
+                    <span>{t('email')}</span>
                     <span>{t('age')}</span>
                   </div>
                   <div className="stack-sm">
@@ -167,6 +181,16 @@ export default function NewBooking() {
                           disabled={i === 0}
                           title={i === 0 ? t('headPhoneNote') : undefined}
                           onChange={(e) => setPerson(i, 'phone', e.target.value.replace(/\D/g, '').slice(0, 10))}
+                        />
+                        <input
+                          className="input"
+                          type="email"
+                          placeholder={i === 0 ? form.email || t('email') : t('email')}
+                          value={i === 0 ? form.email : p.email || ''}
+                          disabled={i === 0}
+                          autoCapitalize="none"
+                          spellCheck={false}
+                          onChange={(e) => setPerson(i, 'email', e.target.value)}
                         />
                         <input
                           className="input"
@@ -199,16 +223,11 @@ export default function NewBooking() {
                   </Field>
                 )}
                 <div className="form-grid">
-                  <Field label={t('mobile')}>
-                    <input className="input" value={form.phone} disabled />
+                  <Field label={t('email')}>
+                    <input className="input" value={form.email} disabled />
                   </Field>
-                  <Field label={t('pin')}>
-                    <input
-                      className="input mono"
-                      value={form.pin}
-                      inputMode="numeric"
-                      onChange={(e) => setForm((f) => ({ ...f, pin: e.target.value.replace(/\D/g, '').slice(0, 4) }))}
-                    />
+                  <Field label={t('password')}>
+                    <input className="input mono" value={form.password} onChange={set('password')} autoCapitalize="none" spellCheck={false} />
                   </Field>
                 </div>
                 <div className="alert alert-info"><Info />{t('loginPinNote')}</div>

@@ -100,6 +100,9 @@ export default function Layout() {
               <Presentation /><span>Demo</span>
             </button>
             <LangSwitch />
+            <button className="btn btn-ghost btn-icon topbar-logout" onClick={logout} title={t('logout')} aria-label={t('logout')}>
+              <LogOut />
+            </button>
           </div>
         </header>
         <main className={`content ${fullWidth ? 'full' : ''}`}>

@@ -22,7 +22,7 @@ export default function Bookings() {
     .filter((b) => !pkg || b.packageId === pkg)
     .filter((b) => {
       const s = q.trim().toLowerCase();
-      return !s || [b.name, b.phone, b.city, b.id, b.invoiceNo, ...b.persons.map((p) => p.name)].some((v) => String(v).toLowerCase().includes(s));
+      return !s || [b.name, b.phone, b.city, b.id, b.invoiceNo, ...b.persons.flatMap((p) => [p.name, p.email])].some((v) => String(v).toLowerCase().includes(s));
     })
     .reverse();
   const total = list.reduce((n, b) => n + b.amount, 0);
@@ -104,7 +104,7 @@ export default function Bookings() {
           <div className="stack">
             <dl className="dl">
               <div><dt>{t('mobile')}</dt><dd className="num">{view.phone}</dd></div>
-              <div><dt>{t('pin')}</dt><dd className="mono">{view.pin}</dd></div>
+              <div><dt>{t('password')}</dt><dd className="mono">{view.password}</dd></div>
               <div><dt>{t('city')}</dt><dd>{view.city}</dd></div>
               <div><dt>{t('package')}</dt><dd>{tx(view.packageName, view.packageNameGu)} · {view.tentPersons} {t('persons')}</dd></div>
               <div><dt>{t('amount')}</dt><dd className="num">{inr(view.amount)}</dd></div>

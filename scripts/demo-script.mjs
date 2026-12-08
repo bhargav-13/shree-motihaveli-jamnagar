@@ -58,10 +58,10 @@ function section(lang) {
   t.prepList.forEach((x) => lines.push(`- [ ] ${x}`));
   lines.push('');
   lines.push(`### ${t.data}`, '');
-  lines.push(`- **${t.logins}:** ${t.admin} \`admin\` / \`admin123\` · ${t.staff} ${DEMO_STAFF.name} \`${DEMO_STAFF.phone}\` / PIN \`${DEMO_STAFF.pin}\``);
-  lines.push(`- **${t.family}:** ${DEMO_FAMILY.name}, ${DEMO_FAMILY.city} – Gold, 3 ${lang === 'en' ? 'persons' : 'વ્યક્તિ'}, PIN \`${DEMO_FAMILY.pin}\``);
-  DEMO_FAMILY.persons.forEach((p) => lines.push(`  - ${p.name}, ${p.age} – ${p.phone ? `\`${p.phone}\`` : t.child}`));
-  lines.push(`- **${t.member}:** \`${DEMO_MEMBER.phone}\` / PIN \`${DEMO_MEMBER.pin}\``);
+  lines.push(`- **${t.logins}:** ${t.admin} \`admin@motihaveli.test\` / \`admin123\` · ${t.staff} ${DEMO_STAFF.name} \`${DEMO_STAFF.email}\` / \`${DEMO_STAFF.password}\``);
+  lines.push(`- **${t.family}:** ${DEMO_FAMILY.name}, ${DEMO_FAMILY.city} – Gold, 3 ${lang === 'en' ? 'persons' : 'વ્યક્તિ'}, ${lang === 'en' ? 'password' : 'પાસવર્ડ'} \`${DEMO_FAMILY.password}\``);
+  DEMO_FAMILY.persons.forEach((p) => lines.push(`  - ${p.name}, ${p.age} – ${p.phone ? `\`${p.phone}\` · \`${p.email}\`` : t.child}`));
+  lines.push(`- **${t.member}:** \`${DEMO_MEMBER.email}\` / \`${DEMO_MEMBER.password}\``);
   lines.push(`- **${t.bhet}:** ₹${DEMO_BHET.amount}, PAN \`${DEMO_BHET.pan}\``);
   lines.push('');
 
