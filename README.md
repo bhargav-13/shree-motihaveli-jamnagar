@@ -43,6 +43,7 @@ The printable presenter script is [DEMO_SCRIPT.md](DEMO_SCRIPT.md) (English and 
    - select many with Ctrl/Shift, "Select many", or a box drawn on empty ground; arrow keys nudge, Delete removes, Esc clears
    - rotate, add/remove paal, lock a day, copy a layout from another day, auto-give free paal
    - yatris see the same map read-only with **their paal highlighted**; on phones it zooms straight to their paal
+   - **3D view** (default; 2D/3D switch, remembered per device): the same ground drawn with three.js – paal as ridge tents coloured by package, landmarks as small buildings, trees around the camp. Turn, zoom and pan; reset / top-view buttons. Admins click, drag paal, drop families and box-select (Shift + drag, or "Select many") in 3D too. For yatris the camera flies to their own paal, which has a flag, a ring and a pulsing label. three.js loads only when 3D is first opened; devices without WebGL get the 2D map. All tents are drawn as instanced meshes with GPU labels and the canvas renders only when something changes, so it stays smooth on phones
 3. **Prasaad QR** – each person gets their own QR (changes every day). Scanner (camera or typed code) checks the rules:
    - only during breakfast / lunch / dinner (each open 2.5 h, times in Settings)
    - once per prasaad
@@ -68,7 +69,8 @@ src/
   i18n/            translations.js (all English + Gujarati text), LangContext
   store/           StoreContext (data + actions), seed.js (demo data, ground size)
   utils/           format (₹, dates, amount in words), meal (prasaad QR code + rules), pdf
-  components/      Layout, GroundMap (drag-drop ground), InvoiceDoc, DocModal, Modal
+  components/      Layout, GroundMap (2D drag-drop ground), Ground3D (3D ground), GroundView (2D/3D switch),
+                   InvoiceDoc, DocModal, Modal
   pages/admin/     Dashboard, NewBooking, Bookings, Placement, MealScanner, MealReport, Settings
   pages/member/    MemberHome, MyTent, MealPass
   pages/Bhet.jsx   trust office only

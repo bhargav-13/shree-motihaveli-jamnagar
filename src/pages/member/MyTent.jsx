@@ -3,7 +3,7 @@ import { MapPin } from 'lucide-react';
 import { useLang } from '../../i18n/LangContext';
 import { useStore } from '../../store/StoreContext';
 import { Card, Dialog, Empty, PageHead } from '../../components/ui';
-import GroundMap from '../../components/GroundMap';
+import GroundView, { ViewSwitch, useGroundView } from '../../components/GroundView';
 import { DayPills, Legend } from '../admin/Placement';
 import { dayKey, fmtDate } from '../../utils/format';
 
@@ -12,6 +12,7 @@ export default function MyTent() {
   const { db, me } = useStore();
   const [dayId, setDayId] = useState(() => (db.days.find((d) => d.date === dayKey()) || db.days[0])?.id);
   const [info, setInfo] = useState(null);
+  const [view, setView] = useGroundView();
   const day = db.days.find((d) => d.id === dayId);
   const myTent = day?.tents.find((x) => x.bookingId === me.id);
 
@@ -22,7 +23,10 @@ export default function MyTent() {
         <Card><Empty>{t('noData')}</Empty></Card>
       ) : (
         <div className="stack">
-          <DayPills days={db.days} value={dayId} onChange={setDayId} />
+          <div className="mytent-bar">
+            <DayPills days={db.days} value={dayId} onChange={setDayId} />
+            <ViewSwitch value={view} onChange={setView} />
+          </div>
 
           <div className="card tent-callout">
             {myTent ? (
@@ -41,8 +45,9 @@ export default function MyTent() {
             )}
           </div>
 
-          <div className="card member-map">
-            <GroundMap
+          <div className={`card member-map ${view === '3d' ? 'is-3d' : ''}`}>
+            <GroundView
+              view={view}
               day={day}
               bookings={db.bookings}
               packages={db.settings.packages}

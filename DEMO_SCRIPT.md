@@ -72,9 +72,9 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 **Do:**
 
-1. Switch Day 1 to Day 5 to show different shapes.
-2. Drag "Bharatbhai Pandya" from the left list onto a free (dashed) paal.
-3. Draw a box on empty ground to select many paal, then drag them together.
+1. Switch Day 1 to Day 5 to show different shapes. The ground opens in 3D: drag empty ground to turn it, scroll to zoom.
+2. Drag "Bharatbhai Pandya" from the left list onto a free (white) paal.
+3. Hold Shift and draw a box on empty ground to select many paal, then drag them together.
 4. Click a paal to see its family on the right. Lock the day when done.
 
 *Panel buttons:* `Give a paal for me`
@@ -101,12 +101,13 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### Step 8. My paal on the ground map
 
-**Say:** The same ground map, read-only. Their own paal is highlighted, and on a phone the map zooms straight to it.
+**Say:** The same ground, read-only, in 3D. The camera flies straight to their own paal, which is marked with a flag and a pulsing ring. 2D is one tap away.
 
 **Do:**
 
 1. Switch days to show the paal each day.
-2. Tap the highlighted paal to see "This is my paal".
+2. Turn and zoom the ground; press the target button to fly back to my paal.
+3. Tap the highlighted paal to see "This is my paal".
 
 ### Step 9. Prasaad QR for every member
 
@@ -286,9 +287,9 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 **કરો:**
 
-1. દિવસ 1 થી 5 બદલીને જુદા આકાર બતાવો.
-2. ડાબી યાદીમાંથી "Bharatbhai Pandya"ને ખાલી (તૂટક લાઇન) પાલ પર ખેંચો.
-3. ઘણા પાલ પસંદ કરવા ખાલી જગ્યા પર ચોરસ ખેંચો, પછી સાથે ખસેડો.
+1. દિવસ 1 થી 5 બદલીને જુદા આકાર બતાવો. મેદાન 3Dમાં ખુલે છે: ફેરવવા ખાલી જગ્યા ખેંચો, ઝૂમ માટે સ્ક્રોલ કરો.
+2. ડાબી યાદીમાંથી "Bharatbhai Pandya"ને ખાલી (સફેદ) પાલ પર ખેંચો.
+3. Shift દબાવી ખાલી જગ્યા પર ચોરસ ખેંચી ઘણા પાલ પસંદ કરો, પછી સાથે ખસેડો.
 4. પાલ પર ક્લિક કરી જમણી બાજુ પરિવાર બતાવો. પૂરું થાય ત્યારે લૉક કરો.
 
 *પેનલ બટન:* `મારા બદલે પાલ આપો`
@@ -315,12 +316,13 @@ Read the **Say** part aloud, then do the **Do** part on screen. The same steps a
 
 ### પગલું 8. મેદાનના નકશામાં મારી પાલ
 
-**બોલો:** એ જ મેદાનનો નકશો, ફક્ત જોવા માટે. પોતાની પાલ અલગ રંગમાં દેખાય છે અને ફોનમાં નકશો સીધો તેના પર ઝૂમ થાય છે.
+**બોલો:** એ જ મેદાન, ફક્ત જોવા માટે, 3Dમાં. કૅમેરા સીધો પોતાની પાલ પર જાય છે, જે ધજા અને ધબકતા વર્તુળથી દેખાય છે. 2D એક ટૅપ દૂર છે.
 
 **કરો:**
 
 1. દિવસ બદલીને દરેક દિવસનો પાલ બતાવો.
-2. હાઇલાઇટ પાલ પર ટેપ કરી "આ મારી પાલ છે" બતાવો.
+2. મેદાન ફેરવો અને ઝૂમ કરો; નિશાન બટન દબાવી પાછા મારી પાલ પર જાઓ.
+3. હાઇલાઇટ પાલ પર ટેપ કરી "આ મારી પાલ છે" બતાવો.
 
 ### પગલું 9. દરેક સભ્ય માટે પ્રસાદ QR
 

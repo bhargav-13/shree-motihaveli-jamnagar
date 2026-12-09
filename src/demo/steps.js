@@ -131,15 +131,15 @@ export const DEMO_STEPS = [
     },
     do: {
       en: [
-        'Switch Day 1 to Day 5 to show different shapes.',
-        'Drag "Bharatbhai Pandya" from the left list onto a free (dashed) paal.',
-        'Draw a box on empty ground to select many paal, then drag them together.',
+        'Switch Day 1 to Day 5 to show different shapes. The ground opens in 3D: drag empty ground to turn it, scroll to zoom.',
+        'Drag "Bharatbhai Pandya" from the left list onto a free (white) paal.',
+        'Hold Shift and draw a box on empty ground to select many paal, then drag them together.',
         'Click a paal to see its family on the right. Lock the day when done.',
       ],
       gu: [
-        'દિવસ 1 થી 5 બદલીને જુદા આકાર બતાવો.',
-        'ડાબી યાદીમાંથી "Bharatbhai Pandya"ને ખાલી (તૂટક લાઇન) પાલ પર ખેંચો.',
-        'ઘણા પાલ પસંદ કરવા ખાલી જગ્યા પર ચોરસ ખેંચો, પછી સાથે ખસેડો.',
+        'દિવસ 1 થી 5 બદલીને જુદા આકાર બતાવો. મેદાન 3Dમાં ખુલે છે: ફેરવવા ખાલી જગ્યા ખેંચો, ઝૂમ માટે સ્ક્રોલ કરો.',
+        'ડાબી યાદીમાંથી "Bharatbhai Pandya"ને ખાલી (સફેદ) પાલ પર ખેંચો.',
+        'Shift દબાવી ખાલી જગ્યા પર ચોરસ ખેંચી ઘણા પાલ પસંદ કરો, પછી સાથે ખસેડો.',
         'પાલ પર ક્લિક કરી જમણી બાજુ પરિવાર બતાવો. પૂરું થાય ત્યારે લૉક કરો.',
       ],
     },
@@ -180,12 +180,12 @@ export const DEMO_STEPS = [
     route: '/my-tent',
     title: { en: 'My paal on the ground map', gu: 'મેદાનના નકશામાં મારી પાલ' },
     say: {
-      en: 'The same ground map, read-only. Their own paal is highlighted, and on a phone the map zooms straight to it.',
-      gu: 'એ જ મેદાનનો નકશો, ફક્ત જોવા માટે. પોતાની પાલ અલગ રંગમાં દેખાય છે અને ફોનમાં નકશો સીધો તેના પર ઝૂમ થાય છે.',
+      en: 'The same ground, read-only, in 3D. The camera flies straight to their own paal, which is marked with a flag and a pulsing ring. 2D is one tap away.',
+      gu: 'એ જ મેદાન, ફક્ત જોવા માટે, 3Dમાં. કૅમેરા સીધો પોતાની પાલ પર જાય છે, જે ધજા અને ધબકતા વર્તુળથી દેખાય છે. 2D એક ટૅપ દૂર છે.',
     },
     do: {
-      en: ['Switch days to show the paal each day.', 'Tap the highlighted paal to see "This is my paal".'],
-      gu: ['દિવસ બદલીને દરેક દિવસનો પાલ બતાવો.', 'હાઇલાઇટ પાલ પર ટેપ કરી "આ મારી પાલ છે" બતાવો.'],
+      en: ['Switch days to show the paal each day.', 'Turn and zoom the ground; press the target button to fly back to my paal.', 'Tap the highlighted paal to see "This is my paal".'],
+      gu: ['દિવસ બદલીને દરેક દિવસનો પાલ બતાવો.', 'મેદાન ફેરવો અને ઝૂમ કરો; નિશાન બટન દબાવી પાછા મારી પાલ પર જાઓ.', 'હાઇલાઇટ પાલ પર ટેપ કરી "આ મારી પાલ છે" બતાવો.'],
     },
   },
   {

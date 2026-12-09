@@ -5,7 +5,8 @@ import {
 import { useLang } from '../../i18n/LangContext';
 import { useStore } from '../../store/StoreContext';
 import { Dialog, Field } from '../../components/ui';
-import GroundMap, { MARKERS, PKG_COLORS, TentShape } from '../../components/GroundMap';
+import { MARKERS, PKG_COLORS, TentShape } from '../../components/GroundMap';
+import GroundView, { ViewSwitch, useGroundView } from '../../components/GroundView';
 import { addDays, dayKey, fmtDate } from '../../utils/format';
 
 export function DayPills({ days, value, onChange }) {
@@ -103,6 +104,8 @@ export default function Placement() {
   const [famDrag, setFamDrag] = useState(null); // { bookingId, name, sub, x, y, active }
   const [hoverTent, setHoverTent] = useState(null);
   const famRef = useRef(null);
+  const pickRef = useRef(null); // 3D view: tent under a screen point
+  const [view, setView] = useGroundView();
 
   const day = db.days.find((d) => d.id === dayId);
   useEffect(() => { if (!day && db.days[0]) setDayId(db.days[0].id); }, [day, db.days]);
@@ -145,6 +148,13 @@ export default function Placement() {
   });
 
   // ---- drag a family from the list onto a tent ----
+  const tentAt = (cx, cy) => {
+    const under = document.elementFromPoint(cx, cy);
+    const el = under?.closest('[data-tent-id]');
+    if (el) return el.dataset.tentId;
+    if (view === '3d' && under?.closest('.g3d') && pickRef.current) return pickRef.current(cx, cy);
+    return null;
+  };
   const onFamilyDown = (e, b) => {
     if (e.button > 0) return;
     famRef.current = { bookingId: b.id, name: b.name, sub: `${b.tentPersons}${t('personsShort')}`, sx: e.clientX, sy: e.clientY, active: false };
@@ -160,18 +170,17 @@ export default function Placement() {
       if (!f.active) return;
       e.preventDefault();
       setFamDrag({ ...f, x: e.clientX, y: e.clientY });
-      const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-tent-id]');
-      setHoverTent(el ? el.dataset.tentId : null);
+      setHoverTent(tentAt(e.clientX, e.clientY));
     };
     const up = (e) => {
       const f = famRef.current;
       famRef.current = null;
       if (!f) return;
       if (f.active) {
-        const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-tent-id]');
-        if (el && day) {
-          store.assignTent(day.id, el.dataset.tentId, f.bookingId);
-          setSelected([el.dataset.tentId]);
+        const id = tentAt(e.clientX, e.clientY);
+        if (id && day) {
+          store.assignTent(day.id, id, f.bookingId);
+          setSelected([id]);
         }
       } else if (day) {
         // simple click: highlight the family's tent if it has one
@@ -271,6 +280,8 @@ export default function Placement() {
         {/* -------- canvas -------- */}
         <section className="ws-center">
           <div className="ws-bar">
+            <ViewSwitch value={view} onChange={setView} />
+            <span className="sep" />
             <button className={`btn btn-sm ${day.locked ? 'is-active' : ''}`} onClick={() => store.updateDayInfo(day.id, { locked: !day.locked })}>
               {day.locked ? <><Lock />{t('unlockLayout')}</> : <><LockOpen />{t('lockLayout')}</>}
             </button>
@@ -278,7 +289,7 @@ export default function Placement() {
               <>
                 <span className="sep" />
                 <button className={`btn btn-sm ${multi ? 'is-active' : ''}`} onClick={() => setMulti(!multi)} title={t('selectMany')}>
-                  <SquareDashedMousePointer />{t('selectMany')}
+                  <SquareDashedMousePointer /><span className="bar-lbl">{t('selectMany')}</span>
                 </button>
                 <button className="btn btn-sm btn-icon" title={t('rotate')} aria-label={t('rotate')} disabled={!selTents.length} onClick={() => store.rotateTents(day.id, selected)}>
                   <RotateCw />
@@ -294,7 +305,7 @@ export default function Placement() {
                   {Object.keys(MARKERS).map((k) => <option key={k} value={k}>{t(k)}</option>)}
                 </select>
                 <span className="sep" />
-                <button className="btn btn-sm" onClick={() => store.autoAssign(day.id)}><WandSparkles />{t('autoAssign')}</button>
+                <button className="btn btn-sm" title={t('autoAssign')} onClick={() => store.autoAssign(day.id)}><WandSparkles /><span className="bar-lbl">{t('autoAssign')}</span></button>
 
               </>
             )}
@@ -305,8 +316,10 @@ export default function Placement() {
             )}
           </div>
 
-          <div className="ws-canvas">
-            <GroundMap
+          <div className={`ws-canvas ${view === '3d' ? 'is-3d' : ''}`}>
+            <GroundView
+              view={view}
+              pickRef={pickRef}
               day={day}
               bookings={db.bookings}
               packages={db.settings.packages}

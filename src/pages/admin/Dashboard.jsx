@@ -60,7 +60,7 @@ export default function Dashboard() {
                 <tr>
                   <th>{t('name')}</th>
                   <th>{t('package')}</th>
-                  <th>{t('date')}</th>
+                  <th className="hide-sm">{t('date')}</th>
                   <th className="right">{t('amount')}</th>
                 </tr>
               </thead>
@@ -71,8 +71,8 @@ export default function Dashboard() {
                       <div className="cell-main">{b.name}</div>
                       <div className="cell-sub">{b.id} · {b.city}</div>
                     </td>
-                    <td>{tx(b.packageName, b.packageNameGu)} <span className="muted">· {b.tentPersons} {t('persons')}</span></td>
-                    <td className="muted nowrap">{fmtDate(b.createdAt, lang)}</td>
+                    <td>{tx(b.packageName, b.packageNameGu)} <span className="muted hide-sm">· {b.tentPersons} {t('persons')}</span></td>
+                    <td className="muted nowrap hide-sm">{fmtDate(b.createdAt, lang)}</td>
                     <td className="right num strong">{inr(b.amount)}</td>
                   </tr>
                 ))}
