@@ -26,6 +26,7 @@ export default function Login() {
   const head = db.bookings[0];
   const staff = db.settings.staff?.[0];
   const tests = [
+    db.settings.superAdmin && { label: t('superAdmin'), email: db.settings.superAdmin.email, password: db.settings.superAdmin.password },
     { label: t('adminLogin'), email: db.settings.admin.email, password: db.settings.admin.password },
     head?.persons[0]?.email && { label: t('memberLogin'), email: head.persons[0].email, password: head.password },
     staff?.email && { label: t('staffLogin'), email: staff.email, password: staff.password },

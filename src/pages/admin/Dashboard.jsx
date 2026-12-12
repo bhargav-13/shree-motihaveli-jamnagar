@@ -19,7 +19,7 @@ function Kpi({ icon: Icon, label, value, sub }) {
 
 export default function Dashboard() {
   const { t, tx, lang } = useLang();
-  const { db } = useStore();
+  const { db, isSuper } = useStore();
   const nav = useNavigate();
   const today = dayKey();
   const yatris = db.bookings.reduce((n, b) => n + b.persons.length, 0);
@@ -33,8 +33,12 @@ export default function Dashboard() {
   return (
     <>
       <PageHead title={t('dashboard')} sub={fmtDate(new Date(), lang)}>
-        <Link to="/bhet" className="btn"><HandHeart />{t('newBhet')}</Link>
-        <Link to="/booking/new" className="btn btn-primary"><Plus />{t('newBooking')}</Link>
+        {!isSuper && (
+          <>
+            <Link to="/bhet" className="btn"><HandHeart />{t('newBhet')}</Link>
+            <Link to="/booking/new" className="btn btn-primary"><Plus />{t('newBooking')}</Link>
+          </>
+        )}
       </PageHead>
 
       <div className="grid grid-4 mb">

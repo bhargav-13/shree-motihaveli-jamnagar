@@ -14,7 +14,7 @@ const QUICK = [501, 1100, 2100, 5100, 11000, 21000];
 
 export default function Bhet() {
   const { t, lang } = useLang();
-  const { db, addBhet } = useStore(); // bhet is entered by the trust only
+  const { db, addBhet, isSuper } = useStore(); // bhet is entered by the trust only; super admin only views
   const blank = () => ({
     name: '', phone: '', city: '', pan: '',
     amount: '', purpose: BHET_PURPOSES[0], payMode: 'cash', txnRef: '',
@@ -49,8 +49,8 @@ export default function Bhet() {
     <>
       <PageHead title={t('bhet')} sub={`${t('total')}: ${inr(total)} · ${t('receipt')}: ${mine.length}`} />
 
-      <div className="grid grid-side-main">
-        <form onSubmit={submit}>
+      <div className={isSuper ? '' : 'grid grid-side-main'}>
+        {!isSuper && <form onSubmit={submit}>
           <Card
             title={t('giveBhet')}
             footer={
@@ -113,7 +113,7 @@ export default function Bhet() {
               {err && <div className="alert alert-danger"><CircleAlert />{err}</div>}
             </div>
           </Card>
-        </form>
+        </form>}
 
         <Card bodyClass="">
           <div className="toolbar">

@@ -1,4 +1,5 @@
 import { addDays, dayKey, uid } from '../utils/format';
+import { DEFAULT_AREAS } from './access';
 
 // Logical ground size; the map scales this to fit the screen.
 export const GROUND_W = 960;
@@ -22,12 +23,16 @@ export const defaultSettings = {
   trustNameGu: 'શ્રી મોતી હવેલી ટ્રસ્ટ',
   address: 'Moti Haveli, Darbargadh, Jamnagar, Gujarat 361001',
   phone: '+91 98250 00000',
+  // super admin only views everything and manages the logins below
+  superAdmin: { email: 'superadmin@motihaveli.test', password: 'super123' },
   admin: { email: 'admin@motihaveli.test', password: 'admin123' },
   // staff (employees / sevaks) log in with email + password and handle complaints and prasaad scanning
+  // work areas a staff member can be given (more can be added on the Users page)
+  areas: structuredClone(DEFAULT_AREAS),
   staff: [
-    { id: 'st1', name: 'Rajubhai Parmar', phone: '9879000001', email: 'raju@motihaveli.test', password: 'staff123', area: 'paal' },
-    { id: 'st2', name: 'Meenaben Joshi', phone: '9879000002', email: 'meena@motihaveli.test', password: 'staff123', area: 'prasaad' },
-    { id: 'st3', name: 'Kishorbhai Vyas', phone: '9879000003', email: 'kishor@motihaveli.test', password: 'staff123', area: 'general' },
+    { id: 'st1', name: 'Rajubhai Parmar', phone: '9879000001', email: 'raju@motihaveli.test', password: 'staff123', areas: ['paal', 'general'], access: ['complaints', 'mealScanner'] },
+    { id: 'st2', name: 'Meenaben Joshi', phone: '9879000002', email: 'meena@motihaveli.test', password: 'staff123', areas: ['prasaad'], access: ['complaints', 'mealScanner', 'mealReport'] },
+    { id: 'st3', name: 'Kishorbhai Vyas', phone: '9879000003', email: 'kishor@motihaveli.test', password: 'staff123', areas: ['general'], access: ['complaints'] },
   ],
   packages: [
     { id: 'p1', name: 'Premium', nameGu: 'પ્રીમિયમ', price: 150000, persons: 2 },

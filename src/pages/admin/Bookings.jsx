@@ -9,7 +9,7 @@ import { fmtDate, inr } from '../../utils/format';
 
 export default function Bookings() {
   const { t, tx, lang } = useLang();
-  const { db, deleteBooking } = useStore();
+  const { db, deleteBooking, isAdmin, can } = useStore();
   const loc = useLocation();
   const [q, setQ] = useState('');
   const [pkg, setPkg] = useState('');
@@ -30,7 +30,7 @@ export default function Bookings() {
   return (
     <>
       <PageHead title={t('bookings')} sub={`${t('totalBookings')}: ${db.bookings.length} · ${t('totalYatris')}: ${db.bookings.reduce((n, b) => n + b.persons.length, 0)}`}>
-        <Link to="/booking/new" className="btn btn-primary"><Plus />{t('newBooking')}</Link>
+        {can('newBooking') && <Link to="/booking/new" className="btn btn-primary"><Plus />{t('newBooking')}</Link>}
       </PageHead>
 
       <Card bodyClass="">
@@ -91,10 +91,12 @@ export default function Bookings() {
         description={view && `${view.id} · ${view.invoiceNo}`}
         footer={view && (
           <>
-            <button
-              className="btn btn-danger"
-              onClick={() => { if (confirm(`${t('delete')}: ${view.name}?`)) { deleteBooking(view.id); setViewId(null); } }}
-            ><Trash />{t('delete')}</button>
+            {isAdmin && (
+              <button
+                className="btn btn-danger"
+                onClick={() => { if (confirm(`${t('delete')}: ${view.name}?`)) { deleteBooking(view.id); setViewId(null); } }}
+              ><Trash />{t('delete')}</button>
+            )}
             <div className="spacer" />
             <button className="btn btn-primary" onClick={() => setInvoice(view)}><Receipt />{t('invoice')}</button>
           </>

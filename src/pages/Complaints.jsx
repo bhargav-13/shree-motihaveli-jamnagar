@@ -8,6 +8,7 @@ import { useStore } from '../store/StoreContext';
 import { Card, Dialog, Empty, Field, PageHead, Sheet } from '../components/ui';
 import { dayKey, fmtDateTime } from '../utils/format';
 import { useDemoAction } from '../demo/bus';
+import { areaText } from '../store/access';
 
 export const CATEGORIES = [
   ['paal', Tent], ['prasaad', UtensilsCrossed], ['water', Droplets], ['cleaning', Sparkles],
@@ -33,11 +34,12 @@ export function StatusBadge({ status }) {
  *  staff  – see complaints assigned to them, start work, mark resolved
  */
 export default function Complaints() {
-  const { t, lang } = useLang();
+  const { t, tx, lang } = useLang();
   const store = useStore();
-  const { db, me, mePersonNo, isAdmin, staffMe } = store;
-  const role = isAdmin ? 'admin' : staffMe ? 'staff' : 'member';
-  const staff = db.settings.staff || [];
+  const { db, me, mePersonNo, isAdmin, isSuper, staffMe } = store;
+  const role = isAdmin || isSuper ? 'admin' : staffMe ? 'staff' : 'member';
+  // only staff who were given the complaints page can be assigned one
+  const staff = (db.settings.staff || []).filter((s) => (s.access || []).includes('complaints'));
 
   const [tab, setTab] = useState('active');
   const [q, setQ] = useState('');
@@ -61,7 +63,7 @@ export default function Complaints() {
 
   const view = db.complaints.find((c) => c.id === viewId);
   const open = (c) => { setViewId(c.id); setNote(''); setActErr(''); setAssignee(c.assignedTo || ''); };
-  const staffName = (id) => staff.find((s) => s.id === id)?.name || '—';
+  const staffName = (id) => (db.settings.staff || []).find((s) => s.id === id)?.name || '—';
   const todayDay = db.days.find((d) => d.date === dayKey());
   const paalOf = (bookingId) => todayDay?.tents.find((x) => x.bookingId === bookingId)?.no;
 
@@ -273,12 +275,12 @@ export default function Complaints() {
             </div>
 
             {/* ---- what this person can do now ---- */}
-            {role === 'admin' && view.status !== 'closed' && (
+            {role === 'admin' && !isSuper && view.status !== 'closed' && (
               <div className="cmp-actions">
                 <div className="label">{view.assignedTo ? t('reassign') : t('assignToStaff')}</div>
                 <select className="select" value={assignee} onChange={(e) => setAssignee(e.target.value)}>
                   <option value="">{t('chooseStaff')}</option>
-                  {staff.map((s) => <option key={s.id} value={s.id}>{s.name} · {t('area_' + s.area)}</option>)}
+                  {staff.map((s) => <option key={s.id} value={s.id}>{[s.name, areaText(s, db.settings, tx)].filter(Boolean).join(' · ')}</option>)}
                 </select>
                 <textarea className="textarea" rows={2} placeholder={t('noteOptional')} value={note} onChange={(e) => setNote(e.target.value)} />
                 {actErr && <div className="alert alert-danger">{actErr}</div>}

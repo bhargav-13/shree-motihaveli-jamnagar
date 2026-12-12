@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Plus, Trash, Check, RotateCcw } from 'lucide-react';
 import { useLang } from '../../i18n/LangContext';
-import { isEmail, normEmail, useStore } from '../../store/StoreContext';
+import { useStore } from '../../store/StoreContext';
 import { Card, Field, PageHead } from '../../components/ui';
 import { uid } from '../../utils/format';
 
@@ -19,13 +19,12 @@ function Section({ title, desc, children }) {
 
 export default function Settings() {
   const { t } = useLang();
-  const { db, saveSettings, resetDemo } = useStore();
+  const { db, saveSettings, resetDemo, isSuper } = useStore(); // super admin sees this page view-only
   const [s, setS] = useState(() => structuredClone(db.settings));
   const [saved, setSaved] = useState(false);
 
   const set = (k, v) => { setS((o) => ({ ...o, [k]: v })); setSaved(false); };
   const setPkg = (i, k, v) => set('packages', s.packages.map((p, j) => (j === i ? { ...p, [k]: v } : p)));
-  const setStaff = (i, k, v) => set('staff', (s.staff || []).map((x, j) => (j === i ? { ...x, [k]: v } : x)));
   const setMeal = (i, v) => set('meals', s.meals.map((m, j) => (j === i ? { ...m, start: v } : m)));
 
   const save = () => {
@@ -35,10 +34,10 @@ export default function Settings() {
         .filter((p) => p.name.trim())
         .map((p) => ({ ...p, price: Number(p.price) || 0, persons: Number(p.persons) || 1 })),
       tentsPerDay: Number(s.tentsPerDay) || 60,
-      admin: { ...s.admin, email: isEmail(s.admin.email) ? normEmail(s.admin.email) : db.settings.admin.email, password: s.admin.password || db.settings.admin.password },
-      staff: (s.staff || [])
-        .filter((x) => x.name.trim() && isEmail(x.email) && (x.password || '').length >= 6)
-        .map((x) => ({ ...x, email: normEmail(x.email) })),
+      // logins belong to the super admin (Users page): always keep what is stored
+      superAdmin: db.settings.superAdmin,
+      admin: db.settings.admin,
+      staff: db.settings.staff,
     });
     setSaved(true);
   };
@@ -47,10 +46,11 @@ export default function Settings() {
     <>
       <PageHead title={t('settings')}>
         {saved && <span className="badge badge-success"><Check />{t('saved')}</span>}
-        <button className="btn btn-primary" onClick={save}>{t('save')}</button>
+        {!isSuper && <button className="btn btn-primary" onClick={save}>{t('save')}</button>}
       </PageHead>
 
       <Card>
+        <fieldset className="plain-fieldset" disabled={isSuper}>
         <Section title={t('trustDetails')} desc={`${t('invoice')} / ${t('receipt')}`}>
           <div className="form-grid">
             <Field label={`${t('trustName')} (English)`}>
@@ -122,59 +122,15 @@ export default function Settings() {
           </Field>
         </Section>
 
-        <Section title={t('loginSettings')}>
-          <div className="form-grid">
-            <Field label={t('email')}>
-              <input className="input" type="email" autoCapitalize="none" spellCheck={false} value={s.admin.email} onChange={(e) => set('admin', { ...s.admin, email: e.target.value })} />
-            </Field>
-            <Field label={t('password')}>
-              <input className="input" type="password" value={s.admin.password} onChange={(e) => set('admin', { ...s.admin, password: e.target.value })} />
-            </Field>
-          </div>
-        </Section>
-
-        <Section title={t('staffMembers')} desc={t('staffHelp')}>
-          <div className="card table-wrap" style={{ boxShadow: 'none' }}>
-            <table className="table table-form">
-              <thead>
-                <tr><th>{t('name')}</th><th>{t('email')}</th><th>{t('password')}</th><th>{t('mobile')}</th><th>{t('area')}</th><th /></tr>
-              </thead>
-              <tbody>
-                {(s.staff || []).map((x, i) => (
-                  <tr key={x.id}>
-                    <td><input className="input" value={x.name} onChange={(e) => setStaff(i, 'name', e.target.value)} /></td>
-                    <td><input className="input" type="email" autoCapitalize="none" spellCheck={false} value={x.email || ''} onChange={(e) => setStaff(i, 'email', e.target.value)} /></td>
-                    <td><input className="input mono" autoCapitalize="none" spellCheck={false} value={x.password || ''} onChange={(e) => setStaff(i, 'password', e.target.value)} /></td>
-                    <td><input className="input num" inputMode="numeric" value={x.phone} onChange={(e) => setStaff(i, 'phone', e.target.value.replace(/\D/g, '').slice(0, 10))} /></td>
-                    <td>
-                      <select className="select" value={x.area} onChange={(e) => setStaff(i, 'area', e.target.value)}>
-                        {['paal', 'prasaad', 'general'].map((a) => <option key={a} value={a}>{t('area_' + a)}</option>)}
-                      </select>
-                    </td>
-                    <td className="right">
-                      <button className="btn btn-ghost btn-icon btn-sm" title={t('delete')}
-                        disabled={db.complaints.some((c) => c.assignedTo === x.id && c.status !== 'closed')}
-                        onClick={() => set('staff', s.staff.filter((_, j) => j !== i))}><Trash /></button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div>
-            <button className="btn btn-sm" onClick={() => set('staff', [...(s.staff || []), { id: uid('st'), name: '', phone: '', email: '', password: '', area: 'general' }])}>
-              <Plus />{t('addStaff')}
-            </button>
-          </div>
-        </Section>
-
-        <Section title={t('data')} desc={t('resetConfirm')}>
+        {/* logins and staff are managed by the super admin on the Users page */}
+        {!isSuper && <Section title={t('data')} desc={t('resetConfirm')}>
           <div>
             <button className="btn btn-danger" onClick={() => { if (confirm(t('resetConfirm'))) { resetDemo(); location.hash = '#/'; } }}>
               <RotateCcw />{t('resetData')}
             </button>
           </div>
-        </Section>
+        </Section>}
+        </fieldset>
       </Card>
     </>
   );

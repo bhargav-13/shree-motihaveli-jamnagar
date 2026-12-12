@@ -2,12 +2,13 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import {
   LayoutDashboard, Tent, Users, Map, ScanLine, ClipboardList, HandHeart, Settings, LogOut, Menu, House, QrCode, Presentation,
-  MessageSquareWarning,
+  MessageSquareWarning, UserCog, Eye,
 } from 'lucide-react';
 import { startDemo } from '../demo/DemoPanel';
 import { useLang } from '../i18n/LangContext';
 import { useStore } from '../store/StoreContext';
 import { LangSwitch } from './ui';
+import { STAFF_PAGES, areaText } from '../store/access';
 
 const adminNav = [
   { section: 'overview' },
@@ -26,6 +27,13 @@ const adminNav = [
   { to: '/settings', icon: Settings, key: 'settings' },
 ];
 
+// super admin: everything view-only (no booking entry, no scanner) + users
+const superNav = [
+  ...adminNav.filter((n) => !['/booking/new', '/meals/scan'].includes(n.to)),
+  { section: 'users' },
+  { to: '/users', icon: UserCog, key: 'users' },
+];
+
 const memberNav = [
   { to: '/', icon: House, key: 'home' },
   { to: '/my-tent', icon: Tent, key: 'myTent' },
@@ -33,10 +41,8 @@ const memberNav = [
   { to: '/complaints', icon: MessageSquareWarning, key: 'complaints' },
 ];
 
-const staffNav = [
-  { to: '/complaints', icon: MessageSquareWarning, key: 'complaints' },
-  { to: '/meals/scan', icon: ScanLine, key: 'mealScanner' },
-];
+// staff: only the pages the super admin gave them
+const staffNavFor = (access = []) => STAFF_PAGES.filter((p) => access.includes(p.key)).map((p) => adminNav.find((n) => n.to === p.to));
 
 export function BrandMark({ className = '' }) {
   return <div className={`brand-mark ${className}`}>શ્રી</div>;
@@ -44,17 +50,20 @@ export function BrandMark({ className = '' }) {
 
 export default function Layout() {
   const { t, tx } = useLang();
-  const { isAdmin, isStaff, staffMe, me, mePersonNo, logout, db } = useStore();
+  const { isAdmin: isYatraNayak, isSuper, isStaff, staffMe, me, mePersonNo, logout, db } = useStore();
+  const staffNav = isStaff ? staffNavFor(staffMe.access) : [];
+  // office (sidebar) layout: Yatra Nayak, super admin, and staff with many pages
+  const isAdmin = isYatraNayak || isSuper || staffNav.length > 4;
   const myName = me ? me.persons[mePersonNo - 1]?.name || me.name : '';
   const [open, setOpen] = useState(false);
   const loc = useLocation();
-  const nav = isAdmin ? adminNav : isStaff ? staffNav : memberNav;
+  const nav = isSuper ? superNav : isYatraNayak ? adminNav : isStaff ? staffNav : memberNav;
   const fullWidth = loc.pathname === '/placement';
   const current = nav.find((n) => n.to && (n.to === '/' ? loc.pathname === '/' : loc.pathname.startsWith(n.to)));
 
   useEffect(() => setOpen(false), [loc.pathname]);
 
-  const initials = (isAdmin ? 'Yatra Nayak' : isStaff ? staffMe.name : myName || '?').split(' ').map((w) => w[0]).slice(0, 2).join('');
+  const initials = (isSuper ? 'Super Admin' : isYatraNayak ? 'Yatra Nayak' : isStaff ? staffMe.name : myName || '?').split(' ').map((w) => w[0]).slice(0, 2).join('');
 
   return (
     <div className={`shell ${isAdmin ? 'is-admin' : isStaff ? 'is-member is-staff' : 'is-member'} ${fullWidth ? 'collapsed' : ''}`}>
@@ -80,8 +89,8 @@ export default function Layout() {
         <div className="sidebar-foot">
           <div className="avatar">{initials}</div>
           <div className="grow">
-            <div className="user-name">{isAdmin ? t('adminLogin') : isStaff ? staffMe.name : myName}</div>
-            <div className="user-sub">{isAdmin ? tx(db.settings.trustName, db.settings.trustNameGu) : isStaff ? `${t('staff')} · ${t('area_' + staffMe.area)}` : `${me?.id} · ${me?.persons[mePersonNo - 1]?.phone || me?.phone}`}</div>
+            <div className="user-name">{isSuper ? t('superAdmin') : isYatraNayak ? t('adminLogin') : isStaff ? staffMe.name : myName}</div>
+            <div className="user-sub">{isSuper || isYatraNayak ? tx(db.settings.trustName, db.settings.trustNameGu) : isStaff ? [t('staff'), areaText(staffMe, db.settings, tx)].filter(Boolean).join(' · ') : `${me?.id} · ${me?.persons[mePersonNo - 1]?.phone || me?.phone}`}</div>
           </div>
           <button className="btn btn-ghost btn-icon btn-sm" onClick={logout} title={t('logout')} aria-label={t('logout')}>
             <LogOut />
@@ -95,6 +104,7 @@ export default function Layout() {
           <button className="btn btn-ghost btn-icon menu-btn" onClick={() => setOpen(true)} aria-label="Menu"><Menu /></button>
           <div className="topbar-title">{current ? t(current.key) : t('appName')}</div>
           <div className="topbar-right">
+            {isSuper && <span className="badge badge-warning view-only-badge" title={t('viewOnlyHelp')}><Eye />{t('viewOnly')}</span>}
             <button className="btn btn-ghost btn-sm demo-start" onClick={startDemo} title={t('startDemo')}>
               <Presentation /><span>Demo</span>
             </button>

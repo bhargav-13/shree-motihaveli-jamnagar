@@ -107,7 +107,9 @@ export default function Placement() {
   const pickRef = useRef(null); // 3D view: tent under a screen point
   const [view, setView] = useGroundView();
 
-  const day = db.days.find((d) => d.id === dayId);
+  const readOnly = store.isSuper; // super admin only looks: every day behaves as locked
+  const rawDay = db.days.find((d) => d.id === dayId);
+  const day = useMemo(() => (rawDay && readOnly ? { ...rawDay, locked: true } : rawDay), [rawDay, readOnly]);
   useEffect(() => { if (!day && db.days[0]) setDayId(db.days[0].id); }, [day, db.days]);
   useEffect(() => { setSelected([]); setTentDialog(null); }, [dayId]);
 
@@ -220,7 +222,7 @@ export default function Placement() {
     return (
       <div className="card card-body center">
         <p className="muted mb">{t('emptyDays')}</p>
-        <button className="btn btn-primary" onClick={openAddDay}><Plus />{t('addDay')}</button>
+        {!readOnly && <button className="btn btn-primary" onClick={openAddDay}><Plus />{t('addDay')}</button>}
         {dayForm && <DayDialog form={dayForm} setForm={setDayForm} onSave={saveDay} />}
       </div>
     );
@@ -233,7 +235,7 @@ export default function Placement() {
       <div className="ws">
         <div className="ws-top">
           <DayPills days={db.days} value={dayId} onChange={setDayId} />
-          <button className="btn btn-sm" onClick={openAddDay}><Plus />{t('addDay')}</button>
+          {!readOnly && <button className="btn btn-sm" onClick={openAddDay}><Plus />{t('addDay')}</button>}
         </div>
 
         {/* -------- families -------- */}
@@ -281,10 +283,14 @@ export default function Placement() {
         <section className="ws-center">
           <div className="ws-bar">
             <ViewSwitch value={view} onChange={setView} />
-            <span className="sep" />
-            <button className={`btn btn-sm ${day.locked ? 'is-active' : ''}`} onClick={() => store.updateDayInfo(day.id, { locked: !day.locked })}>
-              {day.locked ? <><Lock />{t('unlockLayout')}</> : <><LockOpen />{t('lockLayout')}</>}
-            </button>
+            {!readOnly && (
+              <>
+                <span className="sep" />
+                <button className={`btn btn-sm ${day.locked ? 'is-active' : ''}`} onClick={() => store.updateDayInfo(day.id, { locked: !day.locked })}>
+                  {day.locked ? <><Lock />{t('unlockLayout')}</> : <><LockOpen />{t('lockLayout')}</>}
+                </button>
+              </>
+            )}
             {!day.locked && (
               <>
                 <span className="sep" />
@@ -323,7 +329,7 @@ export default function Placement() {
               day={day}
               bookings={db.bookings}
               packages={db.settings.packages}
-              editable
+              editable={!readOnly}
               multi={multi}
               selected={selected}
               onSelect={setSelected}
@@ -344,7 +350,7 @@ export default function Placement() {
                   <div className="small muted">{tx(day.ground, day.groundGu)}</div>
                   <div className="small muted">{fmtDate(day.date, lang)}</div>
                 </div>
-                <button className="btn btn-ghost btn-icon btn-sm" title={t('editDay')} onClick={() => setDayForm({ mode: 'edit', ...day })}><Pencil /></button>
+                {!readOnly && <button className="btn btn-ghost btn-icon btn-sm" title={t('editDay')} onClick={() => setDayForm({ mode: 'edit', ...day })}><Pencil /></button>}
               </div>
               <div className="mt">
                 <div className="between small" style={{ marginBottom: 6 }}>

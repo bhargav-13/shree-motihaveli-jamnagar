@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { createSeed, defaultMarkers, parkedTents } from './seed';
 import { dayKey, uid } from '../utils/format';
+import { upgradeSettings } from './access';
 
 /*
  * Frontend-only data store, saved in the browser's localStorage.
@@ -17,10 +18,17 @@ export const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normEmail(v));
 const load = () => {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const d = JSON.parse(raw);
+      upgradeSettings(d.settings, createSeed().settings.superAdmin); // data saved by an older version
+      return d;
+    }
   } catch { /* ignore broken data */ }
   return createSeed();
 };
+
+// A super admin only looks at the data. These are the only things it may call.
+const SUPER_ALLOWED = ['login', 'loginAs', 'logout', 'saveUsers'];
 
 const nextNo = (list, field, prefix) => {
   const max = list.reduce((m, x) => Math.max(m, Number(String(x[field]).split('-').pop()) || 0), 0);
@@ -53,6 +61,11 @@ export function StoreProvider({ children }) {
       login(email, password) {
         const e = normEmail(email);
         if (!e || !password) return false;
+        const sa = db.settings.superAdmin;
+        if (sa && e === normEmail(sa.email) && password === sa.password) {
+          setSession({ role: 'superadmin' });
+          return true;
+        }
         const a = db.settings.admin;
         if (e === normEmail(a.email) && password === a.password) {
           setSession({ role: 'admin' });
@@ -251,15 +264,39 @@ export function StoreProvider({ children }) {
       resetDemo() {
         setDb(createSeed());
       },
+
+      // ---------- users (super admin) ----------
+      /** Saves only the parts that are passed. familyPasswords: { [bookingId]: password } */
+      saveUsers({ superAdmin, admin, staff, areas, familyPasswords = {} }) {
+        update((d) => {
+          if (superAdmin) d.settings.superAdmin = superAdmin;
+          if (admin) d.settings.admin = admin;
+          if (staff) d.settings.staff = staff;
+          if (areas) d.settings.areas = areas;
+          d.bookings.forEach((b) => { if (familyPasswords[b.id]) b.password = familyPasswords[b.id]; });
+          return d;
+        });
+      },
     };
   }, [db, update]);
+
+  const isSuper = session?.role === 'superadmin';
+  const guarded = useMemo(
+    () => (isSuper
+      ? Object.fromEntries(Object.entries(api).map(([k, fn]) => [k, SUPER_ALLOWED.includes(k) ? fn : () => null]))
+      : api),
+    [api, isSuper]
+  );
 
   const me = session?.role === 'member' ? db.bookings.find((b) => b.id === session.bookingId) : null;
   const mePersonNo = me ? Math.min(session.personNo || 1, me.persons.length) : null;
   const staffMe = session?.role === 'staff' ? (db.settings.staff || []).find((s) => s.id === session.staffId) : null;
 
+  // may this login open / use a page? (key from STAFF_PAGES)
+  const can = (key) => session?.role === 'admin' || (!!staffMe && (staffMe.access || []).includes(key));
+
   return (
-    <StoreContext.Provider value={{ db, session, me, mePersonNo, staffMe, isAdmin: session?.role === 'admin', isStaff: !!staffMe, ...api }}>
+    <StoreContext.Provider value={{ db, session, me, mePersonNo, staffMe, isAdmin: session?.role === 'admin', isSuper, isStaff: !!staffMe, can, ...guarded }}>
       {children}
     </StoreContext.Provider>
   );
