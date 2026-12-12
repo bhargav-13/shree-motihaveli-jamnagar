@@ -16,7 +16,7 @@ export const DEFAULT_ACCESS = ['complaints', 'mealScanner'];
 
 export const DEFAULT_AREAS = [
   { id: 'paal', name: 'Paal / Camp', nameGu: 'પાલ / પડાવ' },
-  { id: 'prasaad', name: 'Prasaad / Kitchen', nameGu: 'પ્રસાદ / રસોડું' },
+  { id: 'prasaad', name: 'Prasaad / Bhitar', nameGu: 'પ્રસાદ / ભીતર' },
   { id: 'general', name: 'General', nameGu: 'સામાન્ય' },
 ];
 

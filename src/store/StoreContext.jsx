@@ -8,7 +8,7 @@ import { upgradeSettings } from './access';
  * Every function here maps 1:1 to a future backend API call, so swapping
  * to a real server later only means changing this file.
  */
-const KEY = 'mh_db_v8';
+const KEY = 'mh_db_v9';
 const SESSION_KEY = 'mh_session';
 const StoreContext = createContext(null);
 

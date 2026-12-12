@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
-import { Coffee, Soup, UtensilsCrossed, Check, Clock } from 'lucide-react';
+import { Sunrise, Sun, Moon, UtensilsCrossed, Check, Clock } from 'lucide-react';
 import { useLang } from '../../i18n/LangContext';
 import { useStore } from '../../store/StoreContext';
 import { PageHead } from '../../components/ui';
 import { currentMeal, makeMealCode, mealWindows, nextMeal } from '../../utils/meal';
 import { dayKey, fmtDate, fmtTime, minToLabel } from '../../utils/format';
 
-export const MEAL_ICONS = { breakfast: Coffee, lunch: Soup, dinner: UtensilsCrossed };
+export const MEAL_ICONS = { breakfast: Sunrise, lunch: Sun, dinner: Moon }; // morning, noon, night
 
 export function useNow(ms = 30000) {
   const [now, setNow] = useState(() => new Date());

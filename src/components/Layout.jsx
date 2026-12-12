@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import {
-  LayoutDashboard, Tent, Users, Map, ScanLine, ClipboardList, HandHeart, Settings, LogOut, Menu, House, QrCode, Presentation,
+  LayoutDashboard, Tent, TentTree, BookUser, MapPinned, ScanQrCode, ChartColumn, HandHeart, Settings, LogOut, Menu, House, QrCode, Presentation,
   MessageSquareWarning, UserCog, Eye,
 } from 'lucide-react';
 import { startDemo } from '../demo/DemoPanel';
@@ -14,12 +14,12 @@ const adminNav = [
   { section: 'overview' },
   { to: '/', icon: LayoutDashboard, key: 'dashboard' },
   { section: 'tents' },
-  { to: '/booking/new', icon: Tent, key: 'newBooking' },
-  { to: '/bookings', icon: Users, key: 'bookings' },
-  { to: '/placement', icon: Map, key: 'placement' },
+  { to: '/booking/new', icon: TentTree, key: 'newBooking' },
+  { to: '/bookings', icon: BookUser, key: 'bookings' },
+  { to: '/placement', icon: MapPinned, key: 'placement' },
   { section: 'meals' },
-  { to: '/meals/scan', icon: ScanLine, key: 'mealScanner' },
-  { to: '/meals/report', icon: ClipboardList, key: 'mealReport' },
+  { to: '/meals/scan', icon: ScanQrCode, key: 'mealScanner' },
+  { to: '/meals/report', icon: ChartColumn, key: 'mealReport' },
   { section: 'collection' },
   { to: '/bhet', icon: HandHeart, key: 'bhet' },
   { section: 'support' },
@@ -102,7 +102,7 @@ export default function Layout() {
       <div className="main">
         <header className="topbar">
           <button className="btn btn-ghost btn-icon menu-btn" onClick={() => setOpen(true)} aria-label="Menu"><Menu /></button>
-          <div className="topbar-title">{current ? t(current.key) : t('appName')}</div>
+          <div className="topbar-title">{current && <span className="topbar-ico"><current.icon /></span>}<span>{current ? t(current.key) : t('appName')}</span></div>
           <div className="topbar-right">
             {isSuper && <span className="badge badge-warning view-only-badge" title={t('viewOnlyHelp')}><Eye />{t('viewOnly')}</span>}
             <button className="btn btn-ghost btn-sm demo-start" onClick={startDemo} title={t('startDemo')}>

@@ -16,6 +16,7 @@ export const BHET_PURPOSES = ['yatraNyochavar', 'tapeliNyochavar', 'manorathNyoc
 export const defaultMarkers = () => [
   { id: uid('m'), type: 'stage', x: 380, y: 8 },
   { id: uid('m'), type: 'maharaj', x: 500, y: 8 },
+  { id: uid('m'), type: 'vahuji', x: 260, y: 8 },
 ];
 
 export const defaultSettings = {
@@ -151,9 +152,7 @@ export function createSeed() {
   const places = [
     ['Madhuvan', 'મધુવન', 'Madhuvan Ground', 'મધુવન મેદાન', lShape],
     ['Santan Kund', 'સંતાન કુંડ', 'Santan Kund Ground', 'સંતાન કુંડ મેદાન', rowsLayout],
-    ['Bhitar', 'ભીતર', 'Bhitar Ground', 'ભીતર મેદાન', plusShape],
-    ['Mathura', 'મથુરા', 'Vishram Ghat Ground', 'વિશ્રામ ઘાટ મેદાન', rowsLayout],
-    ['Vrindavan', 'વૃંદાવન', 'Parikrama Marg Ground', 'પરિક્રમા માર્ગ મેદાન', lShape],
+    // only the first two days are set up; later days are added on the placement page (Add day)
   ];
 
   const days = places.map(([place, placeGu, ground, groundGu, layout], i) => {
@@ -203,8 +202,8 @@ export function createSeed() {
       status: 'inProgress', assignedTo: 'st2',
       history: [
         ev(now - 5 * H, 'member', 'created', 'new'),
-        ev(now - 4.5 * H, 'admin', 'assigned', 'assigned', 'Meenaben, please check with the kitchen.'),
-        ev(now - 4 * H, 'st2', 'started', 'inProgress', 'Talked to the kitchen team.'),
+        ev(now - 4.5 * H, 'admin', 'assigned', 'assigned', 'Meenaben, please check with Bhitar.'),
+        ev(now - 4 * H, 'st2', 'started', 'inProgress', 'Talked to the Bhitar team.'),
       ],
     },
     {

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  Check, CircleAlert, ClipboardList, Eye, HandHeart, KeyRound, Map, MessageSquareWarning, Pencil, Plus, ScanLine, Search,
+  Briefcase, Check, CircleAlert, ChartColumn, BookUser, MapPinned, ScanQrCode, TentTree, Eye, HandHeart, KeyRound, Map, MessageSquareWarning, Pencil, Plus, ScanLine, Search,
   ShieldCheck, Tent, Trash, UserPlus, Users as UsersIcon, X,
 } from 'lucide-react';
 import { useLang } from '../../i18n/LangContext';
@@ -10,8 +10,8 @@ import { Card, Dialog, Empty, Field, PageHead } from '../../components/ui';
 import { uid } from '../../utils/format';
 
 const PAGE_ICONS = {
-  complaints: MessageSquareWarning, mealScanner: ScanLine, newBooking: Tent, bookings: UsersIcon,
-  placement: Map, mealReport: ClipboardList, bhet: HandHeart,
+  complaints: MessageSquareWarning, mealScanner: ScanQrCode, newBooking: TentTree, bookings: BookUser,
+  placement: MapPinned, mealReport: ChartColumn, bhet: HandHeart,
 };
 
 const initials = (name) => String(name || '?').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
@@ -123,7 +123,7 @@ export default function Users() {
 
       <div className="stack">
         {/* ---------- office logins ---------- */}
-        <Card title={t('officeLogins')} desc={t('officeLoginsHelp')} bodyClass="">
+        <Card icon={ShieldCheck} title={t('officeLogins')} desc={t('officeLoginsHelp')} bodyClass="">
           <ul className="user-list">
             {office.map((u) => (
               <li key={u.kind} className="user-row">
@@ -140,7 +140,7 @@ export default function Users() {
         </Card>
 
         {/* ---------- staff ---------- */}
-        <Card title={`${t('staffMembers')} · ${staff.length}`} desc={t('staffHelp2')} bodyClass="">
+        <Card icon={UsersIcon} title={`${t('staffMembers')} · ${staff.length}`} desc={t('staffHelp2')} bodyClass="">
           <ul className="user-list">
             {staff.map((s) => (
               <li key={s.id} className="user-row">
@@ -171,7 +171,7 @@ export default function Users() {
         </Card>
 
         {/* ---------- work areas ---------- */}
-        <Card title={t('workAreas')} desc={t('workAreasHelp')}>
+        <Card icon={Briefcase} title={t('workAreas')} desc={t('workAreasHelp')}>
           <div className="area-chips">
             {areas.map((a) => (
               <span key={a.id} className="area-chip">

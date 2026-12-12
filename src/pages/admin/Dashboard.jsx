@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { Users, Tent, IndianRupee, HandHeart, Utensils, Plus, MapPin, ArrowRight } from 'lucide-react';
+import { Users, Tent, IndianRupee, HandHeart, Utensils, Plus, MapPin, ArrowRight, Package } from 'lucide-react';
 import { useLang } from '../../i18n/LangContext';
 import { useStore } from '../../store/StoreContext';
 import { Card, PageHead } from '../../components/ui';
@@ -57,6 +57,7 @@ export default function Dashboard() {
         <div className="stack">
           <Card
             title={t('recentBookings')}
+            icon={Tent}
             action={<Link to="/bookings" className="btn btn-ghost btn-sm">{t('viewAll')}<ArrowRight /></Link>}
             bodyClass="table-wrap"
           >
@@ -85,7 +86,7 @@ export default function Dashboard() {
             </table>
           </Card>
 
-          <Card title={t('bhetByHead')} action={<Link to="/bhet" className="btn btn-ghost btn-sm">{t('viewAll')}<ArrowRight /></Link>} bodyClass="">
+          <Card icon={HandHeart} title={t('bhetByHead')} action={<Link to="/bhet" className="btn btn-ghost btn-sm">{t('viewAll')}<ArrowRight /></Link>} bodyClass="">
             <ul className="rows">
               {BHET_PURPOSES.map((p) => {
                 const list = db.bhet.filter((b) => b.purpose === p);
@@ -104,7 +105,7 @@ export default function Dashboard() {
         </div>
 
         <div className="stack">
-          <Card title={t('todaysCamp')} action={camp && <Link to="/placement" className="btn btn-sm">{t('view')}</Link>}>
+          <Card icon={MapPin} title={t('todaysCamp')} action={camp && <Link to="/placement" className="btn btn-sm">{t('view')}</Link>}>
             {camp ? (
               <div className="stack">
                 <div className="hstack">
@@ -132,7 +133,7 @@ export default function Dashboard() {
             )}
           </Card>
 
-          <Card title={t('packageWise')}>
+          <Card icon={Package} title={t('packageWise')}>
             <div className="stack">
               {db.settings.packages.map((p) => {
                 const list = db.bookings.filter((b) => b.packageId === p.id);

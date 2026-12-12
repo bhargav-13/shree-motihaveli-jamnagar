@@ -101,13 +101,13 @@ export function Field({ label, optional, hint, children, className = '' }) {
   );
 }
 
-export function Card({ title, desc, action, children, footer, className = '', bodyClass = 'card-body' }) {
+export function Card({ title, icon: Icon, desc, action, children, footer, className = '', bodyClass = 'card-body' }) {
   return (
     <section className={`card ${className}`}>
       {(title || action) && (
         <div className="card-head">
           <div>
-            {title && <div className="card-title">{title}</div>}
+            {title && <div className="card-title">{Icon && <Icon />}{title}</div>}
             {desc && <div className="card-desc">{desc}</div>}
           </div>
           {action}

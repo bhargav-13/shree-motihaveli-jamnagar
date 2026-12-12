@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { DoorOpen, CookingPot, Bath, Droplet, Landmark, Building, Crown, Plus, Minus, Maximize, Lock } from 'lucide-react';
+import { DoorOpen, CookingPot, Bath, Droplet, Landmark, Building, Crown, Gem, Plus, Minus, Maximize, Lock } from 'lucide-react';
 import { GROUND_H, GROUND_W, MARKER_H, MARKER_W, TENT_H, TENT_W } from '../store/seed';
 import { useLang } from '../i18n/LangContext';
 
@@ -10,8 +10,12 @@ export const MARKERS = {
   water: Droplet,
   stage: Landmark,
   maharaj: Crown,
+  vahuji: Gem,
   office: Building,
 };
+
+// the two special paal beside the mandir show their full name
+export const PAAL_LABEL = { maharaj: 'maharajPaal', vahuji: 'vahujiPaal' };
 
 // Muted, print-friendly colours per package (index in settings.packages)
 export const PKG_COLORS = ['#e2b05e', '#86a98b', '#7f9fc4', '#b394c4', '#d49a8c', '#a8a29e'];
@@ -211,7 +215,7 @@ export default function GroundMap({
               <div
                 key={m.id}
                 className={`marker marker-${m.type} ${selected.includes(m.id) ? 'sel' : ''}`}
-                title={m.type === 'maharaj' ? t('maharajPaal') : undefined}
+                title={PAAL_LABEL[m.type] ? t(PAAL_LABEL[m.type]) : undefined}
                 style={{ left: p.x, top: p.y, width: MARKER_W, height: MARKER_H }}
                 onPointerDown={(e) => onItemDown(e, { ...m, kind: 'marker' })}
               >

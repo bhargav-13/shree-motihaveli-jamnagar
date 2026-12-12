@@ -43,7 +43,7 @@ export const DEMO_NOTES = {
 
 // scans shown on the scanner step: [time, label en, label gu, person no]
 export const DEMO_SCANS = [
-  ['09:15', 'Breakfast at 9:15 – allowed', 'નાસ્તો 9:15 – મંજૂર', 2],
+  ['09:15', 'Savar no Prasad at 9:15 – allowed', 'સવારનો પ્રસાદ 9:15 – મંજૂર', 2],
   ['09:20', 'Same QR again at 9:20 – already taken', 'એ જ QR ફરી 9:20 – લઈ લીધું', 2],
   ['11:35', 'Lunch at 11:35 – must wait 2.5 hours', 'બપોરે 11:35 – 2.5 કલાક રાહ', 2],
   ['12:30', 'Lunch at 12:30 – allowed', 'બપોરે 12:30 – મંજૂર', 2],
@@ -131,7 +131,7 @@ export const DEMO_STEPS = [
     },
     do: {
       en: [
-        'Switch Day 1 to Day 5 to show different shapes. The ground opens in 3D: drag empty ground to turn it, scroll to zoom.',
+        'Switch between Day 1 and Day 2 to show different shapes; more days are added with Add day. The ground opens in 3D: drag empty ground to turn it, scroll to zoom.',
         'Drag "Bharatbhai Pandya" from the left list onto a free (white) paal.',
         'Hold Shift and draw a box on empty ground to select many paal, then drag them together.',
         'Click a paal to see its family on the right. Lock the day when done.',
@@ -194,8 +194,8 @@ export const DEMO_STEPS = [
     route: '/meal-pass',
     title: { en: 'Prasaad QR for every member', gu: 'દરેક સભ્ય માટે પ્રસાદ QR' },
     say: {
-      en: 'Every member has their own QR, valid for today only. It works only in breakfast, lunch and dinner time, each open for 2.5 hours, at most 3 times a day.',
-      gu: 'દરેક સભ્યનો પોતાનો QR છે, ફક્ત આજ માટે માન્ય. તે ફક્ત નાસ્તો, બપોર અને રાત્રિ પ્રસાદના સમયે ચાલે છે, દરેક 2.5 કલાક, દિવસમાં વધુમાં વધુ 3 વખત.',
+      en: 'Every member has their own QR, valid for today only. It works only at savar no prasad, lunch and dinner time, each open for 2.5 hours, at most 3 times a day.',
+      gu: 'દરેક સભ્યનો પોતાનો QR છે, ફક્ત આજ માટે માન્ય. તે ફક્ત સવાર, બપોર અને રાત્રિ પ્રસાદના સમયે ચાલે છે, દરેક 2.5 કલાક, દિવસમાં વધુમાં વધુ 3 વખત.',
     },
     do: {
       en: ['Show Jyotiben\'s QR and the code under it.', 'Switch to Bharatbhai: a different QR.'],
@@ -292,8 +292,8 @@ export const DEMO_STEPS = [
     route: '/meals/report',
     title: { en: 'Prasaad report', gu: 'પ્રસાદ રિપોર્ટ' },
     say: {
-      en: 'The kitchen and the trust see how many people took each prasaad, and exactly who, for any date.',
-      gu: 'રસોડું અને ટ્રસ્ટ કોઈ પણ તારીખે દરેક પ્રસાદમાં કેટલા લોકો જમ્યા અને કોણ જમ્યું તે જોઈ શકે છે.',
+      en: 'Bhitar and the trust see how many people took each prasaad, and exactly who, for any date.',
+      gu: 'ભીતર અને ટ્રસ્ટ કોઈ પણ તારીખે દરેક પ્રસાદમાં કેટલા લોકો જમ્યા અને કોણ જમ્યું તે જોઈ શકે છે.',
     },
     do: {
       en: ['Point at the three prasaad counts.', 'Search "Pandya" to show Jyotiben\'s prasaad with times.'],
