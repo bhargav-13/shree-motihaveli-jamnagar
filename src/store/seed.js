@@ -8,6 +8,15 @@ export const TENT_H = 52;
 export const MARKER_W = 60;
 export const MARKER_H = 46;
 
+// heads under which seva bhet is received
+export const BHET_PURPOSES = ['yatraNyochavar', 'tapeliNyochavar', 'manorathNyochavar', 'mandanSeva'];
+
+// Mandir with Maharaj Shree's paal beside it: every new day starts with these two
+export const defaultMarkers = () => [
+  { id: uid('m'), type: 'stage', x: 380, y: 8 },
+  { id: uid('m'), type: 'maharaj', x: 500, y: 8 },
+];
+
 export const defaultSettings = {
   trustName: 'Shree Moti Haveli Trust',
   trustNameGu: 'શ્રી મોતી હવેલી ટ્રસ્ટ',
@@ -128,43 +137,44 @@ export function createSeed() {
         age: String([56, 52, 24, 21, 78][j] ?? 30),
         phone: j === 0 ? phone : `9726${String(i * 10 + j).padStart(6, '0')}`,
         email: demoEmail(n),
+        aadhaar: `${4821 + i}${String(10007 * (j + 3) + i * 131).padStart(8, '0')}`, // demo numbers only
       })),
       createdAt: now - (10 - i) * 86400000,
     };
   });
 
   const places = [
-    ['Nathdwara', 'નાથદ્વારા', 'Lalbagh Ground', 'લાલબાગ મેદાન', rowsLayout],
-    ['Kankroli', 'કાંકરોલી', 'Rajsamand Lake Ground', 'રાજસમંદ તળાવ મેદાન', lShape],
-    ['Gokul', 'ગોકુલ', 'Yamuna Ghat Ground', 'યમુના ઘાટ મેદાન', plusShape],
+    ['Madhuvan', 'મધુવન', 'Madhuvan Ground', 'મધુવન મેદાન', lShape],
+    ['Santan Kund', 'સંતાન કુંડ', 'Santan Kund Ground', 'સંતાન કુંડ મેદાન', rowsLayout],
+    ['Bhitar', 'ભીતર', 'Bhitar Ground', 'ભીતર મેદાન', plusShape],
     ['Mathura', 'મથુરા', 'Vishram Ghat Ground', 'વિશ્રામ ઘાટ મેદાન', rowsLayout],
     ['Vrindavan', 'વૃંદાવન', 'Parikrama Marg Ground', 'પરિક્રમા માર્ગ મેદાન', lShape],
   ];
 
   const days = places.map(([place, placeGu, ground, groundGu, layout], i) => {
     const tents = layout(settings.tentsPerDay);
-    // today's camp (index 1) keeps 4 families without a tent, to show drag-to-assign
-    bookings.forEach((b, bi) => { if (!(i === 1 && bi >= 6)) tents[(bi * 3 + i) % tents.length].bookingId = b.id; });
+    // today's camp (day 1) keeps 4 families without a tent, to show drag-to-assign
+    bookings.forEach((b, bi) => { if (!(i === 0 && bi >= 6)) tents[(bi * 3 + i) % tents.length].bookingId = b.id; });
     return {
       id: uid('d'),
-      date: addDays(today, i - 1),
+      date: addDays(today, i),
       place, placeGu, ground, groundGu,
       tents,
       markers: [
         { id: uid('m'), type: 'gate', x: 450, y: 552 },
         { id: uid('m'), type: 'kitchen', x: 880, y: 16 },
         { id: uid('m'), type: 'toilet', x: 880, y: 540 },
-        { id: uid('m'), type: 'stage', x: 450, y: 8 },
+        ...defaultMarkers(),
       ],
       locked: false,
     };
   });
 
   const bhet = [
-    { name: 'Rameshbhai Shah', phone: bookings[0].phone, city: 'Jamnagar', amount: 11000, purpose: 'annadan' },
-    { name: 'Vipulbhai Patel', phone: '9898012345', city: 'Ahmedabad', amount: 5100, purpose: 'generalBhet' },
-    { name: 'Kiritbhai Kotecha', phone: bookings[5].phone, city: 'Jamnagar', amount: 21000, purpose: 'mandirSeva' },
-    { name: 'Gitaben Doshi', phone: '9426054321', city: 'Rajkot', amount: 2100, purpose: 'gaushala' },
+    { name: 'Rameshbhai Shah', phone: bookings[0].phone, city: 'Jamnagar', amount: 11000, purpose: 'yatraNyochavar' },
+    { name: 'Vipulbhai Patel', phone: '9898012345', city: 'Ahmedabad', amount: 5100, purpose: 'tapeliNyochavar' },
+    { name: 'Kiritbhai Kotecha', phone: bookings[5].phone, city: 'Jamnagar', amount: 21000, purpose: 'manorathNyochavar' },
+    { name: 'Gitaben Doshi', phone: '9426054321', city: 'Rajkot', amount: 2100, purpose: 'mandanSeva' },
   ].map((d, i) => ({
     ...d,
     id: uid('bh'),

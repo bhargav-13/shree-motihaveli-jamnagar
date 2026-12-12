@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Check, Users, ArrowLeft, ArrowRight, CircleAlert, Banknote, Smartphone, FileText, Landmark, Info } from 'lucide-react';
+import { Check, Users, ArrowLeft, ArrowRight, CircleAlert, Banknote, Smartphone, FileText, Landmark, Info, IdCard, Upload, X } from 'lucide-react';
 import { useLang } from '../../i18n/LangContext';
 import { isEmail, normEmail, useStore } from '../../store/StoreContext';
 import { Card, Field, PageHead } from '../../components/ui';
@@ -14,6 +14,28 @@ export const PAY_MODES = [
   ['cheque', FileText],
   ['bank', Landmark],
 ];
+
+const blankPerson = () => ({ name: '', age: '', phone: '', email: '', aadhaar: '', aadhaarImg: '' });
+const aadhaarOk = (p) => (p.aadhaar || '').replace(/\D/g, '').length === 12 || !!p.aadhaarImg;
+const fmtAadhaar = (v) => (v || '').replace(/\D/g, '').slice(0, 12).replace(/(\d{4})(?=\d)/g, '$1 ');
+
+// Shrink the photo before saving, so a phone camera picture stays small.
+const readPhoto = (file) =>
+  new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 900 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * k);
+      c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg', 0.6));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('bad image')); };
+    img.src = url;
+  });
 
 const blankForm = { name: '', phone: '', email: '', city: '', password: '', payMode: 'cash', txnRef: '' };
 
@@ -34,7 +56,15 @@ export default function NewBooking() {
 
   const choose = (p) => {
     setPkgId(p.id);
-    setPersons((old) => Array.from({ length: p.persons }, (_, i) => old[i] || { name: '', age: '', phone: '', email: '' }));
+    setPersons((old) => Array.from({ length: p.persons }, (_, i) => old[i] || blankPerson()));
+  };
+
+  const pickPhoto = async (i, file) => {
+    if (!file) return;
+    try {
+      setPerson(i, 'aadhaarImg', await readPhoto(file));
+      setErr('');
+    } catch { setErr(t('photoError')); }
   };
 
   const next = () => {
@@ -58,6 +88,8 @@ export default function NewBooking() {
       // every member needs their own number (children under 12 may use a parent's login)
       const bad = filled.find((p) => (p.phone ? p.phone.length !== 10 : !(Number(p.age) > 0 && Number(p.age) < 12)));
       if (bad) return setErr(`${t('memberPhoneNeeded')}: ${bad.name}`);
+      const noId = filled.find((p) => !aadhaarOk(p));
+      if (noId) return setErr(`${t('aadhaarNeeded')}: ${noId.name}`);
       const used = new Set(db.bookings.flatMap((b) => [b.phone, ...b.persons.map((x) => x.phone)]).filter(Boolean));
       const mine = filled.map((p) => p.phone).filter(Boolean);
       const dup = mine.find((x, i) => used.has(x) || mine.indexOf(x) !== i);
@@ -82,7 +114,7 @@ export default function NewBooking() {
   useDemoAction('fillBooking', ({ data }) => {
     setDone(null); setErr('');
     setPkgId(data.packageId);
-    setPersons(data.persons.map((p) => ({ ...p })));
+    setPersons(data.persons.map((p) => ({ ...blankPerson(), ...p })));
     setForm({ name: data.name, phone: data.phone, email: data.email, city: data.city, password: data.password, payMode: data.payMode, txnRef: data.txnRef });
     setStep(2);
   });
@@ -154,7 +186,8 @@ export default function NewBooking() {
                 </div>
                 <div>
                   <div className="label">{t('familyMembers')} ({pkg.persons})</div>
-                  <div className="hint" style={{ margin: '2px 0 10px' }}>{t('memberPhoneHint')}</div>
+                  <div className="hint" style={{ margin: '2px 0 6px' }}>{t('memberPhoneHint')}</div>
+                  <div className="hint" style={{ margin: '0 0 10px' }}>{t('aadhaarHint')}</div>
                   <div className="member-head">
                     <span />
                     <span>{t('memberName')}</span>
@@ -164,7 +197,8 @@ export default function NewBooking() {
                   </div>
                   <div className="stack-sm">
                     {persons.map((p, i) => (
-                      <div key={i} className="member-row">
+                      <div key={i} className="member-block">
+                      <div className="member-row">
                         <span className="member-idx">{i + 1}</span>
                         <input
                           className="input"
@@ -199,6 +233,32 @@ export default function NewBooking() {
                           value={p.age}
                           onChange={(e) => setPerson(i, 'age', e.target.value.replace(/\D/g, '').slice(0, 3))}
                         />
+                      </div>
+                      <div className={`member-id ${aadhaarOk(p) ? 'ok' : ''}`}>
+                        <span className="member-id-icon">{aadhaarOk(p) ? <Check /> : <IdCard />}</span>
+                        <input
+                          className="input num"
+                          inputMode="numeric"
+                          maxLength={14}
+                          placeholder={`${t('aadhaar')} · 0000 0000 0000`}
+                          aria-label={`${t('aadhaar')} ${i + 1}`}
+                          value={fmtAadhaar(p.aadhaar)}
+                          onChange={(e) => setPerson(i, 'aadhaar', e.target.value.replace(/\D/g, '').slice(0, 12))}
+                        />
+                        <span className="member-id-or">{t('or')}</span>
+                        {p.aadhaarImg ? (
+                          <span className="member-id-photo">
+                            <a href={p.aadhaarImg} target="_blank" rel="noreferrer" title={t('aadhaarPhoto')}><img src={p.aadhaarImg} alt={t('aadhaarPhoto')} /></a>
+                            <span className="small">{t('photoAdded')}</span>
+                            <button type="button" className="btn btn-ghost btn-icon btn-sm" title={t('removePhoto')} aria-label={t('removePhoto')} onClick={() => setPerson(i, 'aadhaarImg', '')}><X /></button>
+                          </span>
+                        ) : (
+                          <label className="btn btn-sm member-id-upload">
+                            <Upload />{t('uploadAadhaar')}
+                            <input type="file" accept="image/*" hidden onChange={(e) => { pickPhoto(i, e.target.files[0]); e.target.value = ''; }} />
+                          </label>
+                        )}
+                      </div>
                       </div>
                     ))}
                   </div>

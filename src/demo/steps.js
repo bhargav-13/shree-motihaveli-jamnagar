@@ -17,9 +17,9 @@ export const DEMO_FAMILY = {
   payMode: 'upi',
   txnRef: 'UPI-406112',
   persons: [
-    { name: 'Bharatbhai Pandya', age: '48', phone: '9000012345', email: 'bharat.pandya@example.com' },
-    { name: 'Jyotiben Pandya', age: '45', phone: '9000012346', email: 'jyoti.pandya@example.com' },
-    { name: 'Aarav Pandya', age: '10', phone: '', email: '' },
+    { name: 'Bharatbhai Pandya', age: '48', phone: '9000012345', email: 'bharat.pandya@example.com', aadhaar: '590000012345' },
+    { name: 'Jyotiben Pandya', age: '45', phone: '9000012346', email: 'jyoti.pandya@example.com', aadhaar: '590000012346' },
+    { name: 'Aarav Pandya', age: '10', phone: '', email: '', aadhaar: '590000012347' },
   ],
 };
 // the member who logs in during the demo (Jyotiben, person 2)
@@ -28,7 +28,7 @@ export const DEMO_MEMBER = { phone: '9000012346', email: 'jyoti.pandya@example.c
 export const FALLBACK_MEMBER = { bookingId: 'B1001', phone: '9726000001', email: 'kokila.shah@example.com', password: 'yatri123', personNo: 2 };
 
 export const DEMO_BHET = {
-  amount: '5100', purpose: 'annadan', name: 'Jyotiben Pandya', phone: '9000012346',
+  amount: '5100', purpose: 'yatraNyochavar', name: 'Jyotiben Pandya', phone: '9000012346',
   city: 'Jamnagar', pan: 'ABCPP1234K', payMode: 'upi', txnRef: 'UPI-406188',
 };
 
@@ -92,7 +92,7 @@ export const DEMO_STEPS = [
     do: {
       en: [
         'Press "Fill demo family" below (or type it yourself).',
-        'Show the 3 members: each adult has their own mobile; a child under 12 needs none.',
+        'Show the 3 members: each adult has their own mobile; a child under 12 needs none. Everyone has an Aadhaar number or photo.',
         'Click Next, choose UPI, then "Receive payment & make invoice".',
         'Show the invoice, then Download PDF or Print.',
       ],
@@ -126,8 +126,8 @@ export const DEMO_STEPS = [
     route: '/placement',
     title: { en: 'Paal placement for each day', gu: 'દરેક દિવસની પાલ ગોઠવણી' },
     say: {
-      en: 'Every yatra day has its own ground. The admin arranges the 60 paal in any shape just by dragging – rows, L shape, plus shape – nothing is fixed. Families still without a paal are on the left: drag a family onto a paal to give it to them.',
-      gu: 'દરેક યાત્રા દિવસનું પોતાનું મેદાન છે. એડમિન 60 પાલને ફક્ત ખેંચીને કોઈ પણ આકારમાં ગોઠવે છે – લાઇન, L આકાર, + આકાર – કંઈ નક્કી નથી. જેમને પાલ નથી મળી તે પરિવારો ડાબી બાજુ છે: પરિવારને પાલ પર ખેંચીને મૂકો એટલે પાલ તેમની.',
+      en: 'Every yatra day has its own ground. The Yatra Nayak arranges the 60 paal in any shape just by dragging – rows, L shape, plus shape – nothing is fixed. Families still without a paal are on the left: drag a family onto a paal to give it to them.',
+      gu: 'દરેક યાત્રા દિવસનું પોતાનું મેદાન છે. યાત્રા નાયક 60 પાલને ફક્ત ખેંચીને કોઈ પણ આકારમાં ગોઠવે છે – લાઇન, L આકાર, + આકાર – કંઈ નક્કી નથી. જેમને પાલ નથી મળી તે પરિવારો ડાબી બાજુ છે: પરિવારને પાલ પર ખેંચીને મૂકો એટલે પાલ તેમની.',
     },
     do: {
       en: [
@@ -304,14 +304,14 @@ export const DEMO_STEPS = [
     id: 'bhet',
     role: 'admin',
     route: '/bhet',
-    title: { en: 'Bhet (donation) with receipt', gu: 'પાવતી સાથે ભેટ (દાન)' },
+    title: { en: 'Seva bhet with receipt', gu: 'પાવતી સાથે સેવા ભેટ' },
     say: {
       en: 'Bhet is entered only by the trust office, at the counter. Each bhet gets a receipt with its own number; with a PAN the receipt also carries the 80G line.',
       gu: 'ભેટ ફક્ત ટ્રસ્ટ ઑફિસ કાઉન્ટર પર નોંધે છે. દરેક ભેટને પોતાના નંબર સાથે પાવતી મળે; PAN આપે તો પાવતીમાં 80G ની લાઇન પણ આવે.',
     },
     do: {
-      en: ['Press "Fill demo bhet", then click Give Bhet.', 'Show the receipt, then Download PDF.'],
-      gu: ['"ડેમો ભેટ ભરો" દબાવો, પછી ભેટ આપો દબાવો.', 'પાવતી બતાવો, પછી PDF ડાઉનલોડ.'],
+      en: ['Press "Fill demo bhet", then click Give Seva Bhet.', 'Show the receipt, then Download PDF.'],
+      gu: ['"ડેમો ભેટ ભરો" દબાવો, પછી સેવા ભેટ આપો દબાવો.', 'પાવતી બતાવો, પછી PDF ડાઉનલોડ.'],
     },
     actions: [{ id: 'fillBhet', label: { en: 'Fill demo bhet', gu: 'ડેમો ભેટ ભરો' } }],
   },

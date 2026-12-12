@@ -8,7 +8,7 @@ import { BrandMark } from '../components/Layout';
 import { Field, LangSwitch } from '../components/ui';
 
 export default function Login() {
-  const { t, tx, lang } = useLang();
+  const { t, lang } = useLang();
   const { login, db } = useStore();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -37,8 +37,7 @@ export default function Login() {
         <div className="hstack login-brand">
           <BrandMark />
           <div>
-            <div className="strong">{tx(db.settings.trustName, db.settings.trustNameGu)}</div>
-            <div className="small login-brand-sub">{t('appSub')}</div>
+            <div className="strong">{t('appName')}</div>
           </div>
         </div>
         <div className="login-pitch">

@@ -2,9 +2,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Users, Tent, IndianRupee, HandHeart, Utensils, Plus, MapPin, ArrowRight } from 'lucide-react';
 import { useLang } from '../../i18n/LangContext';
 import { useStore } from '../../store/StoreContext';
-import { Card, Empty, PageHead } from '../../components/ui';
+import { Card, PageHead } from '../../components/ui';
 import { currentMeal } from '../../utils/meal';
-import { dayKey, fmtDate, fmtDateTime, inr } from '../../utils/format';
+import { dayKey, fmtDate, inr } from '../../utils/format';
+import { BHET_PURPOSES } from '../../store/seed';
 
 function Kpi({ icon: Icon, label, value, sub }) {
   return (
@@ -80,20 +81,21 @@ export default function Dashboard() {
             </table>
           </Card>
 
-          <Card title={t('recentBhet')} action={<Link to="/bhet" className="btn btn-ghost btn-sm">{t('viewAll')}<ArrowRight /></Link>} bodyClass="">
-            {db.bhet.length ? (
-              <ul className="rows">
-                {[...db.bhet].reverse().slice(0, 5).map((b) => (
-                  <li key={b.id}>
+          <Card title={t('bhetByHead')} action={<Link to="/bhet" className="btn btn-ghost btn-sm">{t('viewAll')}<ArrowRight /></Link>} bodyClass="">
+            <ul className="rows">
+              {BHET_PURPOSES.map((p) => {
+                const list = db.bhet.filter((b) => b.purpose === p);
+                return (
+                  <li key={p}>
                     <div>
-                      <div className="strong">{b.name}</div>
-                      <div className="small muted">{t(b.purpose)} · {fmtDateTime(b.createdAt, lang)}</div>
+                      <div className="strong">{t(p)}</div>
+                      <div className="small muted">{list.length} {t('receipts')}</div>
                     </div>
-                    <div className="num strong">{inr(b.amount)}</div>
+                    <div className="num strong">{inr(list.reduce((n, b) => n + b.amount, 0))}</div>
                   </li>
-                ))}
-              </ul>
-            ) : <Empty>{t('noData')}</Empty>}
+                );
+              })}
+            </ul>
           </Card>
         </div>
 

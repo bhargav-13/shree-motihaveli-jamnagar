@@ -7,8 +7,9 @@ import DocModal from '../components/DocModal';
 import { PAY_MODES } from './admin/NewBooking';
 import { fmtDateTime, inr } from '../utils/format';
 import { useDemoAction } from '../demo/bus';
+import { BHET_PURPOSES } from '../store/seed';
 
-const PURPOSES = ['generalBhet', 'annadan', 'mandirSeva', 'gaushala'];
+const PURPOSES = BHET_PURPOSES;
 const QUICK = [501, 1100, 2100, 5100, 11000, 21000];
 
 export default function Bhet() {
@@ -16,7 +17,7 @@ export default function Bhet() {
   const { db, addBhet } = useStore(); // bhet is entered by the trust only
   const blank = () => ({
     name: '', phone: '', city: '', pan: '',
-    amount: '', purpose: 'generalBhet', payMode: 'cash', txnRef: '',
+    amount: '', purpose: BHET_PURPOSES[0], payMode: 'cash', txnRef: '',
   });
   const [f, setF] = useState(blank);
   const [err, setErr] = useState('');

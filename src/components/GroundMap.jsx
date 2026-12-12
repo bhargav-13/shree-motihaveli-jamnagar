@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { DoorOpen, CookingPot, Bath, Droplet, Landmark, Building, Plus, Minus, Maximize, Lock } from 'lucide-react';
+import { DoorOpen, CookingPot, Bath, Droplet, Landmark, Building, Crown, Plus, Minus, Maximize, Lock } from 'lucide-react';
 import { GROUND_H, GROUND_W, MARKER_H, MARKER_W, TENT_H, TENT_W } from '../store/seed';
 import { useLang } from '../i18n/LangContext';
 
@@ -9,6 +9,7 @@ export const MARKERS = {
   toilet: Bath,
   water: Droplet,
   stage: Landmark,
+  maharaj: Crown,
   office: Building,
 };
 
@@ -209,7 +210,8 @@ export default function GroundMap({
             return (
               <div
                 key={m.id}
-                className={`marker ${selected.includes(m.id) ? 'sel' : ''}`}
+                className={`marker marker-${m.type} ${selected.includes(m.id) ? 'sel' : ''}`}
+                title={m.type === 'maharaj' ? t('maharajPaal') : undefined}
                 style={{ left: p.x, top: p.y, width: MARKER_W, height: MARKER_H }}
                 onPointerDown={(e) => onItemDown(e, { ...m, kind: 'marker' })}
               >

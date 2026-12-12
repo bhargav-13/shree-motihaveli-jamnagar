@@ -118,7 +118,15 @@ export default function Bookings() {
                   {view.persons.map((p, i) => (
                     <li key={i} style={{ padding: '10px 14px' }}>
                       <span className="hstack"><span className="member-idx">{i + 1}</span>{p.name}</span>
-                      <span className="muted small num">{[p.phone, p.age ? `${t('age')} ${p.age}` : ''].filter(Boolean).join(' · ')}</span>
+                      <span className="muted small num" style={{ textAlign: 'right' }}>
+                        {[p.phone, p.age ? `${t('age')} ${p.age}` : ''].filter(Boolean).join(' · ')}
+                        {(p.aadhaar || p.aadhaarImg) && (
+                          <span style={{ display: 'block' }}>
+                            {t('aadhaar')}: {p.aadhaar ? `XXXX XXXX ${p.aadhaar.slice(-4)}` : ''}
+                            {p.aadhaarImg && <> <a href={p.aadhaarImg} target="_blank" rel="noreferrer">{t('aadhaarPhoto')}</a></>}
+                          </span>
+                        )}
+                      </span>
                     </li>
                   ))}
                 </ul>

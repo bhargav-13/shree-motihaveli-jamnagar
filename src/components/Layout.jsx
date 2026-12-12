@@ -54,7 +54,7 @@ export default function Layout() {
 
   useEffect(() => setOpen(false), [loc.pathname]);
 
-  const initials = (isAdmin ? 'Admin' : isStaff ? staffMe.name : myName || '?').split(' ').map((w) => w[0]).slice(0, 2).join('');
+  const initials = (isAdmin ? 'Yatra Nayak' : isStaff ? staffMe.name : myName || '?').split(' ').map((w) => w[0]).slice(0, 2).join('');
 
   return (
     <div className={`shell ${isAdmin ? 'is-admin' : isStaff ? 'is-member is-staff' : 'is-member'} ${fullWidth ? 'collapsed' : ''}`}>
@@ -63,7 +63,6 @@ export default function Layout() {
           <BrandMark />
           <div>
             <div className="brand-name">{t('appName')}</div>
-            <div className="brand-sub">{t('appSub')}</div>
           </div>
         </div>
         <nav className="nav">
@@ -81,7 +80,7 @@ export default function Layout() {
         <div className="sidebar-foot">
           <div className="avatar">{initials}</div>
           <div className="grow">
-            <div className="user-name">{isAdmin ? 'Admin' : isStaff ? staffMe.name : myName}</div>
+            <div className="user-name">{isAdmin ? t('adminLogin') : isStaff ? staffMe.name : myName}</div>
             <div className="user-sub">{isAdmin ? tx(db.settings.trustName, db.settings.trustNameGu) : isStaff ? `${t('staff')} · ${t('area_' + staffMe.area)}` : `${me?.id} · ${me?.persons[mePersonNo - 1]?.phone || me?.phone}`}</div>
           </div>
           <button className="btn btn-ghost btn-icon btn-sm" onClick={logout} title={t('logout')} aria-label={t('logout')}>

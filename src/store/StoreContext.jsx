@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { createSeed, parkedTents } from './seed';
+import { createSeed, defaultMarkers, parkedTents } from './seed';
 import { dayKey, uid } from '../utils/format';
 
 /*
@@ -7,7 +7,7 @@ import { dayKey, uid } from '../utils/format';
  * Every function here maps 1:1 to a future backend API call, so swapping
  * to a real server later only means changing this file.
  */
-const KEY = 'mh_db_v6';
+const KEY = 'mh_db_v8';
 const SESSION_KEY = 'mh_session';
 const StoreContext = createContext(null);
 
@@ -31,7 +31,9 @@ export function StoreProvider({ children }) {
   const [db, setDb] = useState(load);
   const [session, setSession] = useState(() => JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'));
 
-  useEffect(() => localStorage.setItem(KEY, JSON.stringify(db)), [db]);
+  useEffect(() => {
+    try { localStorage.setItem(KEY, JSON.stringify(db)); } catch { /* browser storage is full (too many photos) */ }
+  }, [db]);
   useEffect(() => localStorage.setItem(SESSION_KEY, JSON.stringify(session)), [session]);
 
   const update = useCallback((fn) => setDb((prev) => fn(structuredClone(prev)) ?? prev), []);
@@ -93,7 +95,7 @@ export function StoreProvider({ children }) {
           amount: pkg.price,
           payMode: data.payMode,
           txnRef: data.txnRef.trim(),
-          persons: data.persons.map((p) => ({ name: p.name.trim(), age: p.age, phone: (p.phone || '').replace(/\D/g, ''), email: normEmail(p.email) })),
+          persons: data.persons.map((p) => ({ name: p.name.trim(), age: p.age, phone: (p.phone || '').replace(/\D/g, ''), email: normEmail(p.email), aadhaar: (p.aadhaar || '').replace(/\D/g, ''), aadhaarImg: p.aadhaarImg || '' })),
           createdAt: Date.now(),
         };
         update((d) => { d.bookings.push(booking); return d; });
@@ -131,7 +133,7 @@ export function StoreProvider({ children }) {
         const day = {
           id: uid('d'), date, place, placeGu, ground, groundGu,
           tents: parkedTents(Number(tents) || db.settings.tentsPerDay),
-          markers: [], locked: false,
+          markers: defaultMarkers(), locked: false,
         };
         update((d) => { d.days.push(day); d.days.sort((a, b) => a.date.localeCompare(b.date)); return d; });
         return day;

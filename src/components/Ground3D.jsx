@@ -310,6 +310,23 @@ function MarkerModel({ type }) {
           <mesh position={[0, 5.2, 0]}><sphereGeometry args={[0.28, 12, 12]} /><meshStandardMaterial color="#f59e0b" metalness={0.6} roughness={0.3} /></mesh>
         </group>
       );
+    case 'maharaj': // Maharaj Shree's paal: a royal saffron shamiana on a plinth, with a dhaja
+      return (
+        <group>
+          <mesh position={[0, 0.25, 0]} castShadow receiveShadow><boxGeometry args={[5.6, 0.5, 4.6]} /><meshStandardMaterial color="#f3e3c2" roughness={0.9} /></mesh>
+          <mesh position={[0, 0.52, 0]} receiveShadow><boxGeometry args={[4.9, 0.06, 3.9]} /><meshStandardMaterial color="#9f1d1d" roughness={0.8} /></mesh>
+          <mesh position={[0, 1.75, 0]} castShadow receiveShadow><boxGeometry args={[4.4, 2.4, 3.4]} /><meshStandardMaterial color="#fff7e6" roughness={0.85} /></mesh>
+          <mesh position={[0, 1.45, 1.72]}><boxGeometry args={[1.3, 1.8, 0.06]} /><meshStandardMaterial color="#9f1d1d" roughness={0.8} /></mesh>
+          {[[-2.3, -1.8], [2.3, -1.8], [-2.3, 1.8], [2.3, 1.8]].map(([px, pz]) => (
+            <mesh key={`${px}${pz}`} position={[px, 1.75, pz]} castShadow><cylinderGeometry args={[0.13, 0.13, 2.5, 8]} /><meshStandardMaterial color="#d4a017" metalness={0.6} roughness={0.35} /></mesh>
+          ))}
+          <mesh position={[0, 3.05, 0]} castShadow><boxGeometry args={[5.2, 0.28, 4.2]} /><meshStandardMaterial color="#d4a017" metalness={0.5} roughness={0.4} /></mesh>
+          <mesh position={[0, 4.2, 0]} rotation={[0, Math.PI / 4, 0]} castShadow><coneGeometry args={[3.5, 2.1, 4]} /><meshStandardMaterial color="#e8731a" roughness={0.6} /></mesh>
+          <mesh position={[0, 5.5, 0]}><sphereGeometry args={[0.32, 14, 14]} /><meshStandardMaterial color="#f5c542" metalness={0.7} roughness={0.25} /></mesh>
+          <mesh position={[0, 6.5, 0]}><cylinderGeometry args={[0.05, 0.05, 1.8, 6]} /><meshStandardMaterial color="#d4a017" metalness={0.6} roughness={0.35} /></mesh>
+          <mesh position={[0.55, 7, 0]}><boxGeometry args={[1.1, 0.6, 0.04]} /><meshStandardMaterial color="#c2410c" roughness={0.7} /></mesh>
+        </group>
+      );
     case 'kitchen':
       return (
         <group>
@@ -360,8 +377,8 @@ function Marker({ m, selected, dragging, onDown, label }) {
           <meshBasicMaterial color={SELECT} transparent opacity={0.6} />
         </mesh>
       )}
-      <Html position={[0, 6.2, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
-        <div className={`t3-mark ${selected ? 'sel' : ''}`}>{Icon && <Icon />}{label}</div>
+      <Html position={[0, m.type === 'maharaj' ? 8.4 : 6.2, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
+        <div className={`t3-mark t3-mark-${m.type} ${selected ? 'sel' : ''}`}>{Icon && <Icon />}{label}</div>
       </Html>
     </group>
   );
@@ -761,7 +778,7 @@ function Scene({ day, bookings, packages, editable, multi, selected, onSelect, o
           <Marker
             key={m.id}
             m={it}
-            label={t(m.type)}
+            label={t(m.type === 'maharaj' ? 'maharajPaal' : m.type)}
             selected={selected.includes(m.id)}
             dragging={drag?.ids.includes(m.id)}
             onDown={(e) => onItemDown(e, { ...m, kind: 'marker' })}

@@ -87,7 +87,7 @@ const InvoiceDoc = forwardRef(function InvoiceDoc({ type, data }, ref) {
             <tr>
               <td>1</td>
               <td>
-                <div className="strong">Bhet – {en[data.purpose]} <span className="inv-gu">/ ભેટ – {gu[data.purpose]}</span></div>
+                <div className="strong">Seva Bhet – {en[data.purpose] || data.purpose} <span className="inv-gu">/ સેવા ભેટ – {gu[data.purpose] || data.purpose}</span></div>
               </td>
               <td className="r">{inr(data.amount)}</td>
             </tr>
