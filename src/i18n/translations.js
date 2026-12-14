@@ -2,7 +2,7 @@
 // To add a new label: add the same key in both blocks.
 const translations = {
   en: {
-    appName: '84 Kos Vraj Yatra 2028',
+    appName: 'આધિદેવીક શ્રીવ્રજ ચોરાસી કૉસ ની યાત્રા',
     language: 'ગુજરાતી',
 
     // auth
@@ -390,7 +390,7 @@ const translations = {
   },
 
   gu: {
-    appName: '84 કોસ વ્રજ યાત્રા 2028',
+    appName: 'આધિદેવીક શ્રીવ્રજ ચોરાસી કૉસ ની યાત્રા',
     language: 'English',
 
     login: 'લૉગિન',
